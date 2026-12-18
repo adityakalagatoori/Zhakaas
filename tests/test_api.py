@@ -298,3 +298,132 @@ def test_parts_search_without_q_lists_catalogue(api_client):
 def test_parts_search_limit_bounds(api_client):
     assert api_client.get(f"{P}/parts", params={"limit": 0}).status_code == 422
     assert api_client.get(f"{P}/parts", params={"limit": 999}).status_code == 422
+
+
+# --------------------------------------------------------------------- supplier portal endpoints
+
+def _add_stock(client, supplier="S-001", raw_name="6205 2RS", qty="4"):
+    resp = client.post(f"{P}/stock", json={"supplier_id": supplier, "raw_name": raw_name, "qty_raw": qty})
+    assert resp.status_code == 201, resp.text
+    return resp.json()
+
+
+def _no_match_request(client, idem_headers, text="6205 2RS"):
+    created = client.post(f"{P}/requests", json=_rid_body(text=text), headers=idem_headers("sp-req")).json()
+    assert created["status"] == "no_match", created  # no stock yet
+    return created["id"]
+
+
+def test_stock_list_requires_supplier_id(api_client):
+    err = assert_error_shape(api_client.get(f"{P}/stock"), 400)
+    assert "supplier_id" in err["fields"]
+
+
+def test_stock_list_is_scoped_to_one_supplier(api_client):
+    mine = _add_stock(api_client, "S-001")
+    _add_stock(api_client, "S-002")
+    resp = api_client.get(f"{P}/stock", params={"supplier_id": "S-001"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert [r["id"] for r in body["items"]] == [mine["id"]]
+    assert [r["id"] for r in body["stock"]] == [mine["id"]]
+    assert all(r["supplier_id"] == "S-001" for r in body["items"])
+
+
+def test_stock_list_unknown_supplier_is_404(api_client):
+    assert_error_shape(api_client.get(f"{P}/stock", params={"supplier_id": "S-999"}), 404)
+
+
+def test_suppliers_list_exposes_collection_key(api_client):
+    body = api_client.get(f"{P}/suppliers", params={"cluster_id": "C-001"}).json()
+    assert body["suppliers"] and body["suppliers"] == body["items"]
+
+
+def test_factories_list_is_masked_and_filterable_by_cluster(api_client, world):
+    body = api_client.get(f"{P}/factories").json()
+    assert body["factories"] == body["items"]
+    assert len(body["factories"]) == len(world["factories"])
+    f001 = next(f for f in body["factories"] if f["id"] == "F-001")
+    assert f001["contact_phone"] == "*" * 8 + "01"
+    assert "9855510001" not in api_client.get(f"{P}/factories").text
+    assert api_client.get(f"{P}/factories", params={"cluster_id": "C-999"}).status_code == 404
+
+
+def test_supplier_requests_list_only_requests_offered_to_that_supplier(api_client, idem_headers):
+    rid = _no_match_request(api_client, idem_headers)
+    _add_stock(api_client, "S-001")
+    # Stock arrives by import, which re-offers the waiting request to S-001.
+    imported = api_client.post(f"{P}/stock/import", params={"supplier_id": "S-001"},
+                               content=b"name,qty\n6205 2RS,4\n", headers={"Content-Type": "text/csv"})
+    assert imported.status_code == 200, imported.text
+    assert imported.json()["reoffer"]["requests"] == [{"id": rid, "status": "matched"}]
+
+    mine = api_client.get(f"{P}/requests", params={"supplier_id": "S-001"}).json()
+    assert [r["id"] for r in mine["items"]] == [rid]
+    assert mine["requests"] == mine["items"]
+    assert {o["supplier_id"] for o in mine["items"][0]["offers"]} == {"S-001"}
+
+    other = api_client.get(f"{P}/requests", params={"supplier_id": "S-002"}).json()
+    assert other["items"] == []
+    assert api_client.get(f"{P}/requests", params={"supplier_id": "S-001", "status": "held"}).json()["items"] == []
+    assert api_client.get(f"{P}/requests", params={"supplier_id": "S-999"}).status_code == 404
+
+
+def test_confirm_refreshes_listing_and_renews_expired(api_client):
+    item = _add_stock(api_client, "S-001")
+    client = api_client.store
+    old = client.get("stock", item["id"])
+    old["observed_at"] = "2020-01-01T00:00:00+00:00"
+    old["expires_at"] = "2020-02-01T00:00:00+00:00"
+    client.put("stock", old)
+
+    resp = api_client.post(f"{P}/stock/{item['id']}/confirm", json={"supplier_id": "S-001", "actor": "S-001"})
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["id"] == item["id"]
+    assert body["observed_at"] > "2020-01-01"
+    assert body["expires_at"] > "2026-01-01"
+
+
+def test_confirm_by_other_supplier_is_404(api_client):
+    item = _add_stock(api_client, "S-001")
+    resp = api_client.post(f"{P}/stock/{item['id']}/confirm", json={"supplier_id": "S-002"})
+    assert_error_shape(resp, 404)
+
+
+def test_confirm_requires_supplier_id(api_client):
+    item = _add_stock(api_client, "S-001")
+    assert_error_shape(api_client.post(f"{P}/stock/{item['id']}/confirm", json={}), 400)
+
+
+def test_delete_removes_own_listing(api_client):
+    item = _add_stock(api_client, "S-001")
+    resp = api_client.delete(f"{P}/stock/{item['id']}", params={"supplier_id": "S-001"})
+    assert resp.status_code == 200, resp.text
+    assert resp.json() == {"id": item["id"], "deleted": True}
+    assert api_client.store.get("stock", item["id"]) is None
+    assert api_client.get(f"{P}/stock", params={"supplier_id": "S-001"}).json()["items"] == []
+
+
+def test_delete_by_other_supplier_is_404_and_keeps_row(api_client):
+    item = _add_stock(api_client, "S-001")
+    assert_error_shape(api_client.delete(f"{P}/stock/{item['id']}", params={"supplier_id": "S-002"}), 404)
+    assert api_client.store.get("stock", item["id"]) is not None
+
+
+def test_delete_requires_supplier_id(api_client):
+    item = _add_stock(api_client, "S-001")
+    err = assert_error_shape(api_client.delete(f"{P}/stock/{item['id']}"), 400)
+    assert "supplier_id" in err["fields"]
+
+
+def test_import_from_counterfeit_flagged_supplier_is_quarantined(api_client, idem_headers):
+    rid = _no_match_request(api_client, idem_headers)
+    resp = api_client.post(f"{P}/stock/import", params={"supplier_id": "S-003"},
+                           content=b"name,qty\n6205 2RS,4\n", headers={"Content-Type": "text/csv"})
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["quarantined"] is True
+    assert body["rows"] and all(r.get("quarantined") for r in body["rows"])
+    assert body["reoffer"]["requests"] == []
+    assert api_client.get(f"{P}/requests/{rid}").json()["status"] == "no_match"

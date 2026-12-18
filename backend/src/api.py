@@ -210,6 +210,49 @@ def _get_or_404(st: Any, collection: str, record_id: str, label: str) -> dict:
     return _as_dict(rec)
 
 
+def _keyed_items(key: str, rows: list) -> dict:
+    """List payload readable by both `items` (contract default) and the collection name (web pages)."""
+    out = _out(list(rows))
+    return {"items": out, key: out}
+
+
+def _owned_stock(st: Any, stock_id: str, supplier_id: str) -> dict:
+    """A stock row that belongs to this supplier. Other suppliers' rows look like missing ones."""
+    rec = st.get("stock", stock_id)
+    if rec is None or rec.get("supplier_id") != supplier_id:
+        raise _NotFound(f"stock {stock_id} not found")
+    return _as_dict(rec)
+
+
+REOFFER_LIMIT = 50  # open / no_match requests re-examined per stock import (bounded work)
+REOFFER_REPORT_LIMIT = 20
+
+
+def _reoffer_for_new_stock(st: Any, rows: list[dict], now: datetime) -> dict:
+    """Re-run matching for open or no_match requests whose part just gained in-stock listings."""
+    part_ids = {r["part_id"] for r in rows if r.get("part_id") and not r.get("quarantined")}
+    if not part_ids:
+        return {"considered": 0, "requests": []}
+    parts = [_as_dict(p) for p in st.list("parts")]
+    pending = [_as_dict(r) for r in st.query("requests", status=workflow.NO_MATCH)]
+    pending += [_as_dict(r) for r in st.query("requests", status=workflow.OPEN)]
+    pending = pending[:REOFFER_LIMIT]
+    touched: list[dict] = []
+    for req in pending:
+        best = _best_match(_match_parts(parts, req.get("part_query") or ""))
+        if not best or best["score"] < MATCH_CONFIDENCE_THRESHOLD or best["part_id"] not in part_ids:
+            continue
+        try:
+            if req.get("status") == workflow.NO_MATCH:
+                workflow.reopen_on_new_stock(st, req["id"], now)
+            updated = dispatch.attach_offers(st, req["id"], now)
+        except (IllegalTransition, WorkflowNotFound) as exc:
+            logger.warning("reoffer skipped for %s: %s", req.get("id"), security.redact(str(exc)))
+            continue
+        touched.append({"id": req["id"], "status": updated.get("status")})
+    return {"considered": len(pending), "requests": touched[:REOFFER_REPORT_LIMIT]}
+
+
 class _NotFound(Exception):
     """Internal signal mapped to a 404 error response."""
 
@@ -308,6 +351,12 @@ class FactoryIn(_Strict):
     nic_code: str = Field(pattern=r"^\d{4,6}$")
     contact_phone: Optional[str] = Field(default=None, max_length=40)
     downtime_cost_per_hour_inr: float = Field(ge=0)
+
+
+class StockActionIn(_Strict):
+    """Body for POST /stock/{id}/confirm (supplier portal)."""
+    supplier_id: str = Field(pattern=_ID_RE)
+    actor: str = Field(default="supplier", min_length=1, max_length=64)
 
 
 class TransitionIn(_Strict):
@@ -581,7 +630,7 @@ def _register_routes(app: FastAPI) -> None:
                     row["distance_km"] = round(
                         ranking.haversine_km(lat, lng, float(row["lat"]), float(row["lng"])), 2)
             rows.sort(key=lambda r: (r.get("distance_km") is None, r.get("distance_km") or 0))
-        return _items(rows)
+        return _keyed_items("suppliers", rows)
 
     @router.post("/suppliers", status_code=201)
     def add_supplier(body: SupplierIn, st=Depends(get_store)):
@@ -593,6 +642,18 @@ def _register_routes(app: FastAPI) -> None:
         st.put("suppliers", item)
         return _out(item)
 
+    @router.get("/factories")
+    def list_factories(
+        cluster_id: Optional[str] = Query(default=None, max_length=64),
+        st=Depends(get_store),
+    ):
+        if cluster_id is not None:
+            _get_or_404(st, "clusters", cluster_id, "cluster")
+            rows = list(st.query("factories", cluster_id=cluster_id))
+        else:
+            rows = list(st.list("factories"))
+        return _keyed_items("factories", [_as_dict(r) for r in rows])
+
     @router.post("/factories", status_code=201)
     def add_factory(body: FactoryIn, st=Depends(get_store)):
         _get_or_404(st, "clusters", body.cluster_id, "cluster")
@@ -602,6 +663,51 @@ def _register_routes(app: FastAPI) -> None:
             item["contact_phone"] = _store_phone_field(item["contact_phone"])
         st.put("factories", item)
         return _out(item)
+
+    @router.get("/stock")
+    def list_stock(
+        supplier_id: Optional[str] = Query(default=None, max_length=64),
+        st=Depends(get_store),
+    ):
+        if not supplier_id or not re.fullmatch(_ID_RE, supplier_id):
+            raise _ValidationFailure("supplier_id", "supplier_id query parameter is required")
+        _get_or_404(st, "suppliers", supplier_id, "supplier")
+        rows = [_as_dict(r) for r in st.query("stock", supplier_id=supplier_id)]
+        rows.sort(key=lambda r: str(r.get("observed_at", "")), reverse=True)
+        return _keyed_items("stock", rows)
+
+    @router.post("/stock/{stock_id}/confirm")
+    def confirm_stock(stock_id: str, body: StockActionIn, st=Depends(get_store)):
+        now = _now()
+
+        def op(tx):
+            rec = _owned_stock(tx, stock_id, body.supplier_id)
+            # Confirming means "still in stock": it resets the staleness clock and, if the
+            # listing already expired, renews it for the standard TTL.
+            rec["observed_at"] = _iso(now)
+            rec["confirmed_at"] = _iso(now)
+            expires = _parse_ts(rec.get("expires_at"))
+            if expires is None or expires <= now:
+                rec["expires_at"] = _iso(now + STOCK_TTL)
+            return tx.put("stock", stock_id, rec)
+
+        return _out(st.transact(op))
+
+    @router.delete("/stock/{stock_id}")
+    def delete_stock(
+        stock_id: str,
+        supplier_id: Optional[str] = Query(default=None, max_length=64),
+        st=Depends(get_store),
+    ):
+        if not supplier_id or not re.fullmatch(_ID_RE, supplier_id):
+            raise _ValidationFailure("supplier_id", "supplier_id query parameter is required")
+
+        def op(tx):
+            _owned_stock(tx, stock_id, supplier_id)
+            tx.delete("stock", stock_id)
+
+        st.transact(op)
+        return {"id": stock_id, "deleted": True}
 
     @router.post("/stock", status_code=201)
     def add_stock(body: StockIn, st=Depends(get_store)):
@@ -666,7 +772,9 @@ def _register_routes(app: FastAPI) -> None:
 
         if not text.strip():
             raise _ValidationFailure("text", "sheet is empty")
-        _get_or_404(st, "suppliers", supplier, "supplier")
+        supplier_doc = _get_or_404(st, "suppliers", supplier, "supplier")
+        # Counterfeit-flagged or quarantined suppliers are stored but never offered (contract section 7).
+        quarantined = bool(supplier_doc.get("counterfeit_flagged") or supplier_doc.get("quarantined"))
         try:
             result = ingest.ingest_stock_sheet(text, supplier, source)
         except ValueError as exc:
@@ -680,6 +788,9 @@ def _register_routes(app: FastAPI) -> None:
                 best = _best_match(_match_parts(parts, row.get("raw_name") or ""))
                 if best and best["score"] >= MATCH_CONFIDENCE_THRESHOLD:
                     row["part_id"] = best["part_id"]
+            if quarantined:
+                row["quarantined"] = True
+                row["status"] = "quarantine"
             rows.append(row)
 
         def persist(tx):
@@ -688,11 +799,16 @@ def _register_routes(app: FastAPI) -> None:
             return len(rows)
 
         stored = st.transact(persist)
+        reoffer = _reoffer_for_new_stock(st, rows, _now()) if not quarantined else {"considered": 0, "requests": []}
         rejected = result.get("rejected", [])
         return _out({
             "supplier_id": supplier,
             "source": source,
             "stored": stored,
+            "quarantined": quarantined,
+            "rows": rows[:200],
+            "rows_total": len(rows),
+            "reoffer": reoffer,
             "report": result.get("report", {}),
             "rejected": rejected[:50],
             "rejected_total": len(rejected),
@@ -701,6 +817,7 @@ def _register_routes(app: FastAPI) -> None:
     @router.get("/requests")
     def list_requests(
         factory_id: Optional[str] = Query(default=None, max_length=64),
+        supplier_id: Optional[str] = Query(default=None, max_length=64),
         status: Optional[Literal[
             "open", "matched", "no_match", "held", "accepted", "dispatched",
             "delivered", "closed", "dispatch_failed", "cancelled"]] = Query(default=None),
@@ -712,10 +829,31 @@ def _register_routes(app: FastAPI) -> None:
             filters["factory_id"] = factory_id
         if status:
             filters["status"] = status
-        rows = list(st.query("requests", **filters)) if filters else list(st.list("requests"))
-        rows = [_as_dict(r) for r in rows]
+        if supplier_id:
+            # Supplier queue: requests that have an offer to this supplier. Only that supplier's
+            # offers are embedded, so one supplier never sees another's offers.
+            if not re.fullmatch(_ID_RE, supplier_id):
+                raise _ValidationFailure("supplier_id", "supplier_id must look like S-001")
+            _get_or_404(st, "suppliers", supplier_id, "supplier")
+            offers = [_as_dict(o) for o in st.query("offers", supplier_id=supplier_id)]
+            by_request: dict[str, list[dict]] = {}
+            for offer in offers:
+                by_request.setdefault(offer.get("request_id"), []).append(offer)
+            rows = []
+            for rid, mine in by_request.items():
+                req = st.get("requests", rid) if rid else None
+                if req is None or (factory_id and req.get("factory_id") != factory_id):
+                    continue
+                if status and req.get("status") != status:
+                    continue
+                req = _as_dict(req)
+                req["offers"] = mine
+                rows.append(req)
+        else:
+            rows = list(st.query("requests", **filters)) if filters else list(st.list("requests"))
+            rows = [_as_dict(r) for r in rows]
         rows.sort(key=lambda r: str(r.get("created_at", "")), reverse=True)
-        return _items(rows)
+        return _keyed_items("requests", rows)
 
     @router.post("/requests", status_code=201)
     def create_request(
