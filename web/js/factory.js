@@ -9,7 +9,7 @@
  * when the API is unreachable. Every dynamic value is set with textContent, never innerHTML.
  */
 
-import { SpareSetuAPI as API } from "./api.js";
+import { SpareSetuAPI as API, CONSENT_HEADERS, ensureConsent, requireConsent } from "./api.js";
 
 const POLL_MS = 5000;            // tracker refresh while a request is open
 const SUGGEST_MS = 250;          // debounce for part suggestions
@@ -231,6 +231,7 @@ class FactoryPortal {
     this.abort = new AbortController();
     this.sig = { signal: this.abort.signal };
     this.ui = this.collectUi(root);
+    ensureConsent(this.ui.form, "I agree SpareSetu may share this request and my factory name with suppliers that match the part. [मैं सहमत हूँ]");
     this.s = {
       factoryId: null,
       factories: new Map(),
@@ -616,8 +617,7 @@ class FactoryPortal {
 
     const payload = {
       factory_id: fid,
-      part_query: text,
-      part_id: this.s.selectedPart ? this.s.selectedPart.id : null,
+      part_query: text,   // the API resolves the part from this text; it does not accept a part_id field
       qty_needed: qty,
       urgency: this.s.urgency,
     };
@@ -700,6 +700,7 @@ class FactoryPortal {
   async onSubmit(event) {
     event.preventDefault();
     if (this.s.submitting) return;
+    if (!requireConsent(this.ui.form)) return;
     const { errors, payload } = this.validate();
     this.clearAllFieldErrors();
     if (Object.keys(errors).length) {
@@ -713,7 +714,7 @@ class FactoryPortal {
     const key = this.s.pendingKey;
     this.setSubmitting(true);
     try {
-      const req = await API.post("/requests", payload, { "Idempotency-Key": key });
+      const req = await API.post("/requests", payload, { "Idempotency-Key": key, ...CONSENT_HEADERS });
       this.s.pendingKey = null;
       this.resetForm();
       this.s.history = [];   // history is stale now; reloaded on next visit

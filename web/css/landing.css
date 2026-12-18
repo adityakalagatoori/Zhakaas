@@ -1,9 +1,9 @@
 /* Landing page chrome: header, skip link, layout shell. Section styles live in web/sections/*.css. */
 
 :root {
-  --color-bg: #000000; --color-surface: #0c110c; --color-text: #f1f5f1;
-  --color-muted: #a9b8a9; --color-line: #24352a; --color-accent: #3ddc84;
-  --color-link: #7ef0b0; --color-warm: #ffb020; --ink-700: #d5e0d5;
+  --color-bg: #faf8ff; --color-surface: #ffffff; --color-text: #1e1433;
+  --color-muted: #5b4e7a; --color-line: #ddd3f5; --color-accent: #6d28d9;
+  --color-link: #a78bfa; --color-warm: #b45309; --ink-700: #3b2c5e;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -14,7 +14,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 
 .skip-link {
   position: absolute; left: 12px; top: -48px; z-index: 100;
-  background: var(--color-accent); color: #000; padding: 8px 12px; border-radius: 8px; font-weight: 700;
+  background: var(--color-accent); color: #ffffff; padding: 8px 12px; border-radius: 8px; font-weight: 700;
 }
 .skip-link:focus { top: 12px; }
 
@@ -22,7 +22,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 14px 16px; border-bottom: 1px solid var(--color-line);
-  background: rgba(0, 0, 0, .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: rgba(250, 248, 255, .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   flex-wrap: wrap;
 }
 .brand { font-weight: 800; letter-spacing: .02em; color: var(--color-accent); text-decoration: none; font-size: 18px; }

@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SpareSetu · Find the missing spare part</title>
   <meta name="description" content="SpareSetu finds the spare part your factory line needs from nearby factories, dealers and repair shops, so downtime is cut.">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%233ddc84' stroke-width='6'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%233ddc84'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#faf8ff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%236d28d9' stroke-width='6'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%236d28d9'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="css/scroll.css">
   <link rel="stylesheet" href="css/scene3d.css">
   <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/fx.css">
   <link rel="stylesheet" href="sections/v1-hero.css">
   <link rel="stylesheet" href="sections/v2-story.css">
   <link rel="stylesheet" href="sections/v3-flow.css">
@@ -38,7 +39,7 @@
   <script type="module" src="js/map.js" defer></script>
   <script type="module" src="js/landing.js" defer></script>
 </head>
-<body>
+<body data-fx-page="landing" data-fx-float="off">
   <a class="skip-link" href="#view">Skip to content</a>
 
   <header class="site-top">
@@ -415,30 +416,30 @@
   <svg class="v5p-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
     <defs>
       <radialGradient id="v5p-g-green" cx="35%" cy="28%" r="80%">
-        <stop offset="0" stop-color="#a6ffd0"/>
-        <stop offset=".45" stop-color="#3ddc84"/>
-        <stop offset="1" stop-color="#14794a"/>
+        <stop offset="0" stop-color="#a78bfa"/>
+        <stop offset=".45" stop-color="#6d28d9"/>
+        <stop offset="1" stop-color="#d1bdf4"/>
       </radialGradient>
       <radialGradient id="v5p-g-amber" cx="35%" cy="28%" r="80%">
-        <stop offset="0" stop-color="#ffe6ae"/>
-        <stop offset=".5" stop-color="#ffb020"/>
-        <stop offset="1" stop-color="#9a5f00"/>
+        <stop offset="0" stop-color="#ede9fe"/>
+        <stop offset=".5" stop-color="#6d28d9"/>
+        <stop offset="1" stop-color="#4c1d95"/>
       </radialGradient>
       <radialGradient id="v5p-g-surface" cx="30%" cy="22%" r="85%">
-        <stop offset="0" stop-color="#2d3e2f"/>
-        <stop offset=".6" stop-color="#161f17"/>
-        <stop offset="1" stop-color="#0b100b"/>
+        <stop offset="0" stop-color="#dbd0ef"/>
+        <stop offset=".6" stop-color="#e7e0f5"/>
+        <stop offset="1" stop-color="#ede8f7"/>
       </radialGradient>
       <radialGradient id="v5p-g-base" cx="50%" cy="30%" r="75%">
-        <stop offset="0" stop-color="#1d2b1f"/>
-        <stop offset="1" stop-color="#050805"/>
+        <stop offset="0" stop-color="#e3daf3"/>
+        <stop offset="1" stop-color="#f3efff"/>
       </radialGradient>
       <radialGradient id="v5p-g-shine" cx="50%" cy="50%" r="50%">
         <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
         <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </radialGradient>
       <filter id="v5p-f-clay" x="-30%" y="-30%" width="160%" height="170%">
-        <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity=".6"/>
+        <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#faf8ff" flood-opacity=".6"/>
       </filter>
     </defs>
   </svg>
@@ -460,27 +461,27 @@
               <title id="v5p-s1-t">Clay clipboard with a request form and an amber machine part</title>
               <ellipse class="v5p-shadow" cx="240" cy="372" rx="170" ry="20"/>
               <g class="v5p-float">
-                <rect x="140" y="70" width="200" height="262" rx="34" fill="url(#v5p-g-surface)" stroke="#24352a" stroke-width="2" filter="url(#v5p-f-clay)"/>
+                <rect x="140" y="70" width="200" height="262" rx="34" fill="url(#v5p-g-surface)" stroke="#ddd3f5" stroke-width="2" filter="url(#v5p-f-clay)"/>
                 <ellipse cx="236" cy="104" rx="70" ry="12" fill="url(#v5p-g-shine)"/>
                 <rect x="200" y="50" width="80" height="40" rx="18" fill="url(#v5p-g-green)" filter="url(#v5p-f-clay)"/>
-                <circle cx="240" cy="70" r="7" fill="#0b100b"/>
-                <rect x="172" y="132" width="136" height="16" rx="8" fill="#3ddc84" opacity=".9"/>
-                <rect x="172" y="166" width="112" height="13" rx="6.5" fill="#a9b8a9" opacity=".5"/>
-                <rect x="172" y="194" width="136" height="13" rx="6.5" fill="#a9b8a9" opacity=".35"/>
-                <rect x="172" y="222" width="86" height="13" rx="6.5" fill="#a9b8a9" opacity=".35"/>
-                <rect x="172" y="262" width="136" height="36" rx="14" fill="#0d2416" stroke="#3ddc84" stroke-opacity=".5"/>
-                <text x="240" y="285" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#3ddc84">REQUEST</text>
+                <circle cx="240" cy="70" r="7" fill="#ede8f7"/>
+                <rect x="172" y="132" width="136" height="16" rx="8" fill="#6d28d9" opacity=".9"/>
+                <rect x="172" y="166" width="112" height="13" rx="6.5" fill="#5b4e7a" opacity=".5"/>
+                <rect x="172" y="194" width="136" height="13" rx="6.5" fill="#5b4e7a" opacity=".35"/>
+                <rect x="172" y="222" width="86" height="13" rx="6.5" fill="#5b4e7a" opacity=".35"/>
+                <rect x="172" y="262" width="136" height="36" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-opacity=".5"/>
+                <text x="240" y="285" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#6d28d9">REQUEST</text>
               </g>
-              <circle class="v5p-ring" cx="352" cy="118" r="54" fill="none" stroke="#ffb020" stroke-opacity=".45" stroke-width="3"/>
+              <circle class="v5p-ring" cx="352" cy="118" r="54" fill="none" stroke="#6d28d9" stroke-opacity=".45" stroke-width="3"/>
               <g class="v5p-float">
                 <circle cx="352" cy="118" r="44" fill="url(#v5p-g-amber)" filter="url(#v5p-f-clay)"/>
-                <polygon points="374,118 363,137 341,137 330,118 341,99 363,99" fill="#8a5500"/>
-                <circle cx="352" cy="118" r="10" fill="#0b100b"/>
+                <polygon points="374,118 363,137 341,137 330,118 341,99 363,99" fill="#4c1d95"/>
+                <circle cx="352" cy="118" r="10" fill="#ede8f7"/>
               </g>
               <g class="v5p-float">
                 <circle cx="112" cy="262" r="30" fill="url(#v5p-g-green)" filter="url(#v5p-f-clay)"/>
-                <rect x="97" y="258" width="30" height="8" rx="4" fill="#000"/>
-                <rect x="108" y="248" width="8" height="28" rx="4" fill="#000"/>
+                <rect x="97" y="258" width="30" height="8" rx="4" fill="#faf8ff"/>
+                <rect x="108" y="248" width="8" height="28" rx="4" fill="#faf8ff"/>
               </g>
             </svg>
             <figcaption class="v5p-caption"><span>1</span> Raise request</figcaption>
@@ -489,32 +490,32 @@
           <figure class="v5p-scene" data-scene="2">
             <svg class="v5p-art" viewBox="0 0 480 420" role="img" aria-labelledby="v5p-s2-t">
               <title id="v5p-s2-t">Clay map with three warehouses and a matched green location pin</title>
-              <ellipse cx="240" cy="356" rx="200" ry="40" fill="url(#v5p-g-base)" stroke="#24352a" stroke-width="2"/>
+              <ellipse cx="240" cy="356" rx="200" ry="40" fill="url(#v5p-g-base)" stroke="#ddd3f5" stroke-width="2"/>
               <path class="v5p-dash" d="M240 262 L118 266"/>
               <path class="v5p-dash" d="M240 262 L372 262"/>
               <path class="v5p-dash" d="M240 262 L333 176"/>
-              <ellipse class="v5p-ring" cx="240" cy="262" rx="64" ry="15" fill="none" stroke="#3ddc84" stroke-width="3"/>
+              <ellipse class="v5p-ring" cx="240" cy="262" rx="64" ry="15" fill="none" stroke="#6d28d9" stroke-width="3"/>
               <g filter="url(#v5p-f-clay)">
                 <rect x="70" y="236" width="96" height="70" rx="16" fill="url(#v5p-g-surface)"/>
                 <rect x="62" y="220" width="112" height="24" rx="12" fill="url(#v5p-g-amber)"/>
-                <rect x="98" y="266" width="40" height="40" rx="8" fill="#0b100b"/>
+                <rect x="98" y="266" width="40" height="40" rx="8" fill="#ede8f7"/>
               </g>
               <g filter="url(#v5p-f-clay)">
                 <rect x="322" y="214" width="100" height="92" rx="18" fill="url(#v5p-g-surface)"/>
                 <rect x="314" y="198" width="116" height="24" rx="12" fill="url(#v5p-g-green)"/>
-                <rect x="364" y="258" width="36" height="48" rx="8" fill="#0b100b"/>
+                <rect x="364" y="258" width="36" height="48" rx="8" fill="#ede8f7"/>
               </g>
               <g filter="url(#v5p-f-clay)">
                 <rect x="296" y="112" width="74" height="66" rx="16" fill="url(#v5p-g-surface)"/>
                 <rect x="290" y="96" width="86" height="22" rx="11" fill="url(#v5p-g-amber)"/>
               </g>
               <path d="M240 150 C212 150 194 170 194 196 C194 226 240 262 240 262 C240 262 286 226 286 196 C286 170 268 150 240 150 Z" fill="url(#v5p-g-green)" filter="url(#v5p-f-clay)"/>
-              <circle cx="240" cy="196" r="13" fill="#0b100b"/>
-              <text x="118" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#a9b8a9">2.1 km</text>
-              <text x="372" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#a9b8a9">0.8 km</text>
+              <circle cx="240" cy="196" r="13" fill="#ede8f7"/>
+              <text x="118" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#5b4e7a">2.1 km</text>
+              <text x="372" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#5b4e7a">0.8 km</text>
               <g class="v5p-pop" filter="url(#v5p-f-clay)">
                 <circle cx="420" cy="150" r="30" fill="url(#v5p-g-green)"/>
-                <path d="M406 150 l10 10 l18 -20" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M406 150 l10 10 l18 -20" fill="none" stroke="#faf8ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
             </svg>
             <figcaption class="v5p-caption"><span>2</span> Nearby stock matched</figcaption>
@@ -526,20 +527,20 @@
               <ellipse class="v5p-shadow" cx="240" cy="362" rx="200" ry="22"/>
               <path class="v5p-dash" d="M46 190 H100 M40 226 H104 M60 262 H98" stroke-width="8" opacity=".45"/>
               <g class="v5p-float">
-                <rect x="118" y="176" width="204" height="134" rx="30" fill="url(#v5p-g-surface)" stroke="#24352a" stroke-width="2" filter="url(#v5p-f-clay)"/>
-                <rect x="326" y="214" width="72" height="96" rx="26" fill="url(#v5p-g-surface)" stroke="#24352a" stroke-width="2" filter="url(#v5p-f-clay)"/>
-                <rect x="342" y="228" width="40" height="30" rx="10" fill="#3ddc84" opacity=".35"/>
-                <rect x="118" y="280" width="204" height="10" rx="5" fill="#3ddc84" opacity=".5"/>
-                <circle cx="176" cy="316" r="30" fill="#0b100b" stroke="#3ddc84" stroke-width="6"/>
-                <circle cx="360" cy="316" r="30" fill="#0b100b" stroke="#3ddc84" stroke-width="6"/>
+                <rect x="118" y="176" width="204" height="134" rx="30" fill="url(#v5p-g-surface)" stroke="#ddd3f5" stroke-width="2" filter="url(#v5p-f-clay)"/>
+                <rect x="326" y="214" width="72" height="96" rx="26" fill="url(#v5p-g-surface)" stroke="#ddd3f5" stroke-width="2" filter="url(#v5p-f-clay)"/>
+                <rect x="342" y="228" width="40" height="30" rx="10" fill="#6d28d9" opacity=".35"/>
+                <rect x="118" y="280" width="204" height="10" rx="5" fill="#6d28d9" opacity=".5"/>
+                <circle cx="176" cy="316" r="30" fill="#ede8f7" stroke="#6d28d9" stroke-width="6"/>
+                <circle cx="360" cy="316" r="30" fill="#ede8f7" stroke="#6d28d9" stroke-width="6"/>
               </g>
               <g class="v5p-float">
                 <rect x="146" y="112" width="128" height="90" rx="16" fill="url(#v5p-g-amber)" filter="url(#v5p-f-clay)"/>
-                <rect x="204" y="112" width="16" height="90" fill="#ffe6ae" opacity=".85"/>
+                <rect x="204" y="112" width="16" height="90" fill="#ede9fe" opacity=".85"/>
               </g>
               <g class="v5p-pop" filter="url(#v5p-f-clay)">
                 <circle cx="404" cy="96" r="40" fill="url(#v5p-g-green)"/>
-                <path d="M386 96 l13 13 l24 -28" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M386 96 l13 13 l24 -28" fill="none" stroke="#faf8ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
             </svg>
             <figcaption class="v5p-caption"><span>3</span> Part delivered</figcaption>
@@ -609,32 +610,32 @@
 <svg class="vgal-defs" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="vg-g-green" cx="35%" cy="28%" r="75%">
-      <stop offset="0" stop-color="#c4ffdf"/>
-      <stop offset="0.45" stop-color="#3ddc84"/>
-      <stop offset="1" stop-color="#11613a"/>
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="0.45" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#d8c7f5"/>
     </radialGradient>
     <radialGradient id="vg-g-steel" cx="35%" cy="28%" r="75%">
       <stop offset="0" stop-color="#f2f6f9"/>
-      <stop offset="0.5" stop-color="#8d9bab"/>
+      <stop offset="0.5" stop-color="#6d5c8a"/>
       <stop offset="1" stop-color="#354150"/>
     </radialGradient>
     <radialGradient id="vg-g-slate" cx="35%" cy="28%" r="80%">
       <stop offset="0" stop-color="#e4ebf1"/>
-      <stop offset="0.55" stop-color="#7f8e9e"/>
-      <stop offset="1" stop-color="#2b3642"/>
+      <stop offset="0.55" stop-color="#6d5c8a"/>
+      <stop offset="1" stop-color="#6d5c8a"/>
     </radialGradient>
     <radialGradient id="vg-g-amber" cx="35%" cy="28%" r="75%">
-      <stop offset="0" stop-color="#ffeabb"/>
-      <stop offset="0.5" stop-color="#ffb020"/>
-      <stop offset="1" stop-color="#8a5300"/>
+      <stop offset="0" stop-color="#ede9fe"/>
+      <stop offset="0.5" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#4c1d95"/>
     </radialGradient>
     <radialGradient id="vg-g-rubber" cx="35%" cy="28%" r="75%">
-      <stop offset="0" stop-color="#7a8089"/>
-      <stop offset="0.5" stop-color="#272b31"/>
-      <stop offset="1" stop-color="#050607"/>
+      <stop offset="0" stop-color="#6d5c8a"/>
+      <stop offset="0.5" stop-color="#e4e2e8"/>
+      <stop offset="1" stop-color="#f1eff4"/>
     </radialGradient>
     <filter id="vg-f-soft" x="-25%" y="-25%" width="150%" height="170%">
-      <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#000" flood-opacity="0.6"/>
+      <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#faf8ff" flood-opacity="0.6"/>
     </filter>
   </defs>
 </svg>
@@ -658,10 +659,10 @@
               <figure class="vgal-art">
                 <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s1" focusable="false">
                   <title id="vgal-s1">Bearing: clay drawing of a ball bearing</title>
-                  <ellipse cx="100" cy="178" rx="64" ry="9" fill="#000" opacity="0.5"/>
+                  <ellipse cx="100" cy="178" rx="64" ry="9" fill="#faf8ff" opacity="0.5"/>
                   <g filter="url(#vg-f-soft)">
                     <circle cx="100" cy="100" r="72" fill="url(#vg-g-steel)"/>
-                    <circle cx="100" cy="100" r="60" fill="#161c23"/>
+                    <circle cx="100" cy="100" r="60" fill="#4c3a7a"/>
                     <circle cx="100" cy="50" r="11" fill="url(#vg-g-steel)"/>
                     <circle cx="150" cy="100" r="11" fill="url(#vg-g-steel)"/>
                     <circle cx="100" cy="150" r="11" fill="url(#vg-g-steel)"/>
@@ -671,9 +672,9 @@
                     <circle cx="64.6" cy="135.4" r="11" fill="url(#vg-g-steel)"/>
                     <circle cx="64.6" cy="64.6" r="11" fill="url(#vg-g-steel)"/>
                     <circle cx="100" cy="100" r="38" fill="url(#vg-g-steel)"/>
-                    <circle cx="100" cy="100" r="19" fill="#0b0f13"/>
+                    <circle cx="100" cy="100" r="19" fill="#4c3a7a"/>
                   </g>
-                  <path d="M42 82 A 62 62 0 0 1 96 38" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M42 82 A 62 62 0 0 1 96 38" fill="none" stroke="#5b4e7a" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round"/>
                 </svg>
               </figure>
               <div class="vgal-body">
@@ -690,16 +691,16 @@
               <figure class="vgal-art">
                 <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s2" focusable="false">
                   <title id="vgal-s2">Belt: clay drawing of a V-belt around two pulleys</title>
-                  <ellipse cx="100" cy="178" rx="70" ry="9" fill="#000" opacity="0.5"/>
+                  <ellipse cx="100" cy="178" rx="70" ry="9" fill="#faf8ff" opacity="0.5"/>
                   <g filter="url(#vg-f-soft)">
                     <circle cx="58" cy="100" r="42" fill="url(#vg-g-steel)"/>
                     <circle cx="142" cy="100" r="42" fill="url(#vg-g-steel)"/>
-                    <path d="M58 60 H142 A40 40 0 0 1 142 140 H58 A40 40 0 0 1 58 60 Z" fill="none" stroke="#14171b" stroke-width="22" stroke-linejoin="round"/>
-                    <path d="M58 60 H142 A40 40 0 0 1 142 140 H58 A40 40 0 0 1 58 60 Z" fill="none" stroke="#3a424c" stroke-width="3" stroke-dasharray="4 7"/>
-                    <circle cx="58" cy="100" r="11" fill="#161c23"/>
-                    <circle cx="142" cy="100" r="11" fill="#161c23"/>
+                    <path d="M58 60 H142 A40 40 0 0 1 142 140 H58 A40 40 0 0 1 58 60 Z" fill="none" stroke="#ebe9ef" stroke-width="22" stroke-linejoin="round"/>
+                    <path d="M58 60 H142 A40 40 0 0 1 142 140 H58 A40 40 0 0 1 58 60 Z" fill="none" stroke="#dcd9e2" stroke-width="3" stroke-dasharray="4 7"/>
+                    <circle cx="58" cy="100" r="11" fill="#4c3a7a"/>
+                    <circle cx="142" cy="100" r="11" fill="#4c3a7a"/>
                   </g>
-                  <path d="M72 46 H128" stroke="#fff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M72 46 H128" stroke="#5b4e7a" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
                 </svg>
               </figure>
               <div class="vgal-body">
@@ -716,18 +717,18 @@
               <figure class="vgal-art">
                 <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s3" focusable="false">
                   <title id="vgal-s3">Sensor: clay drawing of an inductive proximity sensor</title>
-                  <ellipse cx="100" cy="178" rx="60" ry="9" fill="#000" opacity="0.5"/>
-                  <path d="M100 128 C100 162 126 160 150 170" fill="none" stroke="#14171b" stroke-width="9" stroke-linecap="round"/>
+                  <ellipse cx="100" cy="178" rx="60" ry="9" fill="#faf8ff" opacity="0.5"/>
+                  <path d="M100 128 C100 162 126 160 150 170" fill="none" stroke="#ebe9ef" stroke-width="9" stroke-linecap="round"/>
                   <g filter="url(#vg-f-soft)">
                     <rect x="78" y="26" width="44" height="42" rx="8" fill="url(#vg-g-steel)"/>
-                    <ellipse cx="100" cy="26" rx="22" ry="8" fill="#161c23"/>
+                    <ellipse cx="100" cy="26" rx="22" ry="8" fill="#4c3a7a"/>
                     <rect x="52" y="60" width="96" height="72" rx="16" fill="url(#vg-g-slate)"/>
-                    <circle cx="66" cy="74" r="3.5" fill="#aab6c2"/>
-                    <circle cx="134" cy="74" r="3.5" fill="#aab6c2"/>
-                    <circle cx="66" cy="118" r="3.5" fill="#aab6c2"/>
-                    <circle cx="134" cy="118" r="3.5" fill="#aab6c2"/>
+                    <circle cx="66" cy="74" r="3.5" fill="#6d5c8a"/>
+                    <circle cx="134" cy="74" r="3.5" fill="#6d5c8a"/>
+                    <circle cx="66" cy="118" r="3.5" fill="#6d5c8a"/>
+                    <circle cx="134" cy="118" r="3.5" fill="#6d5c8a"/>
                   </g>
-                  <circle cx="100" cy="96" r="11" fill="#3ddc84" opacity="0.35"/>
+                  <circle cx="100" cy="96" r="11" fill="#6d28d9" opacity="0.35"/>
                   <circle cx="100" cy="96" r="7" fill="url(#vg-g-green)"/>
                 </svg>
               </figure>
@@ -745,7 +746,7 @@
               <figure class="vgal-art">
                 <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s4" focusable="false">
                   <title id="vgal-s4">Valve: clay drawing of a 1/2 inch ball valve</title>
-                  <ellipse cx="100" cy="178" rx="82" ry="9" fill="#000" opacity="0.5"/>
+                  <ellipse cx="100" cy="178" rx="82" ry="9" fill="#faf8ff" opacity="0.5"/>
                   <g filter="url(#vg-f-soft)">
                     <rect x="18" y="92" width="164" height="18" rx="7" fill="url(#vg-g-steel)"/>
                     <rect x="14" y="84" width="12" height="34" rx="4" fill="url(#vg-g-steel)"/>
@@ -754,8 +755,8 @@
                     <rect x="93" y="42" width="14" height="40" rx="4" fill="url(#vg-g-steel)"/>
                     <rect x="62" y="30" width="76" height="16" rx="8" fill="url(#vg-g-green)"/>
                   </g>
-                  <path d="M78 36 H118" stroke="#fff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M80 112 H120" stroke="#fff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M78 36 H118" stroke="#5b4e7a" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M80 112 H120" stroke="#5b4e7a" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
                 </svg>
               </figure>
               <div class="vgal-body">
@@ -772,16 +773,16 @@
               <figure class="vgal-art">
                 <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s5" focusable="false">
                   <title id="vgal-s5">Motor: clay drawing of a three-phase induction motor</title>
-                  <ellipse cx="100" cy="178" rx="78" ry="9" fill="#000" opacity="0.5"/>
+                  <ellipse cx="100" cy="178" rx="78" ry="9" fill="#faf8ff" opacity="0.5"/>
                   <g filter="url(#vg-f-soft)">
                     <rect x="26" y="70" width="118" height="62" rx="14" fill="url(#vg-g-slate)"/>
                     <rect x="144" y="90" width="26" height="22" rx="4" fill="url(#vg-g-steel)"/>
                     <rect x="168" y="78" width="9" height="46" rx="3" fill="url(#vg-g-steel)"/>
                     <rect x="66" y="40" width="48" height="32" rx="7" fill="url(#vg-g-steel)"/>
-                    <rect x="44" y="132" width="16" height="12" rx="3" fill="#14171b"/>
-                    <rect x="114" y="132" width="16" height="12" rx="3" fill="#14171b"/>
+                    <rect x="44" y="132" width="16" height="12" rx="3" fill="#ebe9ef"/>
+                    <rect x="114" y="132" width="16" height="12" rx="3" fill="#ebe9ef"/>
                   </g>
-                  <g fill="#2b3642" opacity="0.8">
+                  <g fill="#6d5c8a" opacity="0.8">
                     <rect x="42" y="78" width="5" height="46" rx="2"/>
                     <rect x="56" y="78" width="5" height="46" rx="2"/>
                     <rect x="70" y="78" width="5" height="46" rx="2"/>
@@ -789,9 +790,9 @@
                     <rect x="98" y="78" width="5" height="46" rx="2"/>
                     <rect x="112" y="78" width="5" height="46" rx="2"/>
                   </g>
-                  <circle cx="78" cy="56" r="3" fill="#aab6c2"/>
-                  <circle cx="98" cy="56" r="3" fill="#aab6c2"/>
-                  <path d="M36 80 H128" stroke="#fff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="78" cy="56" r="3" fill="#6d5c8a"/>
+                  <circle cx="98" cy="56" r="3" fill="#6d5c8a"/>
+                  <path d="M36 80 H128" stroke="#5b4e7a" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
                 </svg>
               </figure>
               <div class="vgal-body">
@@ -808,17 +809,17 @@
               <figure class="vgal-art">
                 <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s6" focusable="false">
                   <title id="vgal-s6">Gearbox: clay drawing of two meshing gears in a housing</title>
-                  <ellipse cx="100" cy="178" rx="82" ry="9" fill="#000" opacity="0.5"/>
+                  <ellipse cx="100" cy="178" rx="82" ry="9" fill="#faf8ff" opacity="0.5"/>
                   <g filter="url(#vg-f-soft)">
                     <rect x="16" y="54" width="168" height="92" rx="20" fill="url(#vg-g-slate)"/>
                     <circle cx="74" cy="100" r="34" fill="none" stroke="url(#vg-g-steel)" stroke-width="14" stroke-dasharray="7 7"/>
                     <circle cx="74" cy="100" r="28" fill="url(#vg-g-steel)"/>
-                    <circle cx="74" cy="100" r="8" fill="#14171b"/>
+                    <circle cx="74" cy="100" r="8" fill="#ebe9ef"/>
                     <circle cx="128" cy="100" r="28" fill="none" stroke="url(#vg-g-amber)" stroke-width="13" stroke-dasharray="6 6"/>
                     <circle cx="128" cy="100" r="22" fill="url(#vg-g-amber)"/>
-                    <circle cx="128" cy="100" r="7" fill="#14171b"/>
+                    <circle cx="128" cy="100" r="7" fill="#ebe9ef"/>
                   </g>
-                  <path d="M30 70 H90" stroke="#fff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M30 70 H90" stroke="#5b4e7a" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
                 </svg>
               </figure>
               <div class="vgal-body">
@@ -835,12 +836,12 @@
               <figure class="vgal-art">
                 <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s7" focusable="false">
                   <title id="vgal-s7">O-ring: clay drawing of a rubber O-ring</title>
-                  <ellipse cx="100" cy="178" rx="58" ry="8" fill="#000" opacity="0.5"/>
+                  <ellipse cx="100" cy="178" rx="58" ry="8" fill="#faf8ff" opacity="0.5"/>
                   <g filter="url(#vg-f-soft)">
                     <circle cx="100" cy="100" r="52" fill="none" stroke="url(#vg-g-rubber)" stroke-width="32"/>
                   </g>
-                  <path d="M68 68 A 50 50 0 0 1 100 50" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
-                  <circle cx="100" cy="100" r="52" fill="none" stroke="#000" stroke-opacity="0.25" stroke-width="2"/>
+                  <path d="M68 68 A 50 50 0 0 1 100 50" fill="none" stroke="#5b4e7a" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="100" cy="100" r="52" fill="none" stroke="#faf8ff" stroke-opacity="0.25" stroke-width="2"/>
                 </svg>
               </figure>
               <div class="vgal-body">
@@ -889,58 +890,58 @@
       <svg class="v7c-art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="v7c-b-belt" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#b3a897"/>
-            <stop offset="1" stop-color="#6f6559"/>
+            <stop offset="0" stop-color="#6d5c8a"/>
+            <stop offset="1" stop-color="#5f5078"/>
           </linearGradient>
           <linearGradient id="v7c-b-body" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#b9ad9c"/>
-            <stop offset="1" stop-color="#7a6f62"/>
+            <stop offset="0" stop-color="#6d5c8a"/>
+            <stop offset="1" stop-color="#685884"/>
           </linearGradient>
           <radialGradient id="v7c-b-stop" cx="0.35" cy="0.3" r="0.8">
-            <stop offset="0" stop-color="#ffb3ae"/>
-            <stop offset="0.5" stop-color="#e0605a"/>
-            <stop offset="1" stop-color="#8e2d29"/>
+            <stop offset="0" stop-color="#ede9fe"/>
+            <stop offset="0.5" stop-color="#6d28d9"/>
+            <stop offset="1" stop-color="#4c1d95"/>
           </radialGradient>
           <linearGradient id="v7c-b-paper" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#fbf7ee"/>
             <stop offset="1" stop-color="#e4dccb"/>
           </linearGradient>
           <filter id="v7c-b-soft" x="-20%" y="-20%" width="140%" height="150%">
-            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#faf8ff" flood-opacity="0.45"/>
           </filter>
         </defs>
         <!-- backdrop clay tile -->
-        <rect x="8" y="8" width="384" height="244" rx="34" fill="#15191a"/>
+        <rect x="8" y="8" width="384" height="244" rx="34" fill="#ebe9ee"/>
         <!-- stopped conveyor -->
         <rect x="30" y="178" width="340" height="36" rx="18" fill="url(#v7c-b-belt)" filter="url(#v7c-b-soft)"/>
-        <circle cx="52" cy="196" r="9" fill="#554d43"/>
-        <circle cx="348" cy="196" r="9" fill="#554d43"/>
-        <path d="M70 186h260M70 206h260" stroke="#8d8273" stroke-width="3" stroke-dasharray="10 8" opacity="0.6"/>
+        <circle cx="52" cy="196" r="9" fill="#d9d6df"/>
+        <circle cx="348" cy="196" r="9" fill="#d9d6df"/>
+        <path d="M70 186h260M70 206h260" stroke="#6d5c8a" stroke-width="3" stroke-dasharray="10 8" opacity="0.6"/>
         <!-- machine body -->
         <rect x="150" y="84" width="122" height="96" rx="26" fill="url(#v7c-b-body)" filter="url(#v7c-b-soft)"/>
         <rect x="162" y="96" width="98" height="18" rx="9" fill="#ffffff" opacity="0.14"/>
         <!-- red stop lamp -->
         <circle cx="211" cy="66" r="15" fill="url(#v7c-b-stop)" filter="url(#v7c-b-soft)"/>
-        <ellipse cx="205" cy="60" rx="5" ry="3" fill="#fff" opacity="0.7"/>
+        <ellipse cx="205" cy="60" rx="5" ry="3" fill="#5b4e7a" opacity="0.7"/>
         <!-- stuck gear -->
-        <circle cx="94" cy="132" r="28" fill="#877b6c" filter="url(#v7c-b-soft)"/>
-        <circle cx="94" cy="132" r="28" fill="none" stroke="#5d5349" stroke-width="7" stroke-dasharray="6 7"/>
-        <circle cx="94" cy="132" r="11" fill="#4c4339"/>
+        <circle cx="94" cy="132" r="28" fill="#6d5c8a" filter="url(#v7c-b-soft)"/>
+        <circle cx="94" cy="132" r="28" fill="none" stroke="#4f4264" stroke-width="7" stroke-dasharray="6 7"/>
+        <circle cx="94" cy="132" r="11" fill="#dcd9e2"/>
         <!-- X on the bearing -->
-        <path d="M84 122l20 20M104 122l-20 20" stroke="#e0605a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M84 122l20 20M104 122l-20 20" stroke="#6d28d9" stroke-width="5" stroke-linecap="round"/>
         <!-- paper ledger -->
         <rect x="282" y="34" width="92" height="124" rx="12" fill="url(#v7c-b-paper)" filter="url(#v7c-b-soft)" transform="rotate(-4 328 96)"/>
-        <path d="M296 62h64M296 78h64M296 94h50M296 110h58M296 126h40" stroke="#b7ab98" stroke-width="3" stroke-linecap="round" transform="rotate(-4 328 96)"/>
+        <path d="M296 62h64M296 78h64M296 94h50M296 110h58M296 126h40" stroke="#6d5c8a" stroke-width="3" stroke-linecap="round" transform="rotate(-4 328 96)"/>
         <rect x="292" y="40" width="72" height="10" rx="5" fill="#c9bea9" transform="rotate(-4 328 96)"/>
         <!-- red "3 DAYS" stamp -->
         <g transform="rotate(-14 326 118)">
-          <rect x="290" y="106" width="76" height="26" rx="6" fill="none" stroke="#e0605a" stroke-width="3"/>
-          <text x="328" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="800" fill="#e0605a">3 DAYS</text>
+          <rect x="290" y="106" width="76" height="26" rx="6" fill="none" stroke="#6d28d9" stroke-width="3"/>
+          <text x="328" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="800" fill="#6d28d9">3 DAYS</text>
         </g>
         <!-- phone with ringing waves -->
-        <rect x="40" y="46" width="52" height="84" rx="14" fill="#8a7e6f" filter="url(#v7c-b-soft)"/>
-        <rect x="48" y="58" width="36" height="52" rx="6" fill="#2b2a26"/>
-        <path d="M30 70q-8 12 0 24M18 62q-14 20 0 40" fill="none" stroke="#e0605a" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+        <rect x="40" y="46" width="52" height="84" rx="14" fill="#6d5c8a" filter="url(#v7c-b-soft)"/>
+        <rect x="48" y="58" width="36" height="52" rx="6" fill="#e5e3e9"/>
+        <path d="M30 70q-8 12 0 24M18 62q-14 20 0 40" fill="none" stroke="#6d28d9" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
       </svg>
       <ul class="v7c-facts">
         <li><span class="v7c-dot v7c-dot-bad" aria-hidden="true"></span>Line stopped 3 days (3 दिन तक लाइन बंद)</li>
@@ -955,68 +956,68 @@
       <svg class="v7c-art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="v7c-a-belt" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#5ff0a6"/>
-            <stop offset="1" stop-color="#1c9a5b"/>
+            <stop offset="0" stop-color="#6316e9"/>
+            <stop offset="1" stop-color="#4a1c9a"/>
           </linearGradient>
           <linearGradient id="v7c-a-body" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#7ff5b8"/>
-            <stop offset="1" stop-color="#1f8f57"/>
+            <stop offset="0" stop-color="#6212ed"/>
+            <stop offset="1" stop-color="#481f8f"/>
           </linearGradient>
           <radialGradient id="v7c-a-lamp" cx="0.35" cy="0.3" r="0.8">
-            <stop offset="0" stop-color="#e9fff3"/>
-            <stop offset="0.5" stop-color="#3ddc84"/>
-            <stop offset="1" stop-color="#17703f"/>
+            <stop offset="0" stop-color="#a78bfa"/>
+            <stop offset="0.5" stop-color="#6d28d9"/>
+            <stop offset="1" stop-color="#d3c1f2"/>
           </radialGradient>
           <linearGradient id="v7c-a-van" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#fbfff9"/>
-            <stop offset="1" stop-color="#cfe9d8"/>
+            <stop offset="0" stop-color="#a78bfa"/>
+            <stop offset="1" stop-color="#3e246b"/>
           </linearGradient>
           <radialGradient id="v7c-a-bearing" cx="0.4" cy="0.35" r="0.8">
             <stop offset="0" stop-color="#e8f7ff"/>
-            <stop offset="1" stop-color="#7d93a6"/>
+            <stop offset="1" stop-color="#6d5c8a"/>
           </radialGradient>
           <filter id="v7c-a-soft" x="-20%" y="-20%" width="140%" height="150%">
-            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#faf8ff" flood-opacity="0.4"/>
           </filter>
         </defs>
         <!-- backdrop clay tile -->
-        <rect x="8" y="8" width="384" height="244" rx="34" fill="#0b1a10"/>
+        <rect x="8" y="8" width="384" height="244" rx="34" fill="#ebe5f6"/>
         <!-- running conveyor with direction chevrons -->
         <rect x="30" y="178" width="340" height="36" rx="18" fill="url(#v7c-a-belt)" filter="url(#v7c-a-soft)"/>
-        <circle cx="52" cy="196" r="9" fill="#11532f"/>
-        <circle cx="348" cy="196" r="9" fill="#11532f"/>
-        <path d="M120 196l10-8v16zM200 196l10-8v16zM280 196l10-8v16z" fill="#e9fff3" opacity="0.8"/>
+        <circle cx="52" cy="196" r="9" fill="#dbcdf5"/>
+        <circle cx="348" cy="196" r="9" fill="#dbcdf5"/>
+        <path d="M120 196l10-8v16zM200 196l10-8v16zM280 196l10-8v16z" fill="#a78bfa" opacity="0.8"/>
         <!-- machine with green lamp -->
         <rect x="150" y="84" width="122" height="96" rx="26" fill="url(#v7c-a-body)" filter="url(#v7c-a-soft)"/>
         <rect x="162" y="96" width="98" height="18" rx="9" fill="#ffffff" opacity="0.18"/>
         <circle cx="211" cy="66" r="15" fill="url(#v7c-a-lamp)" filter="url(#v7c-a-soft)"/>
-        <ellipse cx="205" cy="60" rx="5" ry="3" fill="#fff" opacity="0.8"/>
+        <ellipse cx="205" cy="60" rx="5" ry="3" fill="#5b4e7a" opacity="0.8"/>
         <!-- new bearing (clay donut) -->
         <circle cx="94" cy="128" r="26" fill="url(#v7c-a-bearing)" filter="url(#v7c-a-soft)"/>
-        <circle cx="94" cy="128" r="10" fill="#0b1a10"/>
+        <circle cx="94" cy="128" r="10" fill="#ebe5f6"/>
         <circle cx="94" cy="128" r="16" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3"/>
         <!-- phone with digital request card -->
-        <rect x="40" y="46" width="52" height="84" rx="14" fill="#3ddc84" filter="url(#v7c-a-soft)"/>
-        <rect x="48" y="58" width="36" height="52" rx="6" fill="#0d2416"/>
-        <rect x="53" y="66" width="26" height="6" rx="3" fill="#3ddc84"/>
-        <rect x="53" y="78" width="26" height="6" rx="3" fill="#2a6e48"/>
-        <circle cx="66" cy="98" r="8" fill="#3ddc84"/>
-        <path d="M62 98l3 3 5-6" fill="none" stroke="#052a14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="40" y="46" width="52" height="84" rx="14" fill="#6d28d9" filter="url(#v7c-a-soft)"/>
+        <rect x="48" y="58" width="36" height="52" rx="6" fill="#ede9fe"/>
+        <rect x="53" y="66" width="26" height="6" rx="3" fill="#6d28d9"/>
+        <rect x="53" y="78" width="26" height="6" rx="3" fill="#d1c2eb"/>
+        <circle cx="66" cy="98" r="8" fill="#6d28d9"/>
+        <path d="M62 98l3 3 5-6" fill="none" stroke="#e7dcfb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         <!-- delivery van -->
         <g filter="url(#v7c-a-soft)">
           <rect x="284" y="112" width="84" height="46" rx="12" fill="url(#v7c-a-van)"/>
-          <path d="M368 124h14q8 0 10 8v18h-24z" fill="#dff5e8"/>
-          <rect x="374" y="128" width="12" height="10" rx="3" fill="#2b7a4f"/>
-          <rect x="292" y="122" width="48" height="14" rx="6" fill="#3ddc84"/>
-          <circle cx="302" cy="162" r="10" fill="#0d2416"/>
-          <circle cx="362" cy="162" r="10" fill="#0d2416"/>
-          <circle cx="302" cy="162" r="4" fill="#9fb8a8"/>
-          <circle cx="362" cy="162" r="4" fill="#9fb8a8"/>
+          <path d="M368 124h14q8 0 10 8v18h-24z" fill="#3d226d"/>
+          <rect x="374" y="128" width="12" height="10" rx="3" fill="#48297c"/>
+          <rect x="292" y="122" width="48" height="14" rx="6" fill="#6d28d9"/>
+          <circle cx="302" cy="162" r="10" fill="#ede9fe"/>
+          <circle cx="362" cy="162" r="10" fill="#ede9fe"/>
+          <circle cx="302" cy="162" r="4" fill="#6e40bf"/>
+          <circle cx="362" cy="162" r="4" fill="#6e40bf"/>
         </g>
         <!-- 40 min badge -->
         <g transform="translate(286 44)">
-          <rect width="86" height="40" rx="20" fill="#ffb020" filter="url(#v7c-a-soft)"/>
-          <text x="43" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#2a1d00">40 min</text>
+          <rect width="86" height="40" rx="20" fill="#6d28d9" filter="url(#v7c-a-soft)"/>
+          <text x="43" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">40 min</text>
         </g>
       </svg>
       <ul class="v7c-facts">
@@ -1166,31 +1167,31 @@
     <svg class="sv10-gears-svg" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" focusable="false">
       <defs>
         <radialGradient id="sv10-clay" cx="32%" cy="26%" r="78%">
-          <stop offset="0%" stop-color="#6fb88c"/>
-          <stop offset="38%" stop-color="#2f5a42"/>
-          <stop offset="100%" stop-color="#0b1a12"/>
+          <stop offset="0%" stop-color="#6e40bf"/>
+          <stop offset="38%" stop-color="#d4c7ec"/>
+          <stop offset="100%" stop-color="#ebe5f6"/>
         </radialGradient>
         <radialGradient id="sv10-clay-face" cx="35%" cy="28%" r="70%">
-          <stop offset="0%" stop-color="#3f7255" stop-opacity="0.9"/>
-          <stop offset="100%" stop-color="#0d1f16" stop-opacity="0.2"/>
+          <stop offset="0%" stop-color="#4d2c85" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#e9e2f5" stop-opacity="0.2"/>
         </radialGradient>
         <radialGradient id="sv10-clay-hub" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stop-color="#b7f5d2"/>
-          <stop offset="45%" stop-color="#3ddc84"/>
-          <stop offset="100%" stop-color="#14583a"/>
+          <stop offset="0%" stop-color="#39117d"/>
+          <stop offset="45%" stop-color="#6d28d9"/>
+          <stop offset="100%" stop-color="#dacbf3"/>
         </radialGradient>
         <radialGradient id="sv10-clay-brg" cx="35%" cy="28%" r="80%">
-          <stop offset="0%" stop-color="#8fd6ad"/>
-          <stop offset="55%" stop-color="#2a5140"/>
-          <stop offset="100%" stop-color="#08140e"/>
+          <stop offset="0%" stop-color="#6e40bf"/>
+          <stop offset="55%" stop-color="#d8cbee"/>
+          <stop offset="100%" stop-color="#ede7f7"/>
         </radialGradient>
         <radialGradient id="sv10-clay-ball" cx="34%" cy="30%" r="70%">
-          <stop offset="0%" stop-color="#e9fff3"/>
-          <stop offset="40%" stop-color="#7ef0b0"/>
-          <stop offset="100%" stop-color="#17603d"/>
+          <stop offset="0%" stop-color="#a78bfa"/>
+          <stop offset="40%" stop-color="#a78bfa"/>
+          <stop offset="100%" stop-color="#d7c8f2"/>
         </radialGradient>
         <filter id="sv10-clay-drop" x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000000" flood-opacity="0.75"/>
+          <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#faf8ff" flood-opacity="0.75"/>
         </filter>
       </defs>
       <g class="sv10-gear g1" data-dir="1" data-speed="1" transform="translate(110 112)">

@@ -6,14 +6,14 @@
    ========================================================================== */
 
 .vgal {
-  --vgal-accent: var(--accent, #3ddc84);
-  --vgal-amber: var(--amber, #ffb020);
-  --vgal-bg: var(--bg, #000000);
-  --vgal-surface: var(--surface, #0c110c);
-  --vgal-surface-2: var(--surface-2, #0f150f);
-  --vgal-line: var(--line, #24352a);
-  --vgal-text: var(--text, #f1f5f1);
-  --vgal-muted: var(--muted, #a9b8a9);
+  --vgal-accent: var(--accent, #6d28d9);
+  --vgal-amber: var(--amber, #b45309);
+  --vgal-bg: var(--bg, #faf8ff);
+  --vgal-surface: var(--surface, #ffffff);
+  --vgal-surface-2: var(--surface-2, #f5f2ff);
+  --vgal-line: var(--line, #ddd3f5);
+  --vgal-text: var(--text, #1e1433);
+  --vgal-muted: var(--muted, #5b4e7a);
   --vgal-gutter: 16px;
   position: relative;
   background: var(--vgal-bg);
@@ -117,13 +117,13 @@
   border-radius: 28px;
   padding: 18px 18px 22px;
   background:
-    radial-gradient(120% 80% at 30% 0%, rgba(61, 220, 132, 0.10), transparent 60%),
-    linear-gradient(160deg, var(--vgal-surface-2), var(--vgal-surface) 60%, #060906);
+    radial-gradient(120% 80% at 30% 0%, rgba(124, 58, 237, 0.10), transparent 60%),
+    linear-gradient(160deg, var(--vgal-surface-2), var(--vgal-surface) 60%, #f0ebf8);
   border: 1px solid var(--vgal-line);
   box-shadow:
-    inset 0 -10px 18px rgba(0, 0, 0, 0.55),
-    inset 0 8px 16px rgba(61, 220, 132, 0.06),
-    0 24px 44px rgba(0, 0, 0, 0.65);
+    inset 0 -10px 18px rgba(46, 16, 101, 0.55),
+    inset 0 8px 16px rgba(124, 58, 237, 0.06),
+    0 24px 44px rgba(46, 16, 101, 0.65);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s ease, box-shadow 0.35s ease;
   outline: none;
 }
@@ -132,12 +132,12 @@
 .vgal-card:focus-visible,
 .vgal-card.is-active {
   transform: translateY(-6px) rotate(-0.6deg);
-  border-color: rgba(61, 220, 132, 0.55);
+  border-color: rgba(124, 58, 237, 0.55);
   box-shadow:
-    inset 0 -10px 18px rgba(0, 0, 0, 0.55),
-    inset 0 8px 16px rgba(61, 220, 132, 0.10),
-    0 30px 60px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(61, 220, 132, 0.15);
+    inset 0 -10px 18px rgba(46, 16, 101, 0.55),
+    inset 0 8px 16px rgba(124, 58, 237, 0.10),
+    0 30px 60px rgba(46, 16, 101, 0.75),
+    0 0 0 1px rgba(124, 58, 237, 0.15);
 }
 
 .vgal-card:focus-visible {
@@ -163,9 +163,9 @@
   place-items: center;
   border-radius: 22px;
   background:
-    radial-gradient(70% 60% at 50% 40%, rgba(255, 255, 255, 0.06), transparent 70%),
-    #0a0f0a;
-  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.7), inset 0 -2px 0 rgba(255, 255, 255, 0.03);
+    radial-gradient(70% 60% at 50% 40%, rgba(58, 49, 73, 0.06), transparent 70%),
+    #f3efff;
+  box-shadow: inset 0 6px 14px rgba(46, 16, 101, 0.7), inset 0 -2px 0 rgba(58, 49, 73, 0.03);
   overflow: hidden;
 }
 
@@ -196,8 +196,8 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--vgal-accent);
-  background: rgba(61, 220, 132, 0.10);
-  border: 1px solid rgba(61, 220, 132, 0.3);
+  background: rgba(124, 58, 237, 0.10);
+  border: 1px solid rgba(124, 58, 237, 0.3);
 }
 
 .vgal-name {
@@ -275,8 +275,8 @@
   inset: 0 auto 0 0;
   width: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--vgal-accent), #9ff5c4);
-  box-shadow: 0 0 12px rgba(61, 220, 132, 0.6);
+  background: linear-gradient(90deg, var(--vgal-accent), #c4b5fd);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.6);
 }
 
 /* ==========================================================================

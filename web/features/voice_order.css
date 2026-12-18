@@ -1,14 +1,14 @@
 /* Voice order composer. All selectors are scoped to .vo-root. */
 
 .vo-root {
-  --vo-ink: #1d2433;
-  --vo-muted: #5d6676;
+  --vo-ink: #2e1d5c;
+  --vo-muted: #64547f;
   --vo-line: #d9dee8;
   --vo-surface: #ffffff;
-  --vo-accent: #1f6feb;
+  --vo-accent: #6d28d9;
   --vo-critical: #c62828;
   --vo-high: #b26a00;
-  --vo-normal: #2e7d32;
+  --vo-normal: #4a2b80;
   font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
   color: var(--vo-ink);
 }
@@ -100,18 +100,18 @@
 .vo-root .vo-btn--primary {
   background: var(--vo-accent);
   border-color: var(--vo-accent);
-  color: #fff;
+  color: #ffffff;
 }
 
 .vo-root .vo-btn--primary:hover:not(:disabled) {
-  background: #1859c4;
-  box-shadow: 0 4px 10px rgba(31, 111, 235, 0.25);
+  background: #5b21b6;
+  box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
 }
 
 .vo-root .vo-btn--mic[aria-pressed="true"] {
   background: var(--vo-critical);
   border-color: var(--vo-critical);
-  color: #fff;
+  color: #ffffff;
   animation: vo-pulse 1.2s ease-in-out infinite;
 }
 
@@ -121,7 +121,7 @@
   padding: 0.45rem 0.7rem;
   font: inherit;
   font-size: 0.9rem;
-  background: #fff;
+  background: #efe9ff;
 }
 
 .vo-root .vo-status {
@@ -161,7 +161,7 @@
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 650;
-  color: #fff;
+  color: #5b4e7a;
   background: var(--vo-normal);
 }
 
@@ -210,7 +210,7 @@
 .vo-root .vo-meter-fill {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #7fb3ff, var(--vo-accent));
+  background: linear-gradient(90deg, #a78bfa, var(--vo-accent));
   transition: width 0.6s ease;
 }
 

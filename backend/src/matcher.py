@@ -19,6 +19,7 @@ from collections.abc import Mapping
 from typing import Any
 
 MAX_QUERY_CHARS = 500
+NORMALIZE_MAX_CHARS = 200    # normalize() input cap; equals the API part_query limit
 TOP_K = 5
 MIN_TEXT_EVIDENCE = 0.05     # any real textual overlap is kept as a weak candidate (below 0.8 it never auto-matches)
 SPEC_MISMATCH_CAP = 0.4
@@ -145,6 +146,7 @@ def normalize(text: str) -> str:
         return ""
     if not isinstance(text, str):
         text = str(text)
+    text = text[:NORMALIZE_MAX_CHARS]  # bound work on hostile input; matches API part_query limit
     s = unicodedata.normalize("NFKC", text).lower()
     s = _MARATHI_MM_RE.sub("mm", s)
     s = _MM_GLUE_RE.sub("mm", s)

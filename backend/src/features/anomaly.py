@@ -33,6 +33,8 @@ from typing import Any, Optional
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .. import security as security_mod
+
 router = APIRouter(prefix="/api/v1/features/anomaly")
 
 # ---------------------------------------------------------------- tunables
@@ -104,6 +106,13 @@ class ListingIn(BaseModel):
     qty: Optional[int] = Field(default=None, ge=0, le=1_000_000)
     price_inr: Optional[float] = Field(default=None, ge=0, le=100_000_000)
     observed_at: str = Field(min_length=1, max_length=40)
+
+    @field_validator("id", "supplier_id", "part_id", "part_number")
+    @classmethod
+    def _no_personal_ids(cls, value: Optional[str]) -> Optional[str]:
+        if value is not None and security_mod.contains_personal(value):
+            raise ValueError("ids and part numbers must not be personal details")
+        return value
 
     @field_validator("category")
     @classmethod
@@ -345,4 +354,4 @@ def post_check(body: CheckRequest) -> dict[str, Any]:
     flagged = body.counterfeit_flagged
     if flagged is None:
         flagged = _lookup_supplier_flag(body.listing.supplier_id)
-    return check_listing(body.listing, body.peers, counterfeit_flagged=flagged)
+    return security_mod.scrub(check_listing(body.listing, body.peers, counterfeit_flagged=flagged))

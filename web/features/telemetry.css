@@ -1,18 +1,18 @@
 /* ==========================================================================
    SpareSetu feature: Pre-Breakdown Alert panel (telemetry).
    Owner: feature agent. Uses web/theme.css tokens with fallbacks.
-   Black and green. Warning amber, danger red. Mobile-first.
+   Light violet base. Warning amber, danger red. Mobile-first.
    ========================================================================== */
 
 .tlm {
-  --tlm-bg: var(--bg-elev, #0d140f);
-  --tlm-line: var(--line, #1f3326);
-  --tlm-text: var(--text, #e8f5ec);
-  --tlm-muted: var(--muted, #8aa597);
-  --tlm-accent: var(--accent, #3ddc84);
-  --tlm-warn: var(--warn, #ffb020);
-  --tlm-warn-soft: var(--warn-soft, rgba(255, 176, 32, 0.14));
-  --tlm-danger: var(--danger, #ff7a7a);
+  --tlm-bg: var(--bg-elev, #ece6f7);
+  --tlm-line: var(--line, #e1d7f2);
+  --tlm-text: var(--text, #3e246b);
+  --tlm-muted: var(--muted, #6e40bf);
+  --tlm-accent: var(--accent, #6d28d9);
+  --tlm-warn: var(--warn, #b45309);
+  --tlm-warn-soft: var(--warn-soft, rgba(180, 83, 9, 0.14));
+  --tlm-danger: var(--danger, #b91c1c);
   color: var(--tlm-text);
   font-family: var(--font-ui, system-ui, sans-serif);
   display: grid;
@@ -21,7 +21,7 @@
   border: 1px solid var(--tlm-line);
   border-radius: var(--radius-md, 12px);
   background:
-    radial-gradient(1200px 300px at 10% -20%, rgba(61, 220, 132, 0.08), transparent 60%),
+    radial-gradient(1200px 300px at 10% -20%, rgba(124, 58, 237, 0.08), transparent 60%),
     var(--tlm-bg);
 }
 
@@ -40,7 +40,7 @@
 .tlm-controls, .tlm-confirm { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
 .tlm-input {
-  background: #07100b;
+  background: #eee9f8;
   color: var(--tlm-text);
   border: 1px solid var(--tlm-line);
   border-radius: var(--radius-sm, 8px);
@@ -63,10 +63,10 @@
   font-weight: 600;
   cursor: pointer;
   background: var(--tlm-accent);
-  color: var(--text-on-accent, #03130a);
+  color: var(--text-on-accent, #eee6fb);
   transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
 }
-.tlm-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(61, 220, 132, 0.25); }
+.tlm-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(124, 58, 237, 0.25); }
 .tlm-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .tlm-btn--ghost { background: transparent; color: var(--tlm-accent); border: 1px solid var(--tlm-line); }
 
@@ -85,21 +85,21 @@
   border: 1px solid var(--tlm-line);
   border-radius: var(--radius-md, 12px);
   padding: 12px;
-  background: #0a130d;
+  background: #ede7f7;
   display: grid;
   gap: 8px;
   transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
 }
-.tlm-card:hover { transform: translateY(-2px); border-color: rgba(61, 220, 132, 0.4); }
+.tlm-card:hover { transform: translateY(-2px); border-color: rgba(124, 58, 237, 0.4); }
 .tlm-card--warning {
   border-color: var(--tlm-warn);
-  box-shadow: 0 0 0 1px var(--tlm-warn-soft), 0 10px 30px rgba(255, 176, 32, 0.12);
+  box-shadow: 0 0 0 1px var(--tlm-warn-soft), 0 10px 30px rgba(180, 83, 9, 0.12);
   animation: tlm-pulse 2.4s ease-in-out infinite;
 }
 
 @keyframes tlm-pulse {
-  0%, 100% { box-shadow: 0 0 0 1px var(--tlm-warn-soft), 0 10px 30px rgba(255, 176, 32, 0.08); }
-  50% { box-shadow: 0 0 0 3px var(--tlm-warn-soft), 0 12px 34px rgba(255, 176, 32, 0.22); }
+  0%, 100% { box-shadow: 0 0 0 1px var(--tlm-warn-soft), 0 10px 30px rgba(180, 83, 9, 0.08); }
+  50% { box-shadow: 0 0 0 3px var(--tlm-warn-soft), 0 12px 34px rgba(180, 83, 9, 0.22); }
 }
 
 .tlm-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -116,9 +116,9 @@
 }
 .tlm-pill--watch { color: var(--tlm-text); border-color: var(--tlm-muted); }
 .tlm-pill--warning { color: var(--tlm-warn); border-color: var(--tlm-warn); background: var(--tlm-warn-soft); }
-.tlm-pill--normal { color: var(--tlm-accent); border-color: rgba(61, 220, 132, 0.35); }
+.tlm-pill--normal { color: var(--tlm-accent); border-color: rgba(124, 58, 237, 0.35); }
 
-.tlm-spark-wrap { background: #071009; border-radius: var(--radius-sm, 8px); padding: 6px; }
+.tlm-spark-wrap { background: #eee9f8; border-radius: var(--radius-sm, 8px); padding: 6px; }
 .tlm-spark { display: block; overflow: visible; }
 .tlm-spark-line {
   stroke: var(--tlm-accent);
@@ -133,7 +133,7 @@
 .tlm-card--warning .tlm-spark-line { stroke: var(--tlm-warn); }
 .tlm-spark-dot { fill: var(--tlm-accent); }
 .tlm-card--warning .tlm-spark-dot { fill: var(--tlm-warn); }
-.tlm-spark-band { fill: rgba(61, 220, 132, 0.1); stroke: rgba(61, 220, 132, 0.25); stroke-dasharray: 3 3; }
+.tlm-spark-band { fill: rgba(124, 58, 237, 0.1); stroke: rgba(124, 58, 237, 0.25); stroke-dasharray: 3 3; }
 .tlm-spark-empty { stroke: var(--tlm-line); stroke-dasharray: 4 4; }
 
 @keyframes tlm-draw { to { stroke-dashoffset: 0; } }

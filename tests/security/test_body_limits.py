@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from _sec import P
+from _sec import CONSENT, P
 
 LIMIT = 65536
 
@@ -39,7 +39,7 @@ def test_body_exactly_at_limit_is_not_413(sec_client):
     resp = sec_client.post(f"{P}/parts/match", content=body,
                            headers={"content-type": "application/json"})
     assert resp.status_code != 413
-    assert resp.status_code == 422
+    assert resp.status_code == 400
 
 
 def test_chunked_oversize_body_without_content_length_is_413(sec_client):
@@ -67,7 +67,7 @@ def test_oversize_csv_import_is_413(sec_client):
     rows = b"raw_name,qty\n" + b"bearing 6205,4\n" * 6000  # about 84 KB
     assert len(rows) > LIMIT
     resp = sec_client.post(f"{P}/stock/import", params={"supplier_id": "S-SEC-1"}, content=rows,
-                           headers={"content-type": "text/csv"})
+                           headers={"content-type": "text/csv", **CONSENT})
     _assert_413(resp)
 
 
@@ -75,6 +75,7 @@ def test_oversize_request_creation_is_413_not_partially_stored(sec_client, sec_s
     body = _json_body_of_size(LIMIT + 1)
     before = len(sec_store.list("requests"))
     resp = sec_client.post(f"{P}/requests", content=body,
-                           headers={"content-type": "application/json", "Idempotency-Key": "sec-size-0001"})
+                           headers={"content-type": "application/json", "Idempotency-Key": "sec-size-0001",
+                                    **CONSENT})
     _assert_413(resp)
     assert len(sec_store.list("requests")) == before

@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from backend.src import api, security
 
 P = "/api/v1"
+CONSENT = {"X-Consent": "true"}  # consent gate (CONTRACT.md section 7); consent tests live in tests/security/test_consent.py
 
 
 def assert_error_shape(resp, status):
@@ -53,7 +54,7 @@ def test_unknown_request_is_404(api_client):
 
 
 def test_unknown_factory_on_create_is_404(api_client, idem_headers):
-    resp = api_client.post(f"{P}/requests", json=_rid_body(factory="F-999"), headers=idem_headers())
+    resp = api_client.post(f"{P}/requests", json=_rid_body(factory="F-999"), headers={**idem_headers(), **CONSENT, **CONSENT})
     assert_error_shape(resp, 404)
 
 
@@ -76,15 +77,15 @@ def test_transition_on_unknown_request_is_404(api_client):
     assert_error_shape(resp, 404)
 
 
-# --------------------------------------------------------------------- 400 and 422 validation
+# --------------------------------------------------------------------- 400 validation
 
 def test_missing_idempotency_key_is_400(api_client):
-    err = assert_error_shape(api_client.post(f"{P}/requests", json=_rid_body()), 400)
+    err = assert_error_shape(api_client.post(f"{P}/requests", json=_rid_body(), headers=CONSENT), 400)
     assert "Idempotency-Key" in err["message"]
 
 
 def test_short_idempotency_key_is_400(api_client):
-    resp = api_client.post(f"{P}/requests", json=_rid_body(), headers={"Idempotency-Key": "abc"})
+    resp = api_client.post(f"{P}/requests", json=_rid_body(), headers={"Idempotency-Key": "abc", **CONSENT})
     assert_error_shape(resp, 400)
 
 
@@ -94,71 +95,71 @@ def test_short_idempotency_key_is_400(api_client):
     (_rid_body(urgency="whenever"), "urgency"),
     (_rid_body(text="x" * 201), "part_query"),
 ])
-def test_bad_request_body_is_422_with_field(api_client, idem_headers, body, field):
-    err = assert_error_shape(api_client.post(f"{P}/requests", json=body, headers=idem_headers()), 422)
+def test_bad_request_body_is_400_with_field(api_client, idem_headers, body, field):
+    err = assert_error_shape(api_client.post(f"{P}/requests", json=body, headers={**idem_headers(), **CONSENT, **CONSENT}), 400)
     assert any(field in k for k in err["fields"]), err
 
 
 def test_unknown_field_rejected(api_client, idem_headers):
     body = _rid_body()
     body["admin"] = True
-    err = assert_error_shape(api_client.post(f"{P}/requests", json=body, headers=idem_headers()), 422)
+    err = assert_error_shape(api_client.post(f"{P}/requests", json=body, headers={**idem_headers(), **CONSENT, **CONSENT}), 400)
     assert "admin" in err["fields"]
 
 
 def test_invalid_json_is_400(api_client, idem_headers):
     resp = api_client.post(f"{P}/requests", content=b"{not json", headers={
-        **idem_headers(), "Content-Type": "application/json"})
+        **idem_headers(), **CONSENT, "Content-Type": "application/json"})
     assert_error_shape(resp, 400)
 
 
-def test_missing_actor_on_transition_is_422(api_client):
+def test_missing_actor_on_transition_is_400(api_client):
     resp = api_client.post(f"{P}/requests/R-9999/transition", json={"to": "matched"})
-    assert_error_shape(resp, 422)
+    assert_error_shape(resp, 400)
 
 
-def test_unknown_transition_state_is_422(api_client):
+def test_unknown_transition_state_is_400(api_client):
     resp = api_client.post(f"{P}/requests/R-9999/transition", json={"to": "shipped", "actor": "ops"})
-    assert_error_shape(resp, 422)
+    assert_error_shape(resp, 400)
 
 
-def test_empty_match_text_is_422(api_client):
-    assert_error_shape(api_client.post(f"{P}/parts/match", json={"text": "   "}), 422)
+def test_empty_match_text_is_400(api_client):
+    assert_error_shape(api_client.post(f"{P}/parts/match", json={"text": "   "}), 400)
 
 
-def test_match_text_too_long_is_422(api_client):
-    assert_error_shape(api_client.post(f"{P}/parts/match", json={"text": "bearing " * 60}), 422)
+def test_match_text_too_long_is_400(api_client):
+    assert_error_shape(api_client.post(f"{P}/parts/match", json={"text": "bearing " * 60}), 400)
 
 
 def test_import_with_unsupported_content_type_is_400(api_client):
     resp = api_client.post(f"{P}/stock/import", params={"supplier_id": "S-001"},
-                           content=b"<xml/>", headers={"Content-Type": "application/xml"})
+                           content=b"<xml/>", headers={"Content-Type": "application/xml", **CONSENT})
     assert_error_shape(resp, 400)
 
 
-def test_import_csv_without_supplier_is_422(api_client):
+def test_import_csv_without_supplier_is_400(api_client):
     resp = api_client.post(f"{P}/stock/import", content=b"name,qty\n6205,4\n",
-                           headers={"Content-Type": "text/csv"})
-    assert_error_shape(resp, 422)
+                           headers={"Content-Type": "text/csv", **CONSENT})
+    assert_error_shape(resp, 400)
 
 
 def test_import_non_utf8_is_400(api_client):
     resp = api_client.post(f"{P}/stock/import", params={"supplier_id": "S-001"},
                            content="name,qty\n6205,\u00e9\n".encode("latin-1") + b"\xff\xfe",
-                           headers={"Content-Type": "text/csv"})
+                           headers={"Content-Type": "text/csv", **CONSENT})
     assert_error_shape(resp, 400)
 
 
-def test_import_empty_sheet_is_422(api_client):
+def test_import_empty_sheet_is_400(api_client):
     resp = api_client.post(f"{P}/stock/import", params={"supplier_id": "S-001"},
-                           content=b"   \n", headers={"Content-Type": "text/csv"})
-    assert_error_shape(resp, 422)
+                           content=b"   \n", headers={"Content-Type": "text/csv", **CONSENT})
+    assert_error_shape(resp, 400)
 
 
 # --------------------------------------------------------------------- 409 conflicts
 
 def test_idempotency_replay_returns_same_request(api_client, idem_headers):
-    headers = idem_headers("replay")
+    headers = {**idem_headers("replay"), **CONSENT}
     first = api_client.post(f"{P}/requests", json=_rid_body(), headers=headers)
     second = api_client.post(f"{P}/requests", json=_rid_body(), headers=headers)
     assert first.status_code == 201
@@ -167,21 +168,21 @@ def test_idempotency_replay_returns_same_request(api_client, idem_headers):
 
 
 def test_idempotency_key_reused_with_different_body_is_409(api_client, idem_headers):
-    headers = idem_headers("conflict")
+    headers = {**idem_headers("conflict"), **CONSENT}
     assert api_client.post(f"{P}/requests", json=_rid_body(qty=2), headers=headers).status_code == 201
     resp = api_client.post(f"{P}/requests", json=_rid_body(qty=5), headers=headers)
     assert_error_shape(resp, 409)
 
 
 def test_illegal_transition_is_409(api_client, idem_headers):
-    created = api_client.post(f"{P}/requests", json=_rid_body(), headers=idem_headers("illegal")).json()
+    created = api_client.post(f"{P}/requests", json=_rid_body(), headers={**idem_headers("illegal"), **CONSENT, **CONSENT}).json()
     resp = api_client.post(f"{P}/requests/{created['id']}/transition",
                            json={"to": "delivered", "actor": "ops"})
     assert_error_shape(resp, 409)
 
 
 def test_transition_from_closed_is_409(api_client, idem_headers):
-    created = api_client.post(f"{P}/requests", json=_rid_body(), headers=idem_headers("closed")).json()
+    created = api_client.post(f"{P}/requests", json=_rid_body(), headers={**idem_headers("closed"), **CONSENT, **CONSENT}).json()
     rid = created["id"]
     resp = api_client.post(f"{P}/requests/{rid}/transition", json={"to": "cancelled", "actor": "ops"})
     assert resp.status_code == 200
@@ -191,7 +192,7 @@ def test_transition_from_closed_is_409(api_client, idem_headers):
 
 def test_legal_transition_succeeds_and_is_recorded(api_client, idem_headers):
     # New requests are auto-matched on create; an unmatched one (no_match) may reopen legally.
-    created = api_client.post(f"{P}/requests", json=_rid_body(), headers=idem_headers("legal")).json()
+    created = api_client.post(f"{P}/requests", json=_rid_body(), headers={**idem_headers("legal"), **CONSENT, **CONSENT}).json()
     assert created["status"] in ("matched", "no_match")
     if created["status"] != "no_match":
         return
@@ -207,7 +208,7 @@ def test_legal_transition_succeeds_and_is_recorded(api_client, idem_headers):
 def test_oversized_body_is_413(api_client, idem_headers):
     payload = b'{"factory_id":"F-001","part_query":"' + b"a" * 70_000 + b'"}'
     resp = api_client.post(f"{P}/requests", content=payload,
-                           headers={**idem_headers("big"), "Content-Type": "application/json"})
+                           headers={**idem_headers("big"), **CONSENT, "Content-Type": "application/json"})
     assert_error_shape(resp, 413)
 
 
@@ -217,7 +218,7 @@ def test_oversized_body_without_content_length_is_413(api_client, idem_headers):
             yield b"x" * 30_000
 
     resp = api_client.post(f"{P}/stock/import", params={"supplier_id": "S-001"},
-                           content=chunks(), headers={"Content-Type": "text/csv"})
+                           content=chunks(), headers={"Content-Type": "text/csv", **CONSENT})
     assert resp.status_code == 413
 
 
@@ -260,22 +261,22 @@ def test_masked_phone_never_exposes_raw_number(api_client, world):
 
 def test_phone_in_free_text_query_is_rejected(api_client):
     resp = api_client.post(f"{P}/parts/match", json={"text": "call 9855512345 bearing 6205"})
-    assert resp.status_code in (400, 422)
+    assert resp.status_code == 400
 
 
 def test_pii_aadhaar_in_request_rejected(api_client, idem_headers):
     body = _rid_body(text="1234 5678 9012 bearing")
-    resp = api_client.post(f"{P}/requests", json=body, headers=idem_headers("aadhaar"))
-    assert resp.status_code in (400, 422)
+    resp = api_client.post(f"{P}/requests", json=body, headers={**idem_headers("aadhaar"), **CONSENT, **CONSENT})
+    assert resp.status_code == 400
 
 
 def test_pii_pan_in_parts_search_rejected(api_client):
     resp = api_client.get(f"{P}/parts", params={"q": "ABCDE1234F"})
-    assert resp.status_code in (400, 422)
+    assert resp.status_code == 400
 
 
 def test_request_response_never_contains_raw_phone(api_client, idem_headers):
-    created = api_client.post(f"{P}/requests", json=_rid_body(), headers=idem_headers("nophone"))
+    created = api_client.post(f"{P}/requests", json=_rid_body(), headers={**idem_headers("nophone"), **CONSENT, **CONSENT})
     assert "9855510001" not in created.text
 
 
@@ -296,8 +297,8 @@ def test_parts_search_without_q_lists_catalogue(api_client):
 
 
 def test_parts_search_limit_bounds(api_client):
-    assert api_client.get(f"{P}/parts", params={"limit": 0}).status_code == 422
-    assert api_client.get(f"{P}/parts", params={"limit": 999}).status_code == 422
+    assert api_client.get(f"{P}/parts", params={"limit": 0}).status_code == 400
+    assert api_client.get(f"{P}/parts", params={"limit": 999}).status_code == 400
 
 
 # --------------------------------------------------------------------- supplier portal endpoints
@@ -309,7 +310,7 @@ def _add_stock(client, supplier="S-001", raw_name="6205 2RS", qty="4"):
 
 
 def _no_match_request(client, idem_headers, text="6205 2RS"):
-    created = client.post(f"{P}/requests", json=_rid_body(text=text), headers=idem_headers("sp-req")).json()
+    created = client.post(f"{P}/requests", json=_rid_body(text=text), headers={**idem_headers("sp-req"), **CONSENT, **CONSENT}).json()
     assert created["status"] == "no_match", created  # no stock yet
     return created["id"]
 
@@ -354,7 +355,7 @@ def test_supplier_requests_list_only_requests_offered_to_that_supplier(api_clien
     _add_stock(api_client, "S-001")
     # Stock arrives by import, which re-offers the waiting request to S-001.
     imported = api_client.post(f"{P}/stock/import", params={"supplier_id": "S-001"},
-                               content=b"name,qty\n6205 2RS,4\n", headers={"Content-Type": "text/csv"})
+                               content=b"name,qty\n6205 2RS,4\n", headers={"Content-Type": "text/csv", **CONSENT})
     assert imported.status_code == 200, imported.text
     assert imported.json()["reoffer"]["requests"] == [{"id": rid, "status": "matched"}]
 
@@ -420,7 +421,7 @@ def test_delete_requires_supplier_id(api_client):
 def test_import_from_counterfeit_flagged_supplier_is_quarantined(api_client, idem_headers):
     rid = _no_match_request(api_client, idem_headers)
     resp = api_client.post(f"{P}/stock/import", params={"supplier_id": "S-003"},
-                           content=b"name,qty\n6205 2RS,4\n", headers={"Content-Type": "text/csv"})
+                           content=b"name,qty\n6205 2RS,4\n", headers={"Content-Type": "text/csv", **CONSENT})
     assert resp.status_code == 200, resp.text
     body = resp.json()
     assert body["quarantined"] is True

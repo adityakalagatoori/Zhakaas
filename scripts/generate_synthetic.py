@@ -5,13 +5,15 @@ Usage:  python scripts/generate_synthetic.py
 
 Writes:
   data/synthetic/world.json        clusters, factories, suppliers, parts (full phones, test use only)
-  data/synthetic/stock.json        3000 messy stock rows (part_id left null until matched)
+  data/synthetic/stock.json        4200 messy stock rows (part_id left null until matched; unreadable
+                                   dates keep their raw text in date_raw with observed_at null)
   data/synthetic/stock_truth.json  expected match and outcome per stock row
-  data/synthetic/requests.json     500 requests with expected part and outcome
+  data/synthetic/requests.json     800 requests with expected part and outcome
   data/synthetic/edge_cases.json   labelled tricky cases
   web/data/clusters.json, factories.json, suppliers.json (phones masked), parts.json,
-  web/data/requests.json (first 200 requests) for the offline frontend.
-  data/synthetic/offers.json and web/data/offers.json, built by replaying dispatch.attach_offers.
+  web/data/requests.json (first 300 requests) for the offline frontend.
+  data/synthetic/offers.json and web/data/offers.json, built by replaying dispatch.attach_offers
+  over the web snapshot requests.
 """
 from __future__ import annotations
 
@@ -31,7 +33,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 from src import dispatch  # noqa: E402
 from src.store import InMemoryStore  # noqa: E402
 
-OFFER_REQUESTS = 200  # offers are generated for the first N requests (the web snapshot set)
+OFFER_REQUESTS = synth.N_WEB_REQUESTS  # offers are generated for the web snapshot set (first N requests)
 
 
 def write_json(path: Path, obj) -> None:

@@ -67,6 +67,56 @@ def redact(text: Any) -> str:
     return out
 
 
+# Keys whose value is a phone number. Their value is always stored and returned masked.
+PHONE_KEYS = frozenset({"contact_phone", "phone", "mobile", "phone_number", "full_phone"})
+
+
+def is_masked(value: Any) -> bool:
+    """True for a value already in stored form: no plain digits, or asterisks present."""
+    text = str(value)
+    return "*" in text or not re.search(r"\d", text)
+
+
+def contains_personal(value: Any) -> bool:
+    """True when free text holds an email, UPI id, Aadhaar, PAN or phone-like run."""
+    if value is None:
+        return False
+    text = str(value)
+    return redact(text) != text
+
+
+def _is_structural_key(name: str) -> bool:
+    """Keys holding ids or timestamps. Their text is never rewritten, so a stored key stays valid."""
+    return name == "id" or name.endswith("_id") or name.endswith("_at") or name.endswith("_ids")
+
+
+def scrub(value: Any) -> Any:
+    """Return a copy of `value` safe to persist or return.
+
+    Phone-keyed fields (PHONE_KEYS) are masked with mask_phone; every string is passed
+    through redact(), so a phone, e-mail, UPI, Aadhaar or PAN found in free text is masked.
+    Dicts, lists and tuples are walked recursively. Id and timestamp keys (see
+    _is_structural_key) are copied unchanged so stored keys stay valid. Other scalars are
+    returned unchanged.
+    """
+    if isinstance(value, dict):
+        out: dict = {}
+        for key, item in value.items():
+            name = key.strip().lower() if isinstance(key, str) else ""
+            if name in PHONE_KEYS and isinstance(item, str) and item:
+                out[key] = item if is_masked(item) else mask_phone(item)
+            elif _is_structural_key(name):
+                out[key] = item  # identifiers and timestamps are not free text
+            else:
+                out[key] = scrub(item)
+        return out
+    if isinstance(value, (list, tuple)):
+        return [scrub(item) for item in value]
+    if isinstance(value, str):
+        return redact(value)
+    return value
+
+
 def reject_personal_fields(data: Any) -> list[str]:
     """Return sorted, unique names of forbidden personal keys found anywhere in `data`.
 

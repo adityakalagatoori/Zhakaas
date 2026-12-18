@@ -17,9 +17,9 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field, field_validator
 
 try:  # imported as backend.src.features.voice_order
-    from backend.src import matcher
+    from backend.src import matcher, security
 except ImportError:  # pragma: no cover - fallback when backend/ is the import root
-    from src import matcher  # type: ignore[no-redef]
+    from src import matcher, security  # type: ignore[no-redef]
 
 MAX_TEXT_CHARS = 500
 MAX_QUANTITY = 9999
@@ -347,4 +347,5 @@ class VoiceOrderIn(BaseModel):
 
 @router.post("/parse")
 def parse(body: VoiceOrderIn) -> dict[str, Any]:
-    return parse_voice_order(body.text)
+    # A phone spoken or typed into the order text must not come back in full.
+    return security.scrub(parse_voice_order(body.text))

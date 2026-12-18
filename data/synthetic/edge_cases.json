@@ -901,7 +901,7 @@
     },
     "expected": {
       "http_status": 409,
-      "code": "IllegalTransition"
+      "code": "conflict"
     },
     "reason": "open cannot jump to delivered"
   },
@@ -927,7 +927,7 @@
     },
     "expected": {
       "http_status": 409,
-      "code": "IllegalTransition"
+      "code": "conflict"
     },
     "reason": "cancelled is terminal"
   },
@@ -1192,13 +1192,13 @@
     "category": "generated_row_spot_check",
     "input": {
       "stock_id": "ST-00001",
-      "raw_name": "सोलेनॉइड व्हॉल्व्ह SV-5/3-CC-G3/8-24VDC",
-      "qty_raw": "14-17"
+      "raw_name": "Deep groove ball bearing 6004",
+      "qty_raw": "48 avl"
     },
     "expected": {
-      "outcome": "needs_qty_confirmation",
-      "part_id": "P-129",
-      "qty": null
+      "outcome": "match",
+      "part_id": "P-005",
+      "qty": 48
     },
     "reason": "expected result recorded by the generator for this stock row"
   },
@@ -1207,13 +1207,13 @@
     "category": "generated_row_spot_check",
     "input": {
       "stock_id": "ST-00002",
-      "raw_name": "VB SPZ-1000",
-      "qty_raw": "7 avl"
+      "raw_name": "बेअरिंग NU205",
+      "qty_raw": "24"
     },
     "expected": {
       "outcome": "match",
-      "part_id": "P-061",
-      "qty": 7
+      "part_id": "P-049",
+      "qty": 24
     },
     "reason": "expected result recorded by the generator for this stock row"
   },
@@ -1222,13 +1222,13 @@
     "category": "generated_row_spot_check",
     "input": {
       "stock_id": "ST-00003",
-      "raw_name": "6204",
-      "qty_raw": "47no"
+      "raw_name": "V-belt SPB section 1800 mm",
+      "qty_raw": "23 nos"
     },
     "expected": {
       "outcome": "match",
-      "part_id": "P-011",
-      "qty": 47
+      "part_id": "P-073",
+      "qty": 23
     },
     "reason": "expected result recorded by the generator for this stock row"
   }

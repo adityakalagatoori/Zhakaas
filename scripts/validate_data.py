@@ -10,6 +10,10 @@ Checks (all hard):
   * phone_masking          - no real-looking phone numbers in web/data (contact_phone must be masked)
   * date_parse             - every timestamp field parses as ISO-8601
   * edge_case_expected     - every edge_cases.json entry has a non-empty "expected" field
+  * supplier_stock_coverage - every supplier has at least one stock row
+  * factory_request_coverage - every factory raised at least one request
+  * category_other_share   - 'other' is at most 15% of parts and of part requests (true category)
+  * unreadable_date_tagging - null observed_at and the unreadable_date truth tag agree
 
 Writes data/quality_report.json and exits 0 when there are no hard violations, 1 otherwise.
 Read-only with respect to every dataset.
@@ -396,6 +400,65 @@ def main() -> int:
             report.violate("edge_case_expected", rel(syn["edge_cases"][0]), r.get("id"), "expected",
                            "entry has no non-empty 'expected' field")
 
+    # ---------------- coverage and category balance (synthetic world)
+    # Each synthetic supplier must have stock rows, and each factory must raise requests.
+    stock_sup = {str(r.get("supplier_id")) for r in syn["stock"][1]}
+    for r in world_entities["suppliers"]:
+        report.checked("supplier_stock_coverage")
+        if str(r.get("id")) not in stock_sup:
+            report.violate("supplier_stock_coverage", rel(SYNTH / "world.json"), r.get("id"), "id",
+                           "supplier has no stock rows")
+    req_fac = {str(r.get("factory_id")) for r in syn["requests"][1]}
+    for r in world_entities["factories"]:
+        report.checked("factory_request_coverage")
+        if str(r.get("id")) not in req_fac:
+            report.violate("factory_request_coverage", rel(SYNTH / "world.json"), r.get("id"), "id",
+                           "factory raised no requests")
+
+    # "other" must stay under 15 percent of parts and of requests (true catalogue category).
+    OTHER_LIMIT = 0.15
+    part_cat = {str(r.get("id")): r.get("category") for r in world_entities["parts"]}
+    n_parts = len(world_entities["parts"])
+    n_other_parts = sum(1 for r in world_entities["parts"] if r.get("category") == "other")
+    report.checked("category_other_share", 2)
+    if n_parts and n_other_parts / n_parts > OTHER_LIMIT:
+        report.violate("category_other_share", rel(SYNTH / "world.json"), None, "parts",
+                       f"'other' is {n_other_parts}/{n_parts} parts, above {OTHER_LIMIT:.0%}")
+    with_part = [r for r in syn["requests"][1] if r.get("expected_part_id")]
+    n_other_req = sum(1 for r in with_part if part_cat.get(str(r.get("expected_part_id"))) == "other")
+    if with_part and n_other_req / len(with_part) > OTHER_LIMIT:
+        report.violate("category_other_share", rel(syn["requests"][0]), None, "requests",
+                       f"'other' is {n_other_req}/{len(with_part)} part requests, above {OTHER_LIMIT:.0%}")
+
+    # Unreadable dates: a null observed_at must be tagged unreadable_date in stock_truth, and vice versa.
+    truth_map = syn["stock_truth"][1]
+    for r in syn["stock"][1]:
+        tags = set((truth_map.get(r.get("id")) or {}).get("tags", []))
+        report.checked("unreadable_date_tagging")
+        unreadable_tag = "unreadable_date" in tags
+        if (r.get("observed_at") is None) != unreadable_tag:
+            report.violate("unreadable_date_tagging", rel(syn["stock"][0]), r.get("id"), "observed_at",
+                           "null observed_at and the unreadable_date tag disagree")
+        if unreadable_tag and not r.get("date_raw"):
+            report.violate("unreadable_date_tagging", rel(syn["stock"][0]), r.get("id"), "date_raw",
+                           "unreadable row has no raw date text to review")
+
+    # Dashboard keyword rule (web/js/ops.js categoryOf): informational, not a hard check.
+    RULE_WORDS = [("bearing", ["bearing", "बेयरिंग", "बियरिंग", "brg"]), ("belt", ["belt", "बेल्ट", "v-belt"]),
+                  ("sensor", ["sensor", "सेंसर", "proximity"]), ("valve", ["valve", "वाल्व", "solenoid"]),
+                  ("motor", ["motor", "मोटर"]), ("gearbox", ["gearbox", "gear box", "गियर"]),
+                  ("seal", ["seal", "सील", "gasket", "o-ring"])]
+
+    def keyword_category(text: str) -> str:
+        low = text.lower()
+        for name, words in RULE_WORDS:
+            if any(w in low for w in words):
+                return name
+        return "other"
+
+    kw_web = [keyword_category(str(r.get("part_query", ""))) for r in web["requests"][1]]
+    kw_other = kw_web.count("other") / len(kw_web) if kw_web else 0.0
+
     # ---------------- assemble output
     checks_out = {
         name: {"checked": v["checked"], "violations": v["violations"], "hard": True, "passed": v["violations"] == 0}
@@ -420,7 +483,9 @@ def main() -> int:
         },
         "checks": checks_out,
         "notes": [
-            "No offers file exists in data/synthetic or web/data; offer checks ran on 0 records.",
+            f"Dashboard keyword rule (ops.js categoryOf) puts {kw_other:.0%} of web requests in 'other'; "
+            "the true part category share is checked as a hard rule above.",
+            f"Offers checked: {sum(len(recs) for _, recs in offers)} records across {len(offers)} file(s).",
         ],
         "violations": report.violations,
     }

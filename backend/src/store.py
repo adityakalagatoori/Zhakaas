@@ -281,9 +281,12 @@ class JsonStore(Store):
             text = path.read_text(encoding="utf-8")
         except FileNotFoundError:
             return None
+        except UnicodeDecodeError:
+            # Do not echo the exception: its message can include bytes from the file.
+            raise StoreError(f"corrupt document {path}: not valid UTF-8") from None
         try:
             return json.loads(text)
-        except json.JSONDecodeError as exc:
+        except ValueError as exc:  # json.JSONDecodeError is a ValueError subclass
             raise StoreError(f"corrupt document {path}: {exc}") from exc
 
     def _write(self, collection: str, id_: str, doc: dict) -> None:

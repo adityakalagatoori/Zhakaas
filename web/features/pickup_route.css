@@ -1,12 +1,12 @@
 /* SpareSetu: Consolidated Pickup Planner. All rules are scoped to .pickup-route. */
 
 .pickup-route {
-  --pr-ink: #1d2433;
-  --pr-muted: #5b6475;
-  --pr-line: #2f6fdb;
+  --pr-ink: #2e1d5c;
+  --pr-muted: #62537d;
+  --pr-line: #6d28d9;
   --pr-stop: #ffffff;
-  --pr-stop-ring: #2f6fdb;
-  --pr-factory: #f5a524;
+  --pr-stop-ring: #6d28d9;
+  --pr-factory: #a78bfa;
   --pr-card: #ffffff;
   --pr-border: #d9dee8;
   --pr-canvas: #f4f7fb;
@@ -48,12 +48,12 @@
   border: 1px solid var(--pr-border);
   border-radius: 8px;
   font: inherit;
-  background: #fff;
+  background: #efe9ff;
 }
 .pickup-route input:focus-visible,
 .pickup-route select:focus-visible,
 .pickup-route button:focus-visible {
-  outline: 3px solid rgba(47, 111, 219, 0.35);
+  outline: 3px solid rgba(124, 58, 237, 0.35);
   outline-offset: 2px;
 }
 
@@ -62,7 +62,7 @@
   cursor: pointer;
   border-radius: 8px;
   border: 1px solid var(--pr-border);
-  background: #fff;
+  background: #efe9ff;
   padding: 7px 12px;
 }
 .pickup-route .pr-add { justify-self: start; }
@@ -71,7 +71,7 @@
   justify-self: start;
   background: var(--pr-line);
   border-color: var(--pr-line);
-  color: #fff;
+  color: #ffffff;
   font-weight: 600;
   padding: 9px 18px;
 }
@@ -115,7 +115,7 @@
   animation: pr-draw 1.2s ease-out forwards;
 }
 .pickup-route .pr-stop { fill: var(--pr-stop); stroke: var(--pr-stop-ring); stroke-width: 3; }
-.pickup-route .pr-factory { fill: var(--pr-factory); stroke: #8a5a00; stroke-width: 1.5; }
+.pickup-route .pr-factory { fill: var(--pr-factory); stroke: #5b21b6; stroke-width: 1.5; }
 .pickup-route .pr-label { font-size: 12px; fill: var(--pr-ink); }
 
 @keyframes pr-draw { to { stroke-dashoffset: 0; } }

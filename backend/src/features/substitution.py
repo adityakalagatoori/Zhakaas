@@ -28,7 +28,7 @@ from typing import Any, Mapping, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from .. import matcher
+from .. import matcher, security
 from .. import store as store_mod
 
 router = APIRouter(prefix="/api/v1/features/substitution", tags=["features"])
@@ -367,8 +367,10 @@ def substitution_advice(
     cluster_id: Optional[str] = Query(default=None, max_length=64),
     store=Depends(get_store),
 ):
+    if security.contains_personal(part_id) or security.contains_personal(cluster_id):
+        raise HTTPException(status_code=400, detail="invalid part id")
     try:
-        return advise(store, part_id, cluster_id=cluster_id or None)
+        return security.scrub(advise(store, part_id, cluster_id=cluster_id or None))
     except PartNotFound:
         raise HTTPException(status_code=404, detail="part not found")
     except ValueError:

@@ -42,8 +42,10 @@ from fastapi import APIRouter, Depends, HTTPException
 
 try:  # package import (backend.src.features.trust)
     from ..store import Store, get_store
+    from ..security import contains_personal as security_contains_personal, scrub as security_scrub
 except ImportError:  # pragma: no cover - executed as a top-level module
     from store import Store, get_store  # type: ignore
+    from security import contains_personal as security_contains_personal, scrub as security_scrub  # type: ignore
 
 VERSION = "trust-v1"
 PRIOR_MEAN = 0.5
@@ -259,7 +261,9 @@ router = APIRouter(prefix="/api/v1/features/trust")
 
 @router.get("/{supplier_id}")
 def read_supplier_trust(supplier_id: str, st: Store = Depends(_store_dependency)) -> dict:
+    if security_contains_personal(supplier_id):
+        raise HTTPException(status_code=400, detail={"error": "invalid_id"})
     try:
-        return get_supplier_trust(st, supplier_id)
+        return security_scrub(get_supplier_trust(st, supplier_id))
     except (KeyError, ValueError):
         raise HTTPException(status_code=404, detail={"error": "not_found", "id": supplier_id})

@@ -14,14 +14,16 @@ from datetime import datetime, timedelta, timezone
 SEED = 42
 NOW = datetime(2026, 12, 18, 9, 0, 0, tzinfo=timezone.utc)
 
-N_FACTORIES = 40
-N_SUPPLIERS = 25
+N_FACTORIES = 60
+N_SUPPLIERS = 35
 N_PARTS = 200
-N_STOCK = 3000
-N_REQUESTS = 500
-N_WEB_REQUESTS = 200
-N_DUPLICATES = 120
-N_COUNTERFEIT = 3
+N_STOCK = 4200
+N_REQUESTS = 800
+N_WEB_REQUESTS = 300
+N_DUPLICATES = 180
+N_COUNTERFEIT = 4
+N_UNREADABLE_DATES = 90  # stock rows whose observed/expiry text cannot be parsed as a date
+SUPPLIER_KINDS = ["dealer"] * 14 + ["repair_shop"] * 11 + ["factory"] * 10  # sums to N_SUPPLIERS
 
 CLUSTERS = [
     {"id": "C-001", "name": "MIDC Chakan", "city": "Pune", "lat": 18.7600, "lng": 73.8600},
@@ -344,7 +346,7 @@ def build_world(rng: random.Random):
             "synthetic": True,
         })
 
-    kinds = ["dealer"] * 10 + ["repair_shop"] * 8 + ["factory"] * 7
+    kinds = list(SUPPLIER_KINDS)
     rng.shuffle(kinds)
     sup_combos = [(p, t) for p in SUPPLIER_PREFIXES for k in SUPPLIER_TAILS for t in SUPPLIER_TAILS[k]]
     sup_names = rng.sample(sup_combos, N_SUPPLIERS)
@@ -439,9 +441,12 @@ def build_stock(rng: random.Random, world):
                     if p["category"] == "bearing" and "bore_mm" in p["spec"]})
 
     items = []  # dicts: {"row": {...}, "truth": {...}, "orig": None|item}
-    for _ in range(N_STOCK - N_DUPLICATES):
+    n_base = N_STOCK - N_DUPLICATES
+    unreadable_idx = set(rng.sample(range(n_base), N_UNREADABLE_DATES))
+    for i in range(n_base):
         part = rng.choice(parts)
-        sup = rng.choice(suppliers)
+        # every supplier gets at least one listing (the first pass is round-robin), the rest are random
+        sup = suppliers[i] if i < len(suppliers) else rng.choice(suppliers)
         src = _wchoice(rng, SOURCE_WEIGHTS)
         style = _wchoice(rng, STYLE_WEIGHTS[src])
         variants = _name_variants(part)
@@ -487,6 +492,8 @@ def build_stock(rng: random.Random, world):
 
         q = _qty(rng, part)
         tags += q["tags"]
+        if q["outcome"] == "needs_unit_confirmation":
+            tags.append("unit_conflict")
 
         if rng.random() < 0.12:
             observed = NOW - timedelta(days=rng.randint(60, 400), minutes=rng.randint(0, 1400))
@@ -494,7 +501,17 @@ def build_stock(rng: random.Random, world):
         else:
             observed = NOW - timedelta(days=rng.randint(0, 40), minutes=rng.randint(0, 1400))
             expires = observed + timedelta(days=rng.choice([45, 60]))
-        stale = expires < NOW
+        unreadable = i in unreadable_idx
+        if unreadable:
+            # The timestamps are kept as the raw text the supplier typed; the parsed fields are null.
+            date_raw = _unreadable_date_text(rng, observed)
+            observed_field, expires_field = None, None
+            tags.append("unreadable_date")
+            stale = False
+        else:
+            date_raw = None
+            observed_field, expires_field = iso(observed), iso(expires)
+            stale = expires < NOW
         if stale:
             tags.append("stale")
 
@@ -508,22 +525,25 @@ def build_stock(rng: random.Random, world):
         if sup["counterfeit_flagged"]:
             tags.append("counterfeit_supplier")
         outcome = _final_outcome(sup["counterfeit_flagged"], stale, False, spec_mismatch,
-                                 q["outcome"])
+                                 q["outcome"], unreadable=unreadable)
+        row = {
+            "supplier_id": sup["id"],
+            "raw_name": raw_name,
+            "part_id": None,
+            "part_number_raw": pn_raw,
+            "spec_raw": spec_raw,
+            "qty": q["qty"],
+            "qty_raw": q["qty_raw"],
+            "unit_raw": q["unit_raw"],
+            "source": src,
+            "observed_at": observed_field,
+            "expires_at": expires_field,
+            "confidence": conf,
+        }
+        if date_raw is not None:
+            row["date_raw"] = date_raw
         items.append({
-            "row": {
-                "supplier_id": sup["id"],
-                "raw_name": raw_name,
-                "part_id": None,
-                "part_number_raw": pn_raw,
-                "spec_raw": spec_raw,
-                "qty": q["qty"],
-                "qty_raw": q["qty_raw"],
-                "unit_raw": q["unit_raw"],
-                "source": src,
-                "observed_at": iso(observed),
-                "expires_at": iso(expires),
-                "confidence": conf,
-            },
+            "row": row,
             "truth": {
                 "intended_part_id": part["id"],
                 "true_part_id": None if spec_mismatch else part["id"],
@@ -563,9 +583,25 @@ def build_stock(rng: random.Random, world):
     return stock, truth_map
 
 
-def _final_outcome(counterfeit, stale, dup, spec_mismatch, qty_outcome):
+def _unreadable_date_text(rng: random.Random, observed: datetime) -> str:
+    """Date text a supplier might type that no parser can read (wrong day, month, or junk)."""
+    d = observed.astimezone(timezone.utc)
+    day, month, year = d.day, d.month, d.year
+    return rng.choice([
+        f"{day + 20:02d}/{month:02d}/{year % 100:02d}",        # day out of range
+        f"{day:02d}/{month + 9:02d}/{year}",                    # month out of range
+        f"{day:02d}-{month:02d}-{year % 100:02d} morning",      # trailing words
+        f"{day:02d} {month:02d} {year} ??",
+        "next week",
+        "31/02/2026",                                           # impossible calendar date
+    ])
+
+
+def _final_outcome(counterfeit, stale, dup, spec_mismatch, qty_outcome, unreadable=False):
     if counterfeit:
         return "quarantine"
+    if unreadable:
+        return "needs_date_confirmation"
     if stale:
         return "stale"
     if dup:
@@ -578,10 +614,18 @@ def _final_outcome(counterfeit, stale, dup, spec_mismatch, qty_outcome):
 # ---------------------------------------------------------------- requests
 
 def _factory_query(rng: random.Random, part) -> str:
+    """What a factory types. Every option carries the English family word (bearing, valve, ...) so that
+    free-text category keyword rules can classify the request; the Hindi, Marathi and abbreviation forms
+    are mixed in on top of that, as in real factory requests."""
     fam = FAMILIES[part["category"]]
+    en = part["en_name"]
     pn = part["part_number"]
-    opts = [f"{part['en_name']} {pn}", pn, f"{fam['hi']} {pn} चाहिए", f"{fam['mr']} {pn} पाहिजे",
-            f"need {fam['abbr']} {pn} urgent", pn.replace("-", " ").lower(), part["canonical_name"].lower()]
+    canonical = part["canonical_name"]
+    if en.lower() not in canonical.lower():
+        canonical = f"{en} {canonical}"
+    opts = [f"{en} {pn}", pn, f"{fam['hi']} {pn} चाहिए", f"{en} {fam['mr']} {pn} पाहिजे",
+            f"need {en} {fam['abbr']} {pn} urgent", f"{en} {pn.replace('-', ' ').lower()}",
+            canonical.lower()]
     q = rng.choice(opts)
     if rng.random() < 0.10:
         q = _typo(rng, q)
@@ -641,8 +685,11 @@ def build_requests(rng: random.Random, world, stock, truth_map):
             cands.setdefault(t["true_part_id"], []).append(r)
 
     reqs = []
+    order = list(factories)
+    rng.shuffle(order)
     for i in range(1, N_REQUESTS + 1):
-        fac = rng.choice(factories)
+        # cycle through a shuffled factory list so every factory raises requests, including the web snapshot
+        fac = order[(i - 1) % len(order)]
         urgency = _wchoice(rng, URGENCY_WEIGHTS)
         roll = rng.random()
         part_id = None
@@ -872,11 +919,11 @@ def build_edge_cases(world, stock, truth_map):
                                      "body_changed": True}, {"http_status": 409, "code": "idempotency_conflict"},
         "same key with a different body is a conflict")
     add("api_illegal_transition", {"from": "open", "to": "delivered"},
-        {"http_status": 409, "code": "IllegalTransition"}, "open cannot jump to delivered")
+        {"http_status": 409, "code": "conflict"}, "open cannot jump to delivered")
     add("api_unknown_state", {"from": "open", "to": "shipped"}, {"http_status": 400, "code": "validation_error"},
         "state name not in the state machine")
     add("api_transition_from_cancelled", {"from": "cancelled", "to": "matched"},
-        {"http_status": 409, "code": "IllegalTransition"}, "cancelled is terminal")
+        {"http_status": 409, "code": "conflict"}, "cancelled is terminal")
     add("api_hold_expiry", {"from": "held", "event": "hold_expired"}, {"to": "matched"},
         "held returns to matched after hold_expires_at and the next supplier is offered")
     add("api_dispatch_failed", {"from": "dispatched", "event": "dispatch_failed"},

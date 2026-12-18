@@ -256,18 +256,31 @@ def is_full_document(page: Path) -> bool:
     return re.search(r"<html\b", src, re.IGNORECASE) is not None
 
 
-def _shell_css() -> str:
-    """Fragments (no <html>) are rendered inside index.html, so they inherit its CSS."""
-    shell = WEB / "index.html"
-    return _page_css(shell, parse_page(shell))
+def _host_css(host: Path) -> str:
+    return _page_css(host, parse_page(host))
+
+
+def host_page(page: Path) -> Path | None:
+    """Fragments are rendered into a host page, which loads the CSS they rely on.
+
+    web/sections/* are injected by web/landing.html; web/views/* by the web/index.html shell.
+    """
+    if page.parent.name == "sections":
+        return WEB / "landing.html"
+    if page.parent.name == "views":
+        return WEB / "index.html"
+    return None
 
 
 @pytest.mark.parametrize("page", PAGES, ids=[rel(p) for p in PAGES])
 def test_page_defines_focus_visible_style(page):
     idx = parse_page(page)
     css = _page_css(page, idx)
-    if not is_full_document(page):
-        css = css + "\n" + _shell_css()  # fragment: judged against the shell it is loaded into
+    host = host_page(page)
+    if host is not None:
+        css = css + "\n" + _host_css(host)  # fragment: judged against the host it is loaded into
+    elif not is_full_document(page):
+        css = css + "\n" + _host_css(WEB / "index.html")
     assert ":focus-visible" in css, f"{rel(page)} loads no :focus-visible rule (inline, linked or script CSS)"
 
 

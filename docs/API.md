@@ -27,11 +27,26 @@ Every error uses the same shape (contract section 4):
 | HTTP | `error.code` | Meaning |
 |---|---|---|
 | 400 | `bad_request` | Malformed body, missing or invalid `Idempotency-Key`, unsupported content type, non-UTF-8 sheet |
+| 400 | `validation_error` | Field validation failed (range, length, enum, pattern, missing required field); `fields` maps field name to message |
+| 400 | `unknown_field` | Body or query has a field the contract does not define; `fields` names it and the value is not echoed |
+| 400 | `pii_detected` | Text contains a phone number, Aadhaar, PAN or bank account number; `fields` names the field, the value is not echoed |
+| 400 | `consent_required` | `POST /requests` or `POST /stock/import` sent without `X-Consent: true`; `fields` names `X-Consent`. Nothing is stored |
 | 404 | `not_found` | Referenced cluster, supplier, factory or request does not exist |
 | 409 | `conflict` | Illegal state transition, or `Idempotency-Key` reused with a different payload |
 | 413 | `payload_too_large` | Body larger than 65,536 bytes (64 KB) |
-| 422 | `validation_error` | Schema or field validation failed; `fields` maps field name to message |
 | 429 | `rate_limited` | More than 120 requests per minute from one client IP; response has `Retry-After: 60` |
+
+### Consent
+
+`POST /requests` and `POST /stock/import` (all three content types) only run when the client sends the header
+
+```http
+X-Consent: true
+```
+
+The value is compared case-insensitively after trimming spaces; any other value, or no header, returns 400 with code `consent_required` before any other check (idempotency key, body, supplier lookup). The header is a per-request confirmation that the sender has the supplier's or factory's consent to record the request or stock, as CONTRACT.md section 7 requires. It is not stored on the record. `X-Consent` is listed in the CORS allowed headers, so browser clients can send it.
+
+Consent is not checked on read routes, on `POST /stock` (single listing), `POST /parts/match`, transitions, or the factory and supplier creation routes.
 
 ### Response headers
 
@@ -42,7 +57,7 @@ Every response carries `X-Request-ID`. An incoming `X-Request-ID` is reused when
 
 Any outgoing field named `contact_phone`, `phone`, `mobile` or `phone_number` is masked to the
 last two digits (`********20`). Inbound text containing a phone number, Aadhaar, PAN or bank
-account number is rejected with 422 (`personal identifiers (phone, Aadhaar, PAN, bank account) are not accepted`).
+account number is rejected with 400 and code `pii_detected` (`personal identifiers (phone, Aadhaar, PAN, bank account) are not accepted`).
 
 ### ID format
 
@@ -71,7 +86,6 @@ Liveness probe.
 | 404 | No | |
 | 409 | No | |
 | 413 | No | |
-| 422 | No | |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -100,7 +114,6 @@ List industrial clusters.
 | 404 | No | |
 | 409 | No | |
 | 413 | No | |
-| 422 | No | |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -145,7 +158,7 @@ Without `q` (or with blank `q`), the response is `{"items": [...]}` with catalog
 | 404 | No | |
 | 409 | No | |
 | 413 | No | |
-| 422 | Yes | `q` longer than 200 characters, `limit` outside 1 to 200, or `q` contains a phone number (`{"error": {"code": "validation_error", "fields": {"q": "personal identifiers ..."}}}`) |
+| 400 | Yes | `q` longer than 200 characters, `limit` outside 1 to 200, or `q` contains a phone number (`{"error": {"code": "validation_error", "fields": {"q": "personal identifiers ..."}}}`) |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -185,7 +198,7 @@ Rank candidate catalogue parts for free text (for example a factory's rough desc
 | 404 | No | |
 | 409 | No | |
 | 413 | Yes | Body over 64 KB |
-| 422 | Yes | `text` empty or longer than 300 characters, unknown field, or `text` contains a phone number |
+| 400 | Yes | `text` empty or longer than 300 characters, unknown field, or `text` contains a phone number |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -226,7 +239,7 @@ Suppliers in a cluster. Optional `lat` and `lng` add `distance_km` and sort near
 | 404 | Yes | `cluster_id` given but not found |
 | 409 | No | |
 | 413 | No | |
-| 422 | Yes | `lat` outside -90 to 90, `lng` outside -180 to 180, `cluster_id` longer than 64 characters |
+| 400 | Yes | `lat` outside -90 to 90, `lng` outside -180 to 180, `cluster_id` longer than 64 characters |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -284,7 +297,7 @@ Only `supplier_id` and `raw_name` are required. `source` is one of `app`, `sheet
 | 404 | Yes | `supplier_id` does not exist |
 | 409 | No | |
 | 413 | Yes | Body over 64 KB |
-| 422 | Yes | Missing `raw_name`, `qty_raw` over 50 characters, unknown field, bad `supplier_id` pattern, `source` not in enum, `observed_at` in the future or not ISO-8601, or a phone number in a text field |
+| 400 | Yes | Missing `raw_name`, `qty_raw` over 50 characters, unknown field, bad `supplier_id` pattern, `source` not in enum, `observed_at` in the future or not ISO-8601, or a phone number in a text field |
 | 429 | Yes | Rate limit exceeded |
 
 `qty_raw` must be text or a number. A range such as `"5-6"` or a blank is stored with `qty: null`.
@@ -300,11 +313,14 @@ Upload a sheet of stock rows. Returns 200 with the ingest report. Accepts three 
 - `application/json`: body `{"supplier_id": "S-001", "text": "...", "source": "sheet"}`. `source` is `sheet` or `sms`.
 - Anything else: 400.
 
+**Required header**: `X-Consent: true` (see Consent above).
+
 **Request** (CSV)
 
 ```http
 POST /api/v1/stock/import?supplier_id=S-001 HTTP/1.1
 Content-Type: text/csv
+X-Consent: true
 
 name,qty,unit
 DGBB 6000,4,nos
@@ -333,15 +349,18 @@ Timing belt B-68,5,nos
 
 Rejected rows are listed in `rejected` (first 50) with `rejected_total` giving the full count.
 
+After a successful import, requests for parts that just gained in-stock listings are re-examined, bounded to 50 requests per import. `open` and `no_match` requests are matched again and may move to `matched`. `matched` requests keep their status and receive offers only for stock they do not already have. The `reoffer` section of the report lists what changed.
+
 **Errors**
 
 | Code | Applies | Cause |
 |---|---|---|
 | 400 | Yes | Body is not valid JSON (JSON content type), sheet is not UTF-8, unsupported content type, or the sheet could not be parsed |
+| 400 | Yes | `consent_required`: `X-Consent: true` header missing or not `true` (checked first; see Consent) |
 | 404 | Yes | `supplier_id` does not exist |
 | 409 | No | |
 | 413 | Yes | Body over 64 KB (CSV and JSON); JSON `text` is also capped at 60,000 characters |
-| 422 | Yes | `supplier_id` query missing or malformed (CSV), sheet empty, JSON fields invalid or unknown |
+| 400 | Yes | `supplier_id` query missing or malformed (CSV), sheet empty, JSON fields invalid or unknown |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -387,16 +406,19 @@ list is read.
 | 404 | No | Unknown `factory_id` returns an empty list, not 404 |
 | 409 | No | |
 | 413 | No | |
-| 422 | Yes | `status` not one of the ten request statuses |
+| 400 | Yes | `status` not one of the ten request statuses |
 | 429 | Yes | Rate limit exceeded |
 
 ---
 
 ## 9. POST /requests
 
-A factory raises a request for a part. Returns 201 with the new request in status `open`.
+A factory raises a request for a part. Returns 201 with the request after automatic matching: status `matched` when a catalogue part and an in-stock supplier are found, `no_match` otherwise. Matching runs in the same call, so the normal response is never `open`; `open` is returned only if matching is skipped after an internal error. Replays return 200 (see below).
 
-**Required header**: `Idempotency-Key` with 8 to 128 characters from `A-Z a-z 0-9 . _ : -`.
+**Required headers**:
+
+- `X-Consent: true`. Without it the response is 400 with code `consent_required`, and no request is created. Consent is checked before the idempotency key.
+- `Idempotency-Key` with 8 to 128 characters from `A-Z a-z 0-9 . _ : -`.
 
 **Request**
 
@@ -404,6 +426,7 @@ A factory raises a request for a part. Returns 201 with the new request in statu
 POST /api/v1/requests HTTP/1.1
 Content-Type: application/json
 Idempotency-Key: req-demo-20261218-0001
+X-Consent: true
 
 {
   "factory_id": "F-001",
@@ -452,7 +475,7 @@ Idempotency-Key: req-demo-20261218-0001
 | 404 | Yes | `factory_id` does not exist |
 | 409 | Yes | `Idempotency-Key` already used for a different request body |
 | 413 | Yes | Body over 64 KB |
-| 422 | Yes | Missing `part_query` (1 to 200 characters), `qty_needed` outside 1 to 100,000, `urgency` not in enum, bad `factory_id` pattern, unknown field, or phone number in `part_query` |
+| 400 | Yes | Missing `part_query` (1 to 200 characters), `qty_needed` outside 1 to 100,000, `urgency` not in enum, bad `factory_id` pattern, unknown field, or phone number in `part_query` |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -508,7 +531,7 @@ One request with its `history` and `offers`.
 | 404 | Yes | No request with this ID |
 | 409 | No | |
 | 413 | No | |
-| 422 | No | Path parameter is not validated beyond being a string |
+| 400 | No | Path parameter is not validated beyond being a string |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -550,7 +573,7 @@ Legal transitions (from `backend/src/models.py`):
 | 404 | Yes | No request with this ID |
 | 409 | Yes | Illegal transition, for example `open` to `delivered`, or no eligible offer when moving to `held` |
 | 413 | Yes | Body over 64 KB |
-| 422 | Yes | `to` not in enum, `actor` empty or over 64 characters, `note` over 500 characters, unknown field |
+| 400 | Yes | `to` not in enum, `actor` empty or over 64 characters, `note` over 500 characters, unknown field |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -608,7 +631,6 @@ Operations KPIs: totals, match rate, stale listings and downtime avoided, with a
 | 404 | No | |
 | 409 | No | |
 | 413 | No | |
-| 422 | No | |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -644,7 +666,6 @@ Data quality: unmatched stock, duplicates, unit conflicts and stale listings.
 | 404 | No | |
 | 409 | No | |
 | 413 | No | |
-| 422 | No | |
 | 429 | Yes | Rate limit exceeded |
 
 ---
@@ -653,8 +674,8 @@ Data quality: unmatched stock, duplicates, unit conflicts and stale listings.
 
 Checked against `docs/openapi.json` (generated from `backend/src/api.py`) and `CONTRACT.md`.
 
-1. **Error envelope is not in the schema.** FastAPI's 422 schema is `HTTPValidationError` (`detail[]`). The runtime returns `{"error": {code, message, fields}}`. The schema has no component for that envelope.
-2. **Only 200, 201 and 422 are declared.** The schema omits 400, 404, 409, 413 and 429 on every route, and omits the `X-Request-ID` and `Retry-After` headers. 413 and 429 are raised by the ASGI wrapper before FastAPI runs.
+1. **Error envelope is hand-described.** The runtime returns `{"error": {code, message, fields}}` for every error. `docs/openapi.json` describes validation errors with an `ErrorEnvelope` component. `scripts/export_openapi.py` writes FastAPI's own output, so re-exporting restores FastAPI's `422 HTTPValidationError` until the export is customised.
+2. **Only 200, 201 and 400 are declared.** Field validation errors are documented as 400 with the `ErrorEnvelope` schema. The schema omits 404, 409, 413 and 429 on every route, and omits the `X-Request-ID` and `Retry-After` headers. 413 and 429 are raised by the ASGI wrapper before FastAPI runs.
 3. **`Idempotency-Key` is optional in the schema but required at runtime.** The header is declared `required: false`; the handler returns 400 when it is missing or malformed.
 4. **Idempotent replay returns 200, not 201.** The schema only documents 201 for `POST /requests`.
 5. **`POST /stock/import` has no request body in the schema.** It accepts `text/csv`, `text/plain` (with `supplier_id` as a query parameter) and `application/json`. The schema lists only the query parameter, and no content types.
@@ -663,5 +684,5 @@ Checked against `docs/openapi.json` (generated from `backend/src/api.py`) and `C
 8. **`excluded_supplier_ids` is an extra request field.** It appears in responses but is not listed in `CONTRACT.md` section 2. It holds suppliers removed after `dispatch_failed`.
 9. **`GET /parts` response shape varies.** With `q` it returns candidate views (`part_id`, `score`, `part`, `reasons`) plus `query`. Without `q` it returns plain part records and no `query` key. The contract does not specify this.
 10. **`GET /requests` with an unknown `factory_id`** returns an empty list, not 404. The contract does not say which is intended.
-11. **`GET /requests/{id}` and transition paths are not validated.** The path parameter is any string, so a malformed ID returns 404 rather than 422.
+11. **`GET /requests/{id}` and transition paths are not validated.** The path parameter is any string, so a malformed ID returns 404 rather than 400.
 12. **Stock `qty` rule.** Contract section 2 says `qty` is an int or null. The API stores only plain digit strings up to 9 digits. Ranges (`"5-6"`) and words become `null`, and the sheet importer resolves ranges separately.

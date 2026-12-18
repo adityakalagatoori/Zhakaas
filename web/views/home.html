@@ -10,9 +10,9 @@
 <style>
     /* Fallback tokens so this page reads correctly even before theme.css loads. */
     :root {
-      --color-bg: #000000; --color-surface: #0c110c; --color-text: #f1f5f1;
-      --color-muted: #a9b8a9; --color-line: #24352a; --color-accent: #3ddc84;
-      --color-link: #7ef0b0; --color-warm: #ffb020; --ink-700: #d5e0d5;
+      --color-bg: #faf8ff; --color-surface: #ffffff; --color-text: #1e1433;
+      --color-muted: #5b4e7a; --color-line: #ddd3f5; --color-accent: #6d28d9;
+      --color-link: #a78bfa; --color-warm: #b45309; --ink-700: #3b2c5e;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -39,14 +39,14 @@
     .problem { margin: 0; font-size: clamp(17px, 2.4vw, 20px); color: var(--ink-700); max-width: 62ch; }
     .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
     .btn { display: inline-block; padding: 12px 18px; border-radius: 10px; border: 1px solid var(--color-line); color: var(--color-text); text-decoration: none; font-weight: 600; background: transparent; }
-    .btn.primary { background: var(--color-accent); color: #000; border-color: var(--color-accent); }
+    .btn.primary { background: var(--color-accent); color: #ffffff; border-color: var(--color-accent); }
     .btn:hover { border-color: var(--color-accent); }
 
     .steps { padding: 8px 16px 40px; }
     .steps h2 { font-size: 20px; margin: 0 0 16px; }
     .steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: step; }
     .steps li { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 14px; padding: 20px; position: relative; }
-    .step-no { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-accent); color: #000; font-weight: 800; margin-bottom: 12px; }
+    .step-no { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-accent); color: #ffffff; font-weight: 800; margin-bottom: 12px; }
     .steps h3 { margin: 0 0 6px; font-size: 18px; }
     .steps p { margin: 0; color: var(--color-muted); font-size: 15px; }
     .steps .arrow { display: none; }
@@ -55,8 +55,8 @@
     .counter-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .counter-head h2 { font-size: 20px; margin: 0; }
     .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--color-accent); text-transform: uppercase; letter-spacing: .06em; }
-    .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); animation: pulse 1.8s infinite; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(61,220,132,.6); } 70% { box-shadow: 0 0 0 9px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+    .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 0 rgba(124, 58, 237, .6); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(124, 58, 237,.6); } 70% { box-shadow: 0 0 0 9px rgba(124, 58, 237,0); } 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237,0); } }
     @media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }
     .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
     .tile { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 14px; padding: 18px; }
@@ -70,7 +70,14 @@
       .hero { padding-top: 36px; }
       .site-top nav ul { gap: 10px; }
     }
-  </style>
+    .map-legend { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); }
+  .map-legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .map-legend .lg-factory { fill: #a78bfa; }
+  .map-legend .lg-verified { fill: #6d28d9; }
+  .map-legend .lg-unverified { fill: #b45309; }
+  .map-legend .lg-flow { stroke: #6d28d9; stroke-width: 2; stroke-dasharray: 5 4; }
+  .map-legend .lg-hub { fill: #5b21b6; }
+</style>
 <main id="map-root" class="map-root" aria-labelledby="map-title">
     <header class="map-head">
       <p class="eyebrow">Cluster map</p>

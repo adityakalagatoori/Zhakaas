@@ -38,6 +38,8 @@ from fastapi import APIRouter, Body, Depends
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
+from .. import security
+
 CHANNELS = ("vibration_rms", "temperature_c", "current_a")
 PART_HINT = {
     "vibration_rms": "bearing",
@@ -327,12 +329,20 @@ class ReadingIn(BaseModel):
     def _ids(cls, v: str) -> str:
         if not _ID_RE.match(v):
             raise ValueError("must be 1-40 chars: letters, digits, '-' or '_'")
+        if security.contains_personal(v):
+            raise ValueError("ids must be identifiers, not personal details")
         return v
 
 
 class ConfirmIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     actor: str = Field(min_length=1, max_length=80)
+
+    @field_validator("actor")
+    @classmethod
+    def _mask_actor(cls, v: str) -> str:
+        # The actor is a free-text label that is kept in the draft history, so phones are masked.
+        return security.redact(v)
 
 
 router = APIRouter(prefix="/api/v1/features/telemetry", tags=["features"])
@@ -363,7 +373,7 @@ def _validation_fields(exc: ValidationError, index: Optional[int] = None) -> Lis
 
 
 def _check_id(value: str, name: str) -> None:
-    if not _ID_RE.match(value):
+    if not _ID_RE.match(value) or security.contains_personal(value):
         raise TelemetryError(422, "validation_error", f"invalid {name}",
                              [{"field": name, "message": "must be 1-40 chars: letters, digits, '-' or '_'"}])
 

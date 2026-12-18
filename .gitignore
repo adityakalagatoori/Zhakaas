@@ -7,3 +7,17 @@ data/runtime/
 *.pbf
 *.zip
 *.mat
+
+# secrets and credentials (never commit)
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+token.json
+
+# coverage / build output
+.coverage
+htmlcov/
+*.egg-info/

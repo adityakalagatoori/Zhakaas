@@ -76,7 +76,7 @@ PAIRS: list[tuple[str, str, str, float, str]] = [
     ("muted on bg-elev (empty state)", "muted", "bg-elev", BODY, "theme.css:705 .empty-state"),
     ("muted on surface-hover (row hover)", "muted", "surface-hover", BODY, "theme.css:421 row hover"),
     ("muted on surface-3 (.badge-open)", "muted", "surface-3", BODY, "theme.css:363 .badge-open"),
-    ("placeholder #6f806f on surface-2", "#6f806f", "surface-2", BODY, "theme.css:491 ::placeholder"),
+    ("placeholder #6e6289 on surface-2", "#6e6289", "surface-2", BODY, "theme.css:491 ::placeholder"),
     ("tab muted on bg", "muted", "bg", BODY, "theme.css:681 .tab (inactive)"),
     ("step muted on bg", "muted", "bg", BODY, "theme.css:614 .step (ahead)"),
 
@@ -101,7 +101,7 @@ PAIRS: list[tuple[str, str, str, float, str]] = [
     ("danger on danger-soft (.badge-dispatch_failed)", "danger", "danger-soft", BODY, "theme.css:379"),
     ("danger on surface-2 (.kpi-delta.is-down)", "danger", "surface-2", BODY, "theme.css:338"),
     ("danger on surface-2 (.error text)", "danger", "surface-2", BODY, "theme.css:512 inside form field"),
-    ("#ffd6d6 on danger-soft (.alert-danger)", "#ffd6d6", "danger-soft", BODY, "theme.css:555"),
+    ("#7f1d1d on danger-soft (.alert-danger)", "#7f1d1d", "danger-soft", BODY, "theme.css:555"),
     ("text-on-accent on danger (.btn-danger-solid)", "text-on-accent", "danger", BODY, "theme.css:248"),
     ("link on surface-2 (.btn-ghost)", "link", "surface-2", BODY, "theme.css:251"),
     ("info on info-soft (.alert-info)", "info", "info-soft", BODY, "theme.css:549"),

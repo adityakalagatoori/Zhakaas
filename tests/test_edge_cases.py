@@ -32,6 +32,7 @@ CASE_IDS = [c["id"] for c in CASES]
 P = "/api/v1"
 CONFIDENT = 0.8
 CATEGORY_WORDS = {"bearing", "belt", "sensor", "valve", "motor", "gearbox", "seal"}
+CONSENT = {"X-Consent": "true"}  # docs/API.md: required on POST /requests and POST /stock/import
 
 
 # ----------------------------------------------------------------- outcome derivation helpers
@@ -51,20 +52,32 @@ def text_outcome(text: str, parts: list) -> dict:
     return {"outcome": "match", "part_id": part["id"]}
 
 
-def ingest_one(raw_name, qty_raw, *, unit=None, source="sheet", supplier="S-001", extra_rows=()):
+def _case_time(value):
+    """ISO-8601 text from a case input -> aware datetime (None when absent)."""
+    if value is None:
+        return None
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def ingest_one(raw_name, qty_raw, *, unit=None, source="sheet", supplier="S-001", extra_rows=(),
+               expires_at=None, as_of=None):
     buf = io.StringIO()
     writer = csv.writer(buf)
-    writer.writerow(["name", "qty", "unit"])
-    writer.writerow([raw_name or "", "" if qty_raw is None else qty_raw, unit or ""])
-    for row in extra_rows:
-        writer.writerow(row)
-    return ingest.ingest_stock_sheet(buf.getvalue(), supplier, source)
+    header = ["name", "qty", "unit"] + (["expires_at"] if expires_at is not None else [])
+    writer.writerow(header)
+    row = [raw_name or "", "" if qty_raw is None else qty_raw, unit or ""]
+    writer.writerow(row + ([expires_at] if expires_at is not None else []))
+    for extra in extra_rows:
+        writer.writerow(extra)
+    return ingest.ingest_stock_sheet(buf.getvalue(), supplier, source, as_of=_case_time(as_of))
 
 
 def stock_outcome(result, catalogue, raw_name) -> dict:
     if not result["rows"]:
         return {"outcome": "rejected", "reasons": [r["reason"] for r in result["rejected"]]}
     row = result["rows"][0]
+    if row.get("status") == "stale":
+        return {"outcome": "stale", "qty": row.get("qty"), "row": row}
     if row.get("qty") is None:
         return {"outcome": "needs_qty_confirmation", "qty": None, "row": row}
     if row["qty"] == 0:
@@ -105,7 +118,7 @@ def client(api_client):
 def _create(client, idem_key, factory="F-001", qty=2, text="bearing 6205", urgency="line_down"):
     return client.post(f"{P}/requests",
                        json={"factory_id": factory, "part_query": text, "qty_needed": qty, "urgency": urgency},
-                       headers={"Idempotency-Key": idem_key})
+                       headers={"Idempotency-Key": idem_key, **CONSENT})
 
 
 def _post_stock(client, supplier_id="S-001", raw_name="6205 2RS", qty_raw="4"):
@@ -133,6 +146,11 @@ def test_edge_case(case, client, catalogue, world, monkeypatch):
     if cat.startswith("api_"):
         return _api_case(cid, inp, exp, client, monkeypatch)
 
+    # ---------- request quantity bounds: HTTP 400 validation_error on qty_needed (not matcher output)
+    if cid in ("EC-037", "EC-038"):
+        resp = _create(client, f"qty-bound-{cid.lower()}", qty=inp["qty_needed"], text=inp["text"])
+        return check_http(resp, exp)
+
     # ---------- ranking_* : supplier ranking
     if cat.startswith("ranking_"):
         return _ranking_case(cid, inp, exp, world)
@@ -149,8 +167,9 @@ def test_edge_case(case, client, catalogue, world, monkeypatch):
 
     # ---------- stock rows (raw_name / qty_raw / source ...)
     if cid == "EC-051":
-        # listing expired in 2025: ingest has no expiry input, so the row is stored and offered
-        res = ingest_one(inp["raw_name"], inp["qty_raw"])
+        # listing expired before the reference time: pass the case's expires_at and as_of
+        res = ingest_one(inp["raw_name"], inp["qty_raw"], expires_at=inp.get("expires_at"),
+                         as_of=inp.get("as_of"))
         assert stock_outcome(res, catalogue, inp["raw_name"])["outcome"] == exp["outcome"]
         return
     if cid in ("EC-052", "EC-053"):
@@ -167,7 +186,8 @@ def test_edge_case(case, client, catalogue, world, monkeypatch):
         return
     if cid == "EC-055":
         resp = client.post(f"{P}/stock/import", params={"supplier_id": "S-003"},
-                           content=b"name,qty\n6205 2RS,4\n", headers={"Content-Type": "text/csv"})
+                           content=b"name,qty\n6205 2RS,4\n",
+                           headers={"Content-Type": "text/csv", **CONSENT})
         assert resp.status_code == 200, resp.text
         rows = resp.json()["rows"] if "rows" in resp.json() else []
         assert rows and all(r.get("status") == exp["outcome"] or r.get("quarantined") for r in rows), (
@@ -231,8 +251,9 @@ def test_edge_case(case, client, catalogue, world, monkeypatch):
 
 def _api_case(cid, inp, exp, client, monkeypatch):
     if cid == "EC-064":
-        resp = client.post(f"{P}/requests", json={"factory_id": "F-001", "part_query": "6205",
-                                                  "qty_needed": 1, "urgency": "planned"})
+        resp = client.post(f"{P}/requests", headers=CONSENT,
+                           json={"factory_id": "F-001", "part_query": "6205",
+                                 "qty_needed": 1, "urgency": "planned"})
         return check_http(resp, exp)
     if cid == "EC-065":
         first = _create(client, "same-key-0001")

@@ -5,8 +5,8 @@
   width: 100%;
   height: min(70vh, 560px);
   min-height: 260px;
-  background: #000000;
-  border: 1px solid #24352a;
+  background: #faf8ff;
+  border: 1px solid #ddd3f5;
   border-radius: 14px;
   overflow: hidden;
   isolation: isolate;
@@ -44,19 +44,19 @@
   justify-content: center;
   padding: 16px;
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(61, 220, 132, 0.18), transparent 60%),
-    linear-gradient(160deg, #0f150f 0%, #000000 100%);
-  color: #a9b8a9;
+    radial-gradient(ellipse at 50% 40%, rgba(124, 58, 237, 0.18), transparent 60%),
+    linear-gradient(160deg, #f5f2ff 0%, #faf8ff 100%);
+  color: #5b4e7a;
   font: 600 15px/1.4 system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
   text-align: center;
 }
 
 .scene-fallback__label {
   max-width: 34ch;
-  border: 1px dashed #3ddc84;
+  border: 1px dashed #6d28d9;
   border-radius: 10px;
   padding: 12px 16px;
-  color: #f1f5f1;
+  color: #1e1433;
 }
 
 .scene3d--fallback .scene3d__canvas {

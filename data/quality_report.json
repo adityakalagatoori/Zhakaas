@@ -16,6 +16,7 @@
       "web/data/offers.json",
       "web/data/parts.json",
       "web/data/requests.json",
+      "web/data/stock.json",
       "web/data/suppliers.json"
     ],
     "models": "backend/src/models.py",
@@ -25,7 +26,7 @@
     ]
   },
   "summary": {
-    "checks_run": 7,
+    "checks_run": 11,
     "hard_violations": 0,
     "total_violations": 0,
     "listed_violations": 0,
@@ -33,8 +34,14 @@
     "status": "pass"
   },
   "checks": {
+    "category_other_share": {
+      "checked": 2,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    },
     "date_parse": {
-      "checked": 11368,
+      "checked": 16630,
       "violations": 0,
       "hard": true,
       "passed": true
@@ -46,38 +53,57 @@
       "passed": true
     },
     "enum_values": {
-      "checked": 14532,
+      "checked": 23246,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    },
+    "factory_request_coverage": {
+      "checked": 60,
       "violations": 0,
       "hard": true,
       "passed": true
     },
     "id_prefix": {
-      "checked": 4236,
+      "checked": 5896,
       "violations": 0,
       "hard": true,
       "passed": true
     },
     "id_uniqueness": {
-      "checked": 5738,
+      "checked": 9632,
       "violations": 0,
       "hard": true,
       "passed": true
     },
     "phone_masking": {
-      "checked": 65,
+      "checked": 95,
       "violations": 0,
       "hard": true,
       "passed": true
     },
     "referential_integrity": {
-      "checked": 14054,
+      "checked": 23382,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    },
+    "supplier_stock_coverage": {
+      "checked": 35,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    },
+    "unreadable_date_tagging": {
+      "checked": 4200,
       "violations": 0,
       "hard": true,
       "passed": true
     }
   },
   "notes": [
-    "No offers file exists in data/synthetic or web/data; offer checks ran on 0 records."
+    "Dashboard keyword rule (ops.js categoryOf) puts 29% of web requests in 'other'; the true part category share is checked as a hard rule above.",
+    "Offers checked: 3646 records across 2 file(s)."
   ],
   "violations": []
 }

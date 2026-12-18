@@ -5,20 +5,20 @@
    ========================================================================== */
 
 .sv10-footer {
-  --sv10-bg: var(--bg-elev, #050805);
-  --sv10-surface: var(--surface-2, #0f150f);
-  --sv10-line: var(--line, #24352a);
-  --sv10-text: var(--text, #f1f5f1);
-  --sv10-muted: var(--muted, #a9b8a9);
-  --sv10-accent: var(--accent, #3ddc84);
-  --sv10-accent-hover: var(--accent-hover, #5ef0a0);
-  --sv10-focus: var(--focus, #3ddc84);
+  --sv10-bg: var(--bg-elev, #f3efff);
+  --sv10-surface: var(--surface-2, #f5f2ff);
+  --sv10-line: var(--line, #ddd3f5);
+  --sv10-text: var(--text, #1e1433);
+  --sv10-muted: var(--muted, #5b4e7a);
+  --sv10-accent: var(--accent, #6d28d9);
+  --sv10-accent-hover: var(--accent-hover, #5b21b6);
+  --sv10-focus: var(--focus, #6d28d9);
   --sv10-radius: var(--radius, 12px);
 
   position: relative;
   overflow: hidden;
   overflow-x: hidden;
-  background: linear-gradient(180deg, #000 0%, var(--sv10-bg) 40%, #030603 100%);
+  background: linear-gradient(180deg, #faf8ff 0%, var(--sv10-bg) 40%, #f1edf9 100%);
   border-top: 1px solid var(--sv10-line);
   color: var(--sv10-text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Nirmala UI", sans-serif;
@@ -52,26 +52,26 @@
 /* Static clay shading. Gradients are defined in the markup (#sv10-clay*). */
 .sv10-gear-body {
   fill: url(#sv10-clay);
-  stroke: #5ea882;
+  stroke: #6e40bf;
   stroke-opacity: 0.35;
   stroke-width: 1.5;
   filter: url(#sv10-clay-drop);
 }
 .sv10-gear-face {
   fill: url(#sv10-clay-face);
-  stroke: #000;
+  stroke: #faf8ff;
   stroke-opacity: 0.4;
   stroke-width: 2;
 }
 .sv10-spoke {
-  fill: #1c3a2a;
-  stroke: #6fb88c;
+  fill: #e0d6f1;
+  stroke: #6e40bf;
   stroke-opacity: 0.25;
   stroke-width: 1;
 }
 .sv10-hub {
   fill: url(#sv10-clay-hub);
-  stroke: #03130b;
+  stroke: #eee6fb;
   stroke-width: 2;
 }
 .sv10-hub-hi {
@@ -81,30 +81,30 @@
 
 .sv10-brg-outer {
   fill: url(#sv10-clay-brg);
-  stroke: #000;
+  stroke: #faf8ff;
   stroke-opacity: 0.5;
   stroke-width: 2;
   filter: url(#sv10-clay-drop);
 }
 .sv10-brg-track {
   fill: none;
-  stroke: #0a1a12;
+  stroke: #ebe5f6;
   stroke-width: 3;
   stroke-opacity: 0.7;
 }
 .sv10-ball {
   fill: url(#sv10-clay-ball);
-  stroke: #03130b;
+  stroke: #eee6fb;
   stroke-width: 0.8;
 }
 .sv10-brg-inner {
   fill: url(#sv10-clay-brg);
-  stroke: #000;
+  stroke: #faf8ff;
   stroke-opacity: 0.6;
   stroke-width: 2;
 }
 .sv10-brg-bore {
-  fill: #000;
+  fill: #ffffff;
   fill-opacity: 0.85;
 }
 
@@ -177,7 +177,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--sv10-accent);
-  box-shadow: 0 0 8px rgba(61, 220, 132, 0.6);
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.6);
   transform: scale(0.6);
   transition: transform 0.2s ease;
 }
@@ -197,7 +197,7 @@
   background: var(--sv10-surface);
   border: 1px solid var(--sv10-line);
   border-radius: var(--sv10-radius);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 1px 0 rgba(58, 49, 73, 0.04), 0 10px 24px rgba(46, 16, 101, 0.45);
 }
 .sv10-placeholder {
   margin: 0 0 6px;
@@ -208,7 +208,7 @@
 .sv10-mask {
   color: var(--sv10-text);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  background: rgba(61, 220, 132, 0.08);
+  background: rgba(124, 58, 237, 0.08);
   border: 1px dashed var(--sv10-line);
   border-radius: 6px;
   padding: 1px 6px;
@@ -240,12 +240,12 @@
   color: var(--sv10-text);
   background: var(--sv10-surface);
   border: 1px solid var(--sv10-line);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 10px rgba(46, 16, 101, 0.5), inset 0 1px 0 rgba(58, 49, 73, 0.06);
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 .sv10-lang-btn[aria-pressed="true"] {
   background: var(--sv10-accent);
-  color: #000;
+  color: #ffffff;
   border-color: var(--sv10-accent);
 }
 .sv10-lang-btn:hover,

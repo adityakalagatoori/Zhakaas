@@ -16,19 +16,19 @@ export const PART_LABELS = {
   oring: 'O-ring on flange',
 };
 
-// Theme accents and their pastel tints (theme.css: green #3ddc84, amber #ffb020).
-export const THEME = { green: 0x3ddc84, amber: 0xffb020, red: 0xff7a7a, black: 0x000000 };
+// Theme accents and their pastel tints (theme.css: violet #6d28d9, amber #b45309).
+export const THEME = { violet: 0x6d28d9, amber: 0xb45309, red: 0xb91c1c, ink: 0x1e1433 };
 export const PALETTE = {
-  cream: 0xf4ecdc,
-  creamDeep: 0xe6d8bd,
-  mint: 0xa8f0c8,
-  greenTint: 0x7fe6aa,
+  cream: 0xfaf8ff,
+  creamDeep: 0xe9e3fb,
+  mint: 0xddd6fe,
+  greenTint: 0xc4b5fd,
   amberTint: 0xffd27a,
   amberLight: 0xffe2a8,
   slate: 0x9aa9b5,
   slateLight: 0xc9d4dc,
   slateDark: 0x6b7b88,
-  ink: 0x2b3833,
+  ink: 0x2e1d5c,
 };
 
 // ---- clay materials --------------------------------------------------------
@@ -41,7 +41,7 @@ export function clay(color, o = {}) {
     clearcoat: 0.2,
     clearcoatRoughness: 0.5,
     sheen: 0.4,
-    sheenColor: new THREE.Color(0xf6fff9),
+    sheenColor: new THREE.Color(0xffffff),
     sheenRoughness: 0.6,
     side: THREE.DoubleSide,
     transparent: o.opacity !== undefined && o.opacity < 1,
@@ -206,8 +206,8 @@ export function buildSensor() {
   g.add(mesh(new THREE.CapsuleGeometry(0.25, 0.8, 10, 28), clay(PALETTE.slateLight)));
   g.add(mesh(softLathe(rrect(0.2, 0.3, -0.07, 0.07, 0.05), 32), clay(PALETTE.cream), 0, 0.25, 0));
   g.add(mesh(new THREE.SphereGeometry(0.2, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2), clay(PALETTE.slate), 0, 0.65, 0));
-  // green LED dome on the side of the body
-  g.add(mesh(new THREE.SphereGeometry(0.08, 18, 12), clay(PALETTE.mint, { emissive: THEME.green, emissiveIntensity: 1.1 }), 0.25, -0.4, 0));
+  // violet LED dome on the side of the body
+  g.add(mesh(new THREE.SphereGeometry(0.08, 18, 12), clay(PALETTE.mint, { emissive: THEME.violet, emissiveIntensity: 1.1 }), 0.25, -0.4, 0));
   // soft cable with bends
   const cable = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, -0.65, 0), new THREE.Vector3(0, -1.2, 0),
@@ -307,8 +307,8 @@ export function buildPart(name) {
 // Soft studio light: a strong hemisphere fill, one soft shadow-casting key, and a faint rim
 // so silhouettes read. No harsh specular: the clay materials are matte.
 export function addStudioLights(scene) {
-  const hemi = new THREE.HemisphereLight(0xfdfffb, 0x1a221e, 1.6);
-  const key = new THREE.DirectionalLight(0xfff8ee, 1.3);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x3b2a6b, 1.6);
+  const key = new THREE.DirectionalLight(0xfffcff, 1.3);
   key.position.set(5, 9, 6);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -316,7 +316,7 @@ export function addStudioLights(scene) {
   key.shadow.radius = 4; // only used by PCF and VSM shadow maps; kept for the clay look
   const cam = key.shadow.camera;
   cam.left = -8; cam.right = 8; cam.top = 8; cam.bottom = -8; cam.near = 1; cam.far = 40;
-  const rim = new THREE.DirectionalLight(THEME.green, 0.45);
+  const rim = new THREE.DirectionalLight(THEME.violet, 0.45);
   rim.position.set(-6, 3, -5);
   const warm = new THREE.DirectionalLight(THEME.amber, 0.18);
   warm.position.set(-3, -2, 6);

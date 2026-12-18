@@ -32,12 +32,12 @@ function buildHall(group) {
   group.add(hall);
 
   // soft glazed bays on the front wall (mint, faint glow)
-  const glazeMat = clay(PALETTE.mint, { emissive: 0x1f6b43, emissiveIntensity: 0.35 });
+  const glazeMat = clay(PALETTE.mint, { emissive: 0x7c3aed, emissiveIntensity: 0.35 });
   for (let i = 0; i < 4; i++) {
     group.add(mesh(roundedBoxGeo(2.6, 2.4, 0.1, 0.12, 2), glazeMat, -6 + 4 * i, 2.4, 6.2));
   }
   // roof glazing on each sloped face
-  const roofGlass = clay(PALETTE.greenTint, { emissive: 0x1f6b43, emissiveIntensity: 0.25 });
+  const roofGlass = clay(PALETTE.greenTint, { emissive: 0x7c3aed, emissiveIntensity: 0.25 });
   for (let i = 0; i < 4; i++) {
     const slope = mesh(roundedBoxGeo(3.0, 0.14, 11.4, 0.05, 1), roofGlass, -6 + 4 * i + 0.5, 5.7, -6);
     slope.rotation.z = -Math.atan2(3, 3.0) * 0.5;
@@ -156,7 +156,7 @@ export function mountFactory(container, opts = {}) {
     label,
     fov: 38,
     cameraZ: 26,
-    background: 0x000000,
+    background: 0xfaf8ff,
     scroll: opts.scroll,
     bindScroll: opts.bindScroll,
     introOnEnter: opts.introOnEnter !== false,
@@ -165,12 +165,12 @@ export function mountFactory(container, opts = {}) {
       addStudioLights(s.scene);
       const ground = new THREE.Mesh(
         new THREE.PlaneGeometry(70, 50),
-        clay(0x1c2722, { roughness: 0.9 })
+        clay(0xddd6fe, { roughness: 0.9 })
       );
       ground.rotation.x = -Math.PI / 2;
       ground.receiveShadow = true;
       s.scene.add(ground);
-      const grid = new THREE.GridHelper(70, 35, THEME.green, 0x1d3a2a);
+      const grid = new THREE.GridHelper(70, 35, THEME.violet, 0xc4b5fd);
       grid.position.y = 0.01;
       grid.material.transparent = true;
       grid.material.opacity = 0.22;

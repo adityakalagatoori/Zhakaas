@@ -32,8 +32,9 @@ from typing import Any, Callable, TypeVar
 
 from fastapi import APIRouter, Depends, Path
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .. import security
 from .. import store as store_mod
 
 POOL_WINDOW = timedelta(days=30)
@@ -130,6 +131,13 @@ class PledgeIn(BaseModel):
     qty: int = Field(ge=1, le=MAX_QTY)
     on_hand: int = Field(ge=0, le=MAX_ON_HAND, description="units the factory holds now")
 
+    @field_validator("factory_id", "part_id", "borrow_id", check_fields=False)
+    @classmethod
+    def _no_personal_id(cls, value: str) -> str:
+        if security.contains_personal(value):
+            raise ValueError("ids must be identifiers, not personal details")
+        return value
+
 
 class BorrowIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -137,11 +145,25 @@ class BorrowIn(BaseModel):
     part_id: str = Field(pattern=_ID_PATTERN)
     qty: int = Field(ge=1, le=MAX_QTY)
 
+    @field_validator("factory_id", "part_id", "borrow_id", check_fields=False)
+    @classmethod
+    def _no_personal_id(cls, value: str) -> str:
+        if security.contains_personal(value):
+            raise ValueError("ids must be identifiers, not personal details")
+        return value
+
 
 class ReturnIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     factory_id: str = Field(pattern=_ID_PATTERN)
     borrow_id: str = Field(pattern=r"^BR-[A-Za-z0-9_-]{1,64}$")
+
+    @field_validator("factory_id", "part_id", "borrow_id", check_fields=False)
+    @classmethod
+    def _no_personal_id(cls, value: str) -> str:
+        if security.contains_personal(value):
+            raise ValueError("ids must be identifiers, not personal details")
+        return value
 
 
 # ----- transaction bodies -----
@@ -176,7 +198,7 @@ def _pledge_tx(st: store_mod.Store, body: PledgeIn, now: datetime) -> dict:
         "pledged_at": pledged_at,
         "expires_at": _iso(now + POOL_WINDOW),
     }
-    return st.put(PLEDGE_COLLECTION, doc)
+    return st.put(PLEDGE_COLLECTION, security.scrub(doc))
 
 
 def _borrow_tx(st: store_mod.Store, body: BorrowIn, now: datetime) -> dict:
@@ -226,7 +248,7 @@ def _borrow_tx(st: store_mod.Store, body: BorrowIn, now: datetime) -> dict:
         if remaining <= 0:
             break
         take = min(remaining, _available(pledge))
-        st.put(PLEDGE_COLLECTION, {**pledge, "lent_qty": int(pledge["lent_qty"]) + take})
+        st.put(PLEDGE_COLLECTION, security.scrub({**pledge, "lent_qty": int(pledge["lent_qty"]) + take}))
         loan = {
             "id": _new_id("LN"),
             "borrow_id": borrow_id,
@@ -240,7 +262,7 @@ def _borrow_tx(st: store_mod.Store, body: BorrowIn, now: datetime) -> dict:
             "created_at": _iso(now),
             "returned_at": None,
         }
-        loans.append(st.put(LOAN_COLLECTION, loan))
+        loans.append(st.put(LOAN_COLLECTION, security.scrub(loan)))
         remaining -= take
 
     return {
@@ -269,9 +291,9 @@ def _return_tx(st: store_mod.Store, body: ReturnIn, now: datetime) -> dict:
         pledge = st.get(PLEDGE_COLLECTION, loan["pledge_id"])
         if pledge is not None:
             new_lent = max(0, int(pledge["lent_qty"]) - int(loan["qty"]))
-            st.put(PLEDGE_COLLECTION, {**pledge, "lent_qty": new_lent})
-        returned.append(st.put(LOAN_COLLECTION, {**loan, "status": "returned",
-                                                  "returned_at": _iso(now)}))
+            st.put(PLEDGE_COLLECTION, security.scrub({**pledge, "lent_qty": new_lent}))
+        returned.append(st.put(LOAN_COLLECTION, security.scrub({**loan, "status": "returned",
+                                                  "returned_at": _iso(now)})))
     return {
         "borrow_id": body.borrow_id,
         "status": "returned",
@@ -343,6 +365,8 @@ def return_loans(body: ReturnIn, st: store_mod.Store = Depends(_store)):
 
 @router.get("/{cluster_id}")
 def get_pool(cluster_id: str = Path(pattern=_ID_PATTERN), st: store_mod.Store = Depends(_store)):
+    if security.contains_personal(cluster_id):
+        return _error_response(PoolError(400, "INVALID_ID", "cluster id must be an identifier"))
     if st.get("clusters", cluster_id) is None:
         return _error_response(PoolError(404, "NOT_FOUND", f"cluster {cluster_id} not found"))
     return pool_snapshot(st, cluster_id, _now())

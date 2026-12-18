@@ -86,6 +86,9 @@ _UNIT_ALIASES = {
     "m": "m", "meter": "m", "meters": "m", "metre": "m", "metres": "m",
     "kg": "kg", "kgs": "kg", "kilo": "kg",
 }
+# Consent gate (CONTRACT.md section 7): POST /requests and POST /stock/import need X-Consent: true.
+CONSENT_HEADER = "X-Consent"
+_CONSENT_MESSAGE = "Consent is required: send header X-Consent: true to create a request or import stock."
 _ERROR_CODES = {
     400: "bad_request",
     404: "not_found",
@@ -173,6 +176,11 @@ def _error(status: int, message: str, fields: Optional[dict] = None,
     )
 
 
+def _has_consent(value: Optional[str]) -> bool:
+    """True only for an explicit `X-Consent: true` header (case-insensitive, surrounding spaces ignored)."""
+    return value is not None and value.strip().lower() == "true"
+
+
 def _has_pii(value: str) -> bool:
     if any(p.search(value) for p in _PII_PATTERNS):
         return True
@@ -228,14 +236,58 @@ REOFFER_LIMIT = 50  # open / no_match requests re-examined per stock import (bou
 REOFFER_REPORT_LIMIT = 20
 
 
+def _add_offers_for_matched(st: Any, req: dict, now: datetime) -> int:
+    """Offer newly in-stock suppliers to a matched request. Status is left unchanged.
+
+    Only stock that has no offer on this request yet is added. Returns the number of new offers.
+    """
+    part_id = req.get("part_id")
+    if not part_id:
+        return 0
+    factory = _as_dict(st.get("factories", req["factory_id"]) or {})
+    ranked = ranking.rank_suppliers(
+        (factory.get("lat"), factory.get("lng")), req.get("urgency", "planned"),
+        req.get("qty_needed", 1), dispatch._candidates(st, part_id, now),
+    )
+    ranked = [r for r in ranked if r.get("qty_ok", True)]
+    fresh = [r for r in ranked
+             if st.get("offers", dispatch._offer_id(req["id"], r["supplier_id"], r["stock_item_id"])) is None]
+    if not fresh:
+        return 0
+
+    def op(s):
+        for r in fresh:
+            doc = {
+                "id": dispatch._offer_id(req["id"], r["supplier_id"], r["stock_item_id"]),
+                "request_id": req["id"],
+                "supplier_id": r["supplier_id"],
+                "stock_item_id": r["stock_item_id"],
+                "qty": min(r.get("stock_qty") or req.get("qty_needed", 1), req.get("qty_needed", 1)),
+                "price_inr": None,
+                "eta_hours": r.get("eta_hours"),
+                "distance_km": r.get("distance_km"),
+                "score": r.get("score"),
+                "state": dispatch.OFFER_STATE,
+            }
+            s.put("offers", doc["id"], doc)
+
+    st.transact(op)
+    return len(fresh)
+
+
 def _reoffer_for_new_stock(st: Any, rows: list[dict], now: datetime) -> dict:
-    """Re-run matching for open or no_match requests whose part just gained in-stock listings."""
+    """Re-run matching for open, no_match or matched requests whose part just gained listings.
+
+    open and no_match requests go through matching again and may move to matched. matched requests
+    keep their status and only receive offers for stock they do not already have.
+    """
     part_ids = {r["part_id"] for r in rows if r.get("part_id") and not r.get("quarantined")}
     if not part_ids:
         return {"considered": 0, "requests": []}
     parts = [_as_dict(p) for p in st.list("parts")]
-    pending = [_as_dict(r) for r in st.query("requests", status=workflow.NO_MATCH)]
-    pending += [_as_dict(r) for r in st.query("requests", status=workflow.OPEN)]
+    pending = [_as_dict(r) for r in st.query("requests", status=workflow.OPEN)]
+    pending += [_as_dict(r) for r in st.query("requests", status=workflow.NO_MATCH)]
+    pending += [_as_dict(r) for r in st.query("requests", status=workflow.MATCHED)]
     pending = pending[:REOFFER_LIMIT]
     touched: list[dict] = []
     for req in pending:
@@ -243,6 +295,11 @@ def _reoffer_for_new_stock(st: Any, rows: list[dict], now: datetime) -> dict:
         if not best or best["score"] < MATCH_CONFIDENCE_THRESHOLD or best["part_id"] not in part_ids:
             continue
         try:
+            if req.get("status") == workflow.MATCHED:
+                added = _add_offers_for_matched(st, req, now)
+                if added:
+                    touched.append({"id": req["id"], "status": workflow.MATCHED, "offers_added": added})
+                continue
             if req.get("status") == workflow.NO_MATCH:
                 workflow.reopen_on_new_stock(st, req["id"], now)
             updated = dispatch.attach_offers(st, req["id"], now)
@@ -508,7 +565,7 @@ def create_app(store_obj: Any = None, limiter: Any = None) -> SpareSetuASGI:
             "http://localhost:8080", "http://127.0.0.1:8080",
         ],
         allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
-        allow_headers=["Content-Type", "Idempotency-Key", "X-Request-ID"],
+        allow_headers=["Content-Type", "Idempotency-Key", "X-Request-ID", CONSENT_HEADER],
         expose_headers=["X-Request-ID", "Retry-After"],
     )
     _register_handlers(app)
@@ -533,17 +590,17 @@ def _register_handlers(app: FastAPI) -> None:
             loc = [str(p) for p in err.get("loc", ()) if p not in ("body", "query", "path", "header")]
             msg = str(err.get("msg", "invalid"))
             fields.setdefault(".".join(loc) or "_", msg)
-            if _PII_MESSAGE in msg:
+            if "personal identifiers" in msg:
                 codes.add("pii_detected")
             elif err.get("type") == "extra_forbidden":
                 codes.add("unknown_field")
             else:
                 codes.add("validation_error")
-        # Most specific code wins: personal data > unknown field > generic validation.
-        for code in ("pii_detected", "unknown_field"):
-            if code in codes:
-                return _error(400, "Request validation failed.", fields, code=code)
-        return _error(400, "Request validation failed.", fields, code="validation_error")
+        # Contract (docs/API.md): every field-validation failure is 400 with a `fields` map. The
+        # code is the most specific one present: pii_detected, then unknown_field, then
+        # validation_error. The value is never echoed.
+        code = next((c for c in ("pii_detected", "unknown_field") if c in codes), "validation_error")
+        return _error(400, "Request validation failed.", fields, code=code)
 
     @app.exception_handler(_NotFound)
     async def not_found(request: Request, exc: _NotFound):
@@ -559,11 +616,13 @@ def _register_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(_ValidationFailure)
     async def field_failure(request: Request, exc: _ValidationFailure):
+        # Field-validation failures are 400 with the specific code the raiser set
+        # (validation_error by default, pii_detected for personal identifiers).
         return _error(400, exc.message, {exc.field: exc.message}, code=exc.code)
 
     @app.exception_handler(IllegalTransition)
     async def illegal(request: Request, exc: IllegalTransition):
-        return _error(409, security.redact(str(exc)) or "Illegal transition.", code="IllegalTransition")
+        return _error(409, security.redact(str(exc)) or "Illegal transition.", code="conflict")
 
     @app.exception_handler(ValueError)
     async def value_error(request: Request, exc: ValueError):
@@ -747,7 +806,11 @@ def _register_routes(app: FastAPI) -> None:
 
     @router.post("/stock/import", status_code=200)
     async def import_stock(request: Request, supplier_id: Optional[str] = Query(default=None,
-                           max_length=64), st=Depends(get_store)):
+                           max_length=64),
+                           x_consent: Optional[str] = Header(default=None, alias=CONSENT_HEADER),
+                           st=Depends(get_store)):
+        if not _has_consent(x_consent):
+            return _error(400, _CONSENT_MESSAGE, {CONSENT_HEADER: "required"}, code="consent_required")
         content_type = (request.headers.get("content-type") or "").split(";")[0].strip().lower()
         if content_type == "application/json":
             try:
@@ -859,8 +922,11 @@ def _register_routes(app: FastAPI) -> None:
     def create_request(
         body: RequestIn,
         idempotency_key: Optional[str] = Header(default=None, alias="Idempotency-Key"),
+        x_consent: Optional[str] = Header(default=None, alias=CONSENT_HEADER),
         st=Depends(get_store),
     ):
+        if not _has_consent(x_consent):
+            return _error(400, _CONSENT_MESSAGE, {CONSENT_HEADER: "required"}, code="consent_required")
         if not idempotency_key:
             return _error(400, "Idempotency-Key header is required.",
                           {"Idempotency-Key": "required"}, code="missing_idempotency_key")
@@ -889,7 +955,7 @@ def _register_routes(app: FastAPI) -> None:
                 now=_now(),
             )
         except IllegalTransition as exc:
-            return _error(409, security.redact(str(exc)), code="IllegalTransition")
+            return _error(409, security.redact(str(exc)), code="conflict")
         try:
             created = dispatch.attach_offers(st, created["id"], _now())
         except (IllegalTransition, workflow.NotFound) as exc:
@@ -905,9 +971,14 @@ def _register_routes(app: FastAPI) -> None:
 
     @router.post("/requests/{request_id}/transition")
     def transition_request(request_id: str, body: TransitionIn, st=Depends(get_store)):
-        _get_or_404(st, "requests", request_id, "request")
-        updated = workflow.transition(st, request_id, to=body.to, actor=body.actor,
-                                      note=body.note, now=_now())
+        current = _get_or_404(st, "requests", request_id, "request")
+        if current.get("status") == workflow.DISPATCH_FAILED and body.to == workflow.MATCHED:
+            # EC-071: a failed dispatch must exclude the failed supplier from the next offer.
+            # The generic transition would move to matched without recording the exclusion.
+            updated = workflow.reassign_on_dispatch_failure(st, request_id, _now())
+        else:
+            updated = workflow.transition(st, request_id, to=body.to, actor=body.actor,
+                                          note=body.note, now=_now())
         return _out(updated)
 
     @router.get("/metrics/ops")

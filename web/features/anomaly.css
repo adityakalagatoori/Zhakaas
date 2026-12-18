@@ -1,13 +1,13 @@
 /* Counterfeit and anomaly check widget. Uses theme tokens from web/theme.css with fallbacks. */
 
 .anomaly {
-  --an-bg: var(--bg-elev, #0f150f);
-  --an-line: var(--line, #24352a);
-  --an-text: var(--text, #f1f5f1);
-  --an-muted: var(--muted, #a9b8a9);
-  --an-accent: var(--accent, #3ddc84);
-  --an-warn: #ffb020;
-  --an-danger: #ff7a7a;
+  --an-bg: var(--bg-elev, #f5f2ff);
+  --an-line: var(--line, #ddd3f5);
+  --an-text: var(--text, #1e1433);
+  --an-muted: var(--muted, #5b4e7a);
+  --an-accent: var(--accent, #6d28d9);
+  --an-warn: #b45309;
+  --an-danger: #b91c1c;
   color: var(--an-text);
   background: var(--an-bg);
   border: 1px solid var(--an-line);
@@ -39,7 +39,7 @@
 
 .anomaly-submit {
   background: var(--an-accent);
-  color: #0a0f0a;
+  color: #f3efff;
   border-color: var(--an-accent);
   font-weight: 600;
 }
@@ -69,7 +69,7 @@
   padding: 8px 10px;
   border-radius: var(--radius-sm, 6px);
   border: 1px solid var(--an-line);
-  background: #0b110b;
+  background: #ede7f7;
   color: var(--an-text);
   min-width: 0;
 }
@@ -99,7 +99,7 @@
   margin-top: 10px;
   height: 8px;
   border-radius: 4px;
-  background: #16201a;
+  background: #e7e0f4;
   overflow: hidden;
 }
 

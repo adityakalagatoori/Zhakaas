@@ -24,6 +24,7 @@ from typing import Any, Optional
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import JSONResponse
 
+from .. import security
 from ..store import Store, get_store
 
 ROUTE_PREFIX = "/api/v1/features/downtime"
@@ -160,6 +161,8 @@ def downtime_meter(
     target_hours: float = Query(default=DEFAULT_TARGET_HOURS, ge=0, le=MAX_TARGET_HOURS),
     store: Store = Depends(get_meter_store),
 ):
+    if security.contains_personal(factory_id):
+        return _error(400, "invalid_id", "factory_id must be an identifier", "factory_id")
     try:
         factory = store.get("factories", factory_id)
     except ValueError:
@@ -194,7 +197,7 @@ def downtime_meter(
     except MeterError as exc:
         return _error(422, exc.code, str(exc), exc.field)
 
-    return {
+    return security.scrub({
         "factory_id": factory["id"],
         "factory_name": factory.get("name"),
         "stopped_at": _iso(stop_dt) if stop_dt else None,
@@ -203,4 +206,4 @@ def downtime_meter(
         "generated_at": _iso(now),
         "restock_source": restock_source,
         **meter,
-    }
+    })

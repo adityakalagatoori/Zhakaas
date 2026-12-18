@@ -1,17 +1,17 @@
 /* Substitution Advisor. Scoped to .ss-root; uses theme.css tokens with fallbacks. */
 
 .ss-root {
-  --ss-surface: var(--surface, #0c110c);
-  --ss-surface-2: var(--surface-2, #0f150f);
-  --ss-line: var(--line, #24352a);
-  --ss-text: var(--text, #f1f5f1);
-  --ss-muted: var(--muted, #a9b8a9);
-  --ss-accent: var(--accent, #3ddc84);
-  --ss-warn: var(--warn, #ffb020);
-  --ss-warn-soft: var(--warn-soft, #2a1d00);
-  --ss-danger: var(--danger, #ff7a7a);
-  --ss-danger-soft: var(--danger-soft, #2a0d0d);
-  --ss-accent-soft: var(--accent-soft, #0d2416);
+  --ss-surface: var(--surface, #ffffff);
+  --ss-surface-2: var(--surface-2, #f5f2ff);
+  --ss-line: var(--line, #ddd3f5);
+  --ss-text: var(--text, #1e1433);
+  --ss-muted: var(--muted, #5b4e7a);
+  --ss-accent: var(--accent, #6d28d9);
+  --ss-warn: var(--warn, #b45309);
+  --ss-warn-soft: var(--warn-soft, #fef3c7);
+  --ss-danger: var(--danger, #b91c1c);
+  --ss-danger-soft: var(--danger-soft, #fee2e2);
+  --ss-accent-soft: var(--accent-soft, #ede9fe);
   color: var(--ss-text);
   font-family: inherit;
   display: grid;
@@ -47,7 +47,7 @@
 .ss-input:focus-visible,
 .ss-select:focus-visible,
 .ss-btn:focus-visible {
-  outline: 2px solid var(--focus, #3ddc84);
+  outline: 2px solid var(--focus, #6d28d9);
   outline-offset: 2px;
 }
 .ss-input:focus { border-color: var(--ss-accent); box-shadow: 0 0 0 4px var(--ss-accent-soft); }
@@ -57,11 +57,11 @@
   border: 0;
   border-radius: 14px;
   background: var(--ss-accent);
-  color: var(--text-on-accent, #000);
+  color: var(--text-on-accent, #faf8ff);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(61, 220, 132, .22);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, .22);
   transition: transform .15s ease, filter .15s ease;
 }
 .ss-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -93,7 +93,7 @@
   margin-top: 4px;
 }
 .ss-status--ok { background: var(--ss-accent-soft); color: var(--ss-accent); }
-.ss-status--need { background: var(--ss-warn-soft); color: #ffd98a; }
+.ss-status--need { background: var(--ss-warn-soft); color: #78350f; }
 
 .ss-summary { display: flex; flex-wrap: wrap; gap: 10px; }
 .ss-chip {
@@ -123,7 +123,7 @@
   border-left-width: 6px;
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.ss-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
+.ss-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(46, 16, 101, .35); }
 .ss-card-head { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
 .ss-rank {
   width: 34px; height: 34px; border-radius: 12px;
@@ -145,13 +145,13 @@
   display: grid; place-items: center; font-size: 0.7rem;
   background: currentColor;
 }
-.ss-badge-icon { color: #000; }
+.ss-badge-icon { color: #ffffff; }
 
 .ss-risk--safe { border-left-color: var(--ss-accent); }
 .ss-risk--check { border-left-color: var(--ss-warn); }
 .ss-risk--block { border-left-color: var(--ss-danger); }
 .ss-badge.ss-risk--safe { background: var(--ss-accent-soft); color: var(--ss-accent); }
-.ss-badge.ss-risk--check { background: var(--ss-warn-soft); color: #ffd98a; }
+.ss-badge.ss-risk--check { background: var(--ss-warn-soft); color: #78350f; }
 .ss-badge.ss-risk--block { background: var(--ss-danger-soft); color: var(--ss-danger); }
 .ss-badge.ss-risk--safe .ss-badge-icon { background: var(--ss-accent); }
 .ss-badge.ss-risk--check .ss-badge-icon { background: var(--ss-warn); }
@@ -161,7 +161,7 @@
 .ss-chip.ss-risk--block { color: var(--ss-danger); }
 
 .ss-score { position: relative; height: 22px; border-radius: 999px; background: var(--ss-surface-2); overflow: hidden; }
-.ss-score-bar { height: 100%; background: linear-gradient(90deg, var(--ss-accent), #7ef0b0); border-radius: 999px; transition: width .5s ease; }
+.ss-score-bar { height: 100%; background: linear-gradient(90deg, var(--ss-accent), #a78bfa); border-radius: 999px; transition: width .5s ease; }
 .ss-score-text {
   position: absolute; inset: 0; display: grid; place-items: center;
   font-size: 0.72rem; font-weight: 600; color: var(--ss-text);
@@ -169,7 +169,7 @@
 
 .ss-reasons { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; font-size: 0.84rem; line-height: 1.4; }
 .ss-reasons--ok li { color: var(--ss-text); }
-.ss-reasons--check li { color: #ffd98a; }
+.ss-reasons--check li { color: #78350f; }
 .ss-reasons--block li { color: var(--ss-danger); }
 .ss-card-foot { color: var(--ss-muted); font-size: 0.78rem; border-top: 1px dashed var(--ss-line); padding-top: 10px; }
 

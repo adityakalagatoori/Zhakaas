@@ -18,6 +18,7 @@
  */
 
 import { SpareSetuAPI } from "./api.js";
+import { mountPageFx } from "./fx.js";
 
 // Keep this shape: tests/web/test_frontend_static.py parses it (title, fragment, module, in that order).
 export const ROUTES = {
@@ -157,6 +158,7 @@ async function render(route, { focus }) {
 
   if (fragment.ok) {
     mountPage(route, page, root);
+    mountPageFx(root, { route });
     if (window.SpareSetu && typeof window.SpareSetu.mount === "function") {
       safeCall(() => window.SpareSetu.mount(route, root), "mount");
     }

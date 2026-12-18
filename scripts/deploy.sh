@@ -30,12 +30,19 @@ cd "$REPO_ROOT"
 TEMPLATE="infra/template.yaml"
 CONFIG="infra/samconfig.toml"
 
-for tool in sam python; do
-  if ! command -v "$tool" >/dev/null 2>&1; then
-    echo "error: '$tool' not found on PATH" >&2
-    exit 1
-  fi
+# Git Bash does not resolve Windows launchers such as sam.cmd by bare name, so try each name.
+SAM_BIN=""
+for cand in sam sam.cmd sam.exe; do
+  if command -v "$cand" >/dev/null 2>&1; then SAM_BIN="$cand"; break; fi
 done
+if [[ -z "$SAM_BIN" ]]; then
+  echo "error: 'sam' (SAM CLI) not found on PATH" >&2
+  exit 1
+fi
+if ! command -v python >/dev/null 2>&1; then
+  echo "error: 'python' not found on PATH" >&2
+  exit 1
+fi
 
 if [[ ! -f "$TEMPLATE" || ! -f "$CONFIG" ]]; then
   echo "error: $TEMPLATE or $CONFIG missing" >&2
@@ -43,18 +50,18 @@ if [[ ! -f "$TEMPLATE" || ! -f "$CONFIG" ]]; then
 fi
 
 echo "==> Validating template (offline lint)"
-sam validate --template "$TEMPLATE" --lint
+"$SAM_BIN" validate --template "$TEMPLATE" --lint
 
 echo "==> Building"
-sam build --template-file "$TEMPLATE" --config-file "$CONFIG" --config-env "$ENV_NAME"
+"$SAM_BIN" build --template-file "$TEMPLATE" --config-file "$CONFIG" --config-env "$ENV_NAME"
 
 echo "==> Deploying stage: $ENV_NAME"
 # Stage and AlertEmail are passed together, since a CLI override replaces the whole list.
 # The alert address is not written to disk.
-sam deploy \
+"$SAM_BIN" deploy \
   --config-file "$CONFIG" \
   --config-env "$ENV_NAME" \
   --parameter-overrides "Stage=$ENV_NAME" "AlertEmail=$ALERT_EMAIL"
 
 echo "==> Done. Stack outputs:"
-sam list stack-outputs --config-file "$CONFIG" --config-env "$ENV_NAME" --output table
+"$SAM_BIN" list stack-outputs --config-file "$CONFIG" --config-env "$ENV_NAME" --output table

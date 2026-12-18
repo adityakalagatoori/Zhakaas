@@ -44,6 +44,14 @@ def idem(prefix: str = "sec-key") -> dict:
     return {"Idempotency-Key": f"{prefix}-{next(_IDEM_COUNTER):06d}"}
 
 
+CONSENT = {"X-Consent": "true"}  # consent gate for POST /requests and POST /stock/import
+
+
+def consented(prefix: str = "sec-key") -> dict:
+    """Fresh Idempotency-Key plus the X-Consent header that POST /requests requires."""
+    return {**idem(prefix), **CONSENT}
+
+
 def scan_files(*roots) -> dict:
     """Map each file path under the given roots to its decoded text (binary-safe)."""
     out = {}

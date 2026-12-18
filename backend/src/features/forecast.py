@@ -32,6 +32,7 @@ from typing import Any, Optional, Sequence
 from fastapi import APIRouter, Query
 from fastapi.responses import JSONResponse
 
+from .. import security
 from .. import store as store_mod
 
 router = APIRouter(prefix="/api/v1/features/forecast")
@@ -326,7 +327,7 @@ def get_forecast(
     as_of: Optional[str] = Query(None),
     on_hand: int = Query(0),
 ):
-    if not _FACTORY_ID_RE.fullmatch(factory_id):
+    if not _FACTORY_ID_RE.fullmatch(factory_id) or security.contains_personal(factory_id):
         return _error(400, "invalid_id", "factory_id is malformed", {"factory_id": "bad format"})
     if service_level not in SERVICE_LEVELS:
         return _error(400, "invalid_service_level", "service_level must be 90, 95 or 99",
@@ -360,7 +361,7 @@ def get_forecast(
             if doc is not None:
                 part_names[pid] = doc
 
-    return build_forecast(
+    return security.scrub(build_forecast(
         factory_id,
         requests,
         service_level=service_level,
@@ -368,4 +369,4 @@ def get_forecast(
         as_of=as_of_date,
         on_hand=on_hand,
         part_names=part_names,
-    )
+    ))

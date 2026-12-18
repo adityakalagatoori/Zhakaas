@@ -4,6 +4,7 @@
  * Section scripts load first (document order). Each one also auto-mounts on its own, so every
  * init call here is a second, idempotent pass: it wires anything the auto-mount missed.
  *   - SpareSetuScroll.initScroll(document)  scroll layer: reveals, pinned stories, counters, tilt
+ *   - mountPageFx(document)                 page effects: blobs, grid, floating parts, section parallax
  *   - SpareSetuHeroV1.init                  v1 hero
  *   - SpareSetuStory.init                   v2 pinned story
  *   - SpareSetuStats.init                   v4 stats band (loads web/data)
@@ -19,6 +20,7 @@
 import { initSv10Footer } from '../sections/v10-footer.js';
 import { bootGalleries } from '../sections/v6-gallery.js';
 import { mountClusterMap } from './map.js';
+import { mountPageFx } from './fx.js';
 
 function afterLoad() {
   return document.readyState === 'loading'
@@ -49,6 +51,7 @@ afterLoad().then(() => {
   safely('v7 compare', () => win.SpareSetuV7Compare && win.SpareSetuV7Compare.initAll(scope));
   safely('v8 factory 3d', () => win.SpareSetuV8Factory3d && win.SpareSetuV8Factory3d.init(scope));
   safely('v10 footer', () => initSv10Footer(scope));
+  safely('page fx', () => mountPageFx(scope, { route: 'landing' }));
 
   mountClusterMap(scope.getElementById('map-root')).catch((err) => {
     console.error('SpareSetu landing: cluster map failed', err);

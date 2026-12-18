@@ -4,8 +4,8 @@ Fake Aadhaar-like, PAN-like, full 10-digit mobile and email values are sent thro
 free-text input and seeded into a factory and a supplier. Then every JSON response and every
 file under the runtime directory is scanned for the plain values. Masked forms are allowed.
 
-Known gap (xfail, strict): factories and suppliers keep `contact_phone` in full on disk.
-The contract masks it only in API responses (section 4), and the store does not mask at rest.
+Factories and suppliers keep `contact_phone` masked on disk (last two digits), the same form
+the API writes (security.mask_phone). The store itself does not mask what it is handed.
 """
 
 from __future__ import annotations
@@ -39,6 +39,14 @@ AT_REST_VARIANTS = [v for kind in ("aadhaar", "pan", "email") for v in PII_VARIA
 MOBILE_VARIANTS = PII_VARIANTS["mobile"]
 
 
+CONSENT = {"X-Consent": "true"}  # consent gate (CONTRACT.md section 7)
+
+
+def _consented() -> dict:
+    """Fresh idempotency key plus the consent header that POST /requests requires."""
+    return {**idem(), **CONSENT}
+
+
 def _clean_request(**overrides) -> dict:
     body = {"factory_id": FACTORY_ID, "part_query": "bearing 6205", "qty_needed": 2,
             "urgency": "line_down"}
@@ -63,7 +71,7 @@ def _pii_attempts() -> list:
         cases.append(("POST", f"{P}/stock", _clean_stock(spec_raw=value), None))
         cases.append(("POST", f"{P}/stock", _clean_stock(qty_raw=value), None))
         cases.append(("POST", f"{P}/stock", _clean_stock(unit_raw=value), None))
-        cases.append(("POST", f"{P}/requests", _clean_request(part_query=value), idem()))
+        cases.append(("POST", f"{P}/requests", _clean_request(part_query=value), _consented()))
         cases.append(("POST", f"{P}/stock/import",
                       {"supplier_id": SUPPLIER_ID, "text": f"bearing 6205,2,{value}"}, None))
     return cases
@@ -71,16 +79,16 @@ def _pii_attempts() -> list:
 
 @pytest.mark.parametrize("value", ALL_VARIANTS)
 def test_pii_is_rejected_by_every_text_input(sec_client, value):
-    """Each PII value is refused with 422, and the value is not echoed in the error."""
+    """Each PII value is refused with 400, and the value is not echoed in the error."""
     for method, path, body, headers in _pii_attempts():
         if value not in str(body):
             continue
         resp = sec_client.request(method, path, json=body, headers=headers)
-        assert resp.status_code == 422, f"{path} accepted PII: {resp.status_code} {resp.text[:200]}"
+        assert resp.status_code == 400, f"{path} accepted PII: {resp.status_code} {resp.text[:200]}"
         assert value not in resp.text, f"{path} echoed PII in its error body"
 
     resp = sec_client.get(f"{P}/parts", params={"q": value})
-    assert resp.status_code == 422, resp.text[:200]
+    assert resp.status_code == 400, resp.text[:200]
     assert value not in resp.text
 
 
@@ -101,10 +109,10 @@ def test_pii_rejected_values_are_never_stored(sec_client, sec_runtime):
 
 def test_api_responses_contain_no_plain_pii(sec_client):
     """Create a factory-side request and a supplier stock listing, then scan all read endpoints."""
-    created = sec_client.post(f"{P}/requests", json=_clean_request(), headers=idem())
+    created = sec_client.post(f"{P}/requests", json=_clean_request(), headers=_consented())
     assert created.status_code == 201, created.text
     rid = created.json()["id"]
-    assert sec_client.post(f"{P}/stock", json=_clean_stock(), headers=None).status_code == 201
+    assert sec_client.post(f"{P}/stock", json=_clean_stock(), headers=CONSENT).status_code == 201
 
     bodies = []
     for path in (
@@ -134,7 +142,7 @@ def test_runtime_files_have_no_plain_aadhaar_pan_or_email(sec_client, sec_runtim
     """Full API flow, including rejected PII attempts, then scan runtime plus repo data/runtime."""
     for method, path, body, headers in _pii_attempts():
         sec_client.request(method, path, json=body, headers=headers)
-    sec_client.post(f"{P}/requests", json=_clean_request(), headers=idem())
+    sec_client.post(f"{P}/requests", json=_clean_request(), headers=_consented())
     sec_client.post(f"{P}/stock", json=_clean_stock())
 
     texts = scan_files(sec_runtime, REPO_RUNTIME)
@@ -145,7 +153,7 @@ def test_runtime_files_have_no_plain_aadhaar_pan_or_email(sec_client, sec_runtim
 
 def test_mobile_only_persists_in_contact_phone_records(sec_client, sec_runtime):
     """Stricter, passing check: a full mobile may appear only in factory or supplier documents."""
-    sec_client.post(f"{P}/requests", json=_clean_request(), headers=idem())
+    sec_client.post(f"{P}/requests", json=_clean_request(), headers=_consented())
     sec_client.post(f"{P}/stock", json=_clean_stock())
     for value in ALL_VARIANTS:
         sec_client.post(f"{P}/parts/match", json={"text": value})
@@ -156,13 +164,6 @@ def test_mobile_only_persists_in_contact_phone_records(sec_client, sec_runtime):
             f"mobile {value!r} persisted outside contact_phone: {rel}")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason=("Known gap: factories and suppliers store contact_phone in full on disk "
-            "(data/runtime JSON). Contract section 4 masks it in API responses only, and "
-            "section 7 says full phone numbers are not accepted. Store has no at-rest masking."),
-)
 def test_runtime_files_have_no_plain_mobile_at_rest(sec_store, sec_runtime):
     texts = scan_files(sec_runtime, REPO_RUNTIME)
     hits = find_plain(texts, MOBILE_VARIANTS)

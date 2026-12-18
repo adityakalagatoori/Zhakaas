@@ -33,7 +33,7 @@
   width: 0;
   max-width: 100vw;
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(61, 220, 132, 0.6);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.6);
   z-index: var(--z-toast);
   pointer-events: none;
 }

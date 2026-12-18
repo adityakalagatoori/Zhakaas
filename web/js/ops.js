@@ -20,8 +20,8 @@ const STAGE_LABEL = {
 };
 const TERMINAL = new Set(['delivered', 'closed', 'cancelled']);
 const CATEGORY_COLORS = {
-  bearing: '#3ddc84', belt: '#ffb020', sensor: '#7ef0b0', valve: '#ff7a7a',
-  motor: '#ffc466', gearbox: '#9ff5c4', seal: '#1fa860', other: '#a9b8a9'
+  bearing: '#6d28d9', belt: '#b45309', sensor: '#a78bfa', valve: '#b91c1c',
+  motor: '#d97706', gearbox: '#c4b5fd', seal: '#4c1d95', other: '#5b4e7a'
 };
 const CATEGORY_RULES = [
   ['bearing', ['bearing', 'बेयरिंग', 'बियरिंग', 'brg']],
@@ -44,6 +44,7 @@ const state = {
   stock: null,       // optional stock snapshot
   factories: {},
   clusters: {},
+  parts: {},         // part catalogue keyed by part id (data/parts.json)
   anchor: Date.now(),
   reqSource: 'none',
   lastUpdated: null,
@@ -130,6 +131,16 @@ function indexBy(list, key = 'id') {
   (list || []).forEach((x) => { if (x && x[key] != null) map[x[key]] = x; });
   return map;
 }
+// Category for a request. The catalogue entry for part_id wins; the free-text keyword guess is used
+// only when part_id is missing or not in the catalogue.
+function categoryFor(partId, explicit, part) {
+  const entry = partId != null ? state.parts[partId] : null;
+  if (entry) {
+    const c = String(entry.category || '').toLowerCase();
+    return CATEGORY_COLORS[c] ? c : 'other';
+  }
+  return categoryOf(explicit, part);
+}
 function categoryOf(explicit, part) {
   const e = String(explicit || '').toLowerCase();
   if (CATEGORY_COLORS[e]) return e;
@@ -182,14 +193,40 @@ async function getJson(url) {
 }
 
 async function loadAux() {
-  const [f, c, s] = await Promise.all([
-    getJson('data/factories.json'),
-    getJson('data/clusters.json'),
-    getJson('data/stock.json')
+  // Live API first; the web/data snapshot is read only when the API is down or returns nothing.
+  const [factories, clusters, parts, apiStock] = await Promise.all([
+    listFromApi(`${API}/factories`, 'data/factories.json', ['factories', 'items']),
+    listFromApi(`${API}/clusters`, 'data/clusters.json', ['clusters', 'items']),
+    listFromApi(`${API}/parts`, 'data/parts.json', ['parts', 'items']),
+    fetchApiStock()
   ]);
-  state.factories = indexBy(pickList(f, ['factories', 'items']));
-  state.clusters = indexBy(pickList(c, ['clusters', 'items']));
-  state.stock = pickList(s, ['stock', 'stock_items', 'items']);
+  state.factories = indexBy(factories);
+  state.clusters = indexBy(clusters);
+  state.parts = indexBy(parts);
+  state.stock = apiStock;
+  if (!state.stock) {
+    const s = await getJson('data/stock.json');
+    state.stock = pickList(s, ['stock', 'stock_items', 'items']);
+  }
+}
+
+async function listFromApi(apiUrl, fileUrl, keys) {
+  const fromApi = pickList(await getJson(apiUrl), keys);
+  if (fromApi && fromApi.length) return fromApi;
+  return pickList(await getJson(fileUrl), keys) || [];
+}
+
+// GET /api/v1/stock needs a supplier_id, so list suppliers first and fetch each one's stock.
+// Returns null when the API is unreachable or no stock could be read.
+async function fetchApiStock() {
+  const sup = await getJson(`${API}/suppliers`);
+  const suppliers = pickList(sup, ['suppliers', 'items']);
+  if (!suppliers || !suppliers.length) return null;
+  const parts = await Promise.all(suppliers.map((x) =>
+    x && x.id ? getJson(`${API}/stock?supplier_id=${encodeURIComponent(x.id)}`) : null));
+  const rows = [];
+  parts.forEach((p) => { const list = pickList(p, ['stock', 'items']); if (list) rows.push(...list); });
+  return rows.length ? rows : null;
 }
 
 function normalize(list) {
@@ -221,7 +258,7 @@ function normalize(list) {
       clusterId,
       part,
       partId: r.part_id || null,
-      category: categoryOf(r.category || r.part_category, part),
+      category: categoryFor(r.part_id, r.category || r.part_category, part),
       urgency: String(r.urgency || 'planned'),
       status,
       created,
@@ -358,12 +395,12 @@ function notice(msg) {
 }
 
 const KPI_DEFS = [
-  { id: 'open', label: 'Open requests', value: (k) => fmtNum(k.open), sub: (k, c) => 'of ' + fmtNum(c.win) + ' in window', spark: 'created', tone: 'green' },
+  { id: 'open', label: 'Open requests', value: (k) => fmtNum(k.open), sub: (k, c) => 'of ' + fmtNum(c.win) + ' in window', spark: 'created', tone: 'violet' },
   { id: 'held', label: 'Held', value: (k) => fmtNum(k.held), sub: () => 'supplier hold active', tone: 'amber' },
-  { id: 'delivered', label: 'Delivered today', value: (k) => fmtNum(k.deliveredToday), sub: (k, c) => 'on ' + c.today, spark: 'delivered', tone: 'green' },
+  { id: 'delivered', label: 'Delivered today', value: (k) => fmtNum(k.deliveredToday), sub: (k, c) => 'on ' + c.today, spark: 'delivered', tone: 'violet' },
   { id: 'median', label: 'Median request to delivery', value: (k) => fmtHours(k.medianHours), sub: () => 'hours, delivered requests', tone: 'muted' },
-  { id: 'match', label: 'Match rate', value: (k) => k.matchRate == null ? '–' : fmtNum(k.matchRate * 100, 1) + '%', sub: () => 'requests reaching matched', tone: 'green' },
-  { id: 'inr', label: 'Downtime avoided', value: (k) => fmtInr(k.inrAvoided), sub: (k) => fmtNum(k.hoursAvoided, 0) + ' line-hours vs 72 h baseline', tone: 'green' },
+  { id: 'match', label: 'Match rate', value: (k) => k.matchRate == null ? '–' : fmtNum(k.matchRate * 100, 1) + '%', sub: () => 'requests reaching matched', tone: 'violet' },
+  { id: 'inr', label: 'Downtime avoided', value: (k) => fmtInr(k.inrAvoided), sub: (k) => fmtNum(k.hoursAvoided, 0) + ' line-hours vs 72 h baseline', tone: 'violet' },
   { id: 'stale', label: 'Stale listings', value: (k) => k.stale == null ? '–' : fmtNum(k.stale), sub: () => 'past expiry, need refresh', tone: 'red' }
 ];
 
@@ -383,7 +420,7 @@ function renderKpis(res, win) {
     if (!d.spark) return;
     const el = document.getElementById('spark-' + d.id);
     const vals = sparkData[d.spark];
-    Charts.sparkline(el, vals, { title: d.label, color: d.id === 'open' ? '#3ddc84' : '#ffb020', width: 160, height: 34 });
+    Charts.sparkline(el, vals, { title: d.label, color: d.id === 'open' ? '#6d28d9' : '#b45309', width: 160, height: 34 });
   });
 }
 
@@ -395,8 +432,8 @@ function renderTrend(win) {
   Charts.lineChart('#chart-trend', {
     labels,
     series: [
-      { name: 'Requests raised', values: created, color: '#3ddc84' },
-      { name: 'Delivered', values: delivered, color: '#ffb020' }
+      { name: 'Requests raised', values: created, color: '#6d28d9' },
+      { name: 'Delivered', values: delivered, color: '#b45309' }
     ]
   }, {
     title: 'Requests raised and delivered per day',

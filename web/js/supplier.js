@@ -2,7 +2,9 @@
 // Vanilla ES module. Mounts into <main id="supplier-root">. Works with the API
 // down by falling back to read-only data in web/data/*.json.
 
-const API_BASE = '/api/v1';
+const API_BASE = (window.SPARESETU_API_BASE || '/api/v1').replace(/\/+$/, '');
+const CONSENT_HEADERS = { 'X-Consent': 'true' };
+const CONSENT_TEXT = 'I confirm this stock is mine to offer and may be shown to matching factories. [मैं पुष्टि करता हूँ]';
 const STALE_DAYS = 7;
 const SUPPLIER_ID_RE = /^S-[A-Za-z0-9-]{1,30}$/;
 const STORE_KEY = 'sparesetu.supplierId';
@@ -223,10 +225,34 @@ function validateStockForm(form) {
   return { errors, values: { name, qtyRaw, exp, fd } };
 }
 
+// Stock entry and import need explicit consent (API header X-Consent). The box is added to each form.
+function ensureSupplierConsent(form) {
+  if (!form || form.querySelector('[data-consent-box]')) return;
+  const wrap = el('div', { class: 'consent-field' });
+  const box = el('input', { type: 'checkbox', name: 'consent', 'data-consent-box': true });
+  const note = el('p', { class: 'alert alert-danger', role: 'alert', 'data-consent-error': true, hidden: true });
+  box.addEventListener('change', () => { note.hidden = true; });
+  wrap.append(el('label', {}, [box, ' ', el('span', { text: CONSENT_TEXT })]), note);
+  const submit = form.querySelector('button[type="submit"]');
+  if (submit) submit.before(wrap);
+  else form.append(wrap);
+}
+
+function requireSupplierConsent(form) {
+  const box = form.querySelector('[data-consent-box]');
+  if (!box || box.checked) return true;
+  const note = form.querySelector('[data-consent-error]');
+  note.textContent = 'Please tick the consent box before saving. [सहमति बॉक्स चुनें]';
+  note.hidden = false;
+  box.focus();
+  return false;
+}
+
 async function submitStock(ev) {
   ev.preventDefault();
   const form = ev.currentTarget;
   clearFieldErrors(form);
+  if (!requireSupplierConsent(form)) return;
   if (!state.online) return setMessage('Offline: stock cannot be saved right now.', 'error');
   const { errors, values } = validateStockForm(form);
   if (Object.keys(errors).length) {
@@ -244,7 +270,7 @@ async function submitStock(ev) {
     source: 'app',
   };
   try {
-    await api('POST', '/stock', payload);
+    await api('POST', '/stock', payload, CONSENT_HEADERS);
     form.reset();
     setMessage('Stock added. It is now visible to nearby factories after matching.', 'ok');
     await refreshHealth();
@@ -286,6 +312,7 @@ async function submitImport(ev) {
   const text = (fd.get('text') || '').trim();
   if (!text) return showFieldErrors(form, { text: 'Paste at least one row.' });
   if (text.length > 60000) return showFieldErrors(form, { text: 'Too long. Import in batches under 60 KB.' });
+  if (!requireSupplierConsent(form)) return;
   if (!state.online) return setMessage('Offline: import is unavailable.', 'error');
   const submit = $('button[type="submit"]', form);
   submit.disabled = true;
@@ -294,7 +321,7 @@ async function submitImport(ev) {
       supplier_id: state.supplierId,
       source: fd.get('source'),
       text,
-    });
+    }, CONSENT_HEADERS);
     renderIngestReport(report);
     setMessage('Import finished. Review rejected rows below.', 'ok');
     await refreshHealth();
@@ -578,6 +605,8 @@ function bind(root) {
     const id = new FormData(ev.currentTarget).get('supplier_id').trim();
     await openPortal(id);
   });
+  ensureSupplierConsent($('#stock-form', root));
+  ensureSupplierConsent($('#import-form', root));
   $('#stock-form', root).addEventListener('submit', submitStock);
   $('#import-form', root).addEventListener('submit', submitImport);
   $('#requests-refresh', root).addEventListener('click', refreshRequests);

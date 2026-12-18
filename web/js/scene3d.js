@@ -129,7 +129,7 @@ export function createStage(container, opts = {}) {
   }
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(opts.background !== undefined ? opts.background : 0x000000);
+  scene.background = new THREE.Color(opts.background !== undefined ? opts.background : 0xfaf8ff);
   const camera = new THREE.PerspectiveCamera(opts.fov || 35, 1, 0.1, 200);
   camera.position.set(0, 0, opts.cameraZ || 9);
 

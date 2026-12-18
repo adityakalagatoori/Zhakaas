@@ -508,53 +508,53 @@ export async function mountLiveCounter(scope = document) {
 /* ---------- styles (injected once, so router and standalone pages match) ---------- */
 
 const MAP_CSS = `
-.map-root{max-width:1100px;margin:0 auto;padding:28px 16px 48px;color:var(--color-text,#f1f5f1)}
-.map-root .eyebrow{margin:0;color:var(--color-accent,#3ddc84);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.map-root{max-width:1100px;margin:0 auto;padding:28px 16px 48px;color:var(--color-text,#1e1433)}
+.map-root .eyebrow{margin:0;color:var(--color-accent,#6d28d9);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .num.is-in{animation:sparesetu-fade .6s ease-out}
 @keyframes sparesetu-fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.num.is-in{animation:none}}
 .map-root h2{margin:6px 0 8px;font-size:clamp(22px,4vw,30px)}
-.map-intro{margin:0 0 18px;color:var(--color-muted,#a9b8a9);max-width:72ch}
+.map-intro{margin:0 0 18px;color:var(--color-muted,#5b4e7a);max-width:72ch}
 .map-layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
 @media (max-width:840px){.map-layout{grid-template-columns:minmax(0,1fr)}}
 .map-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.map-panel{margin:0;background:var(--color-surface,#0c110c);border:1px solid var(--color-line,#24352a);border-radius:12px;padding:10px;min-width:0}
-.map-panel figcaption{font-weight:600;font-size:14px;color:var(--ink-700,#d5e0d5);margin:0 0 6px}
+.map-panel{margin:0;background:var(--color-surface,#ffffff);border:1px solid var(--color-line,#ddd3f5);border-radius:12px;padding:10px;min-width:0}
+.map-panel figcaption{font-weight:600;font-size:14px;color:var(--ink-700,#3b2c5e);margin:0 0 6px}
 .map-svg{width:100%;height:auto;display:block}
-.map-bg{fill:#050805}
-.grat{stroke:#14201a;stroke-width:1}
-.hub-ring{fill:none;stroke:#3ddc84;stroke-opacity:.5;stroke-dasharray:2 3}
-.hub-dot{fill:#3ddc84}
-.scale line{stroke:#a9b8a9;stroke-width:1.5}
-.scale text{fill:#a9b8a9;font-size:11px;font-family:system-ui,sans-serif}
+.map-bg{fill:#f3efff}
+.grat{stroke:#e5dff7;stroke-width:1}
+.hub-ring{fill:none;stroke:#6d28d9;stroke-opacity:.5;stroke-dasharray:2 3}
+.hub-dot{fill:#6d28d9}
+.scale line{stroke:#5b4e7a;stroke-width:1.5}
+.scale text{fill:#5b4e7a;font-size:11px;font-family:system-ui,sans-serif}
 .node{cursor:pointer;outline:none}
 .node .hit{fill:transparent}
-.node .halo{fill:none;stroke:#3ddc84;stroke-width:2;opacity:0;transition:opacity .15s}
+.node .halo{fill:none;stroke:#6d28d9;stroke-width:2;opacity:0;transition:opacity .15s}
 .node:hover .halo{opacity:.5}
 .node:focus-visible .halo,.node[aria-pressed="true"] .halo{opacity:1}
-.node-factory .shape{fill:#7ef0b0;stroke:#050805;stroke-width:1.5}
-.node-supplier .shape{stroke:#050805;stroke-width:1.5}
-.node-supplier.verified .shape{fill:#3ddc84}
-.node-supplier.unverified .shape{fill:#ffb020}
-.flow{stroke:#3ddc84;stroke-width:1.8;stroke-dasharray:6 5;stroke-linecap:round;opacity:.9;animation:sparesetu-flow 1.1s linear infinite}
+.node-factory .shape{fill:#a78bfa;stroke:#f3efff;stroke-width:1.5}
+.node-supplier .shape{stroke:#f3efff;stroke-width:1.5}
+.node-supplier.verified .shape{fill:#6d28d9}
+.node-supplier.unverified .shape{fill:#b45309}
+.flow{stroke:#6d28d9;stroke-width:1.8;stroke-dasharray:6 5;stroke-linecap:round;opacity:.9;animation:sparesetu-flow 1.1s linear infinite}
 @keyframes sparesetu-flow{to{stroke-dashoffset:-11}}
 @media (prefers-reduced-motion: reduce){.flow{animation:none}}
-.map-legend{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--color-muted,#a9b8a9)}
+.map-legend{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--color-muted,#5b4e7a)}
 .map-legend li{display:flex;align-items:center;gap:6px}
-.map-legend .lg-factory{fill:#7ef0b0}
-.map-legend .lg-verified{fill:#3ddc84}
-.map-legend .lg-unverified{fill:#ffb020}
-.map-legend .lg-flow{stroke:#3ddc84;stroke-width:2;stroke-dasharray:5 4}
-.map-legend .lg-hub{fill:#3ddc84}
-.map-status{margin:10px 0 0;font-size:13px;color:var(--color-muted,#a9b8a9)}
-.map-card{background:var(--color-surface,#0c110c);border:1px solid var(--color-line,#24352a);border-radius:12px;padding:16px;position:sticky;top:12px}
-.map-card h3{margin:0 0 10px;font-size:18px;color:var(--color-text,#f1f5f1)}
-.map-card .muted{color:var(--color-muted,#a9b8a9);margin:0;font-size:14px}
+.map-legend .lg-factory{fill:#a78bfa}
+.map-legend .lg-verified{fill:#6d28d9}
+.map-legend .lg-unverified{fill:#b45309}
+.map-legend .lg-flow{stroke:#6d28d9;stroke-width:2;stroke-dasharray:5 4}
+.map-legend .lg-hub{fill:#6d28d9}
+.map-status{margin:10px 0 0;font-size:13px;color:var(--color-muted,#5b4e7a)}
+.map-card{background:var(--color-surface,#ffffff);border:1px solid var(--color-line,#ddd3f5);border-radius:12px;padding:16px;position:sticky;top:12px}
+.map-card h3{margin:0 0 10px;font-size:18px;color:var(--color-text,#1e1433)}
+.map-card .muted{color:var(--color-muted,#5b4e7a);margin:0;font-size:14px}
 .card-grid{display:grid;grid-template-columns:1fr;gap:4px 0;margin:0}
-.card-grid dt{font-size:12px;color:var(--color-muted,#a9b8a9);margin-top:10px;text-transform:uppercase;letter-spacing:.04em}
-.card-grid dd{margin:2px 0 0;font-size:15px;color:var(--color-text,#f1f5f1)}
-.card-close{margin-top:14px;background:transparent;color:var(--color-link,#7ef0b0);border:1px solid var(--color-line,#24352a);border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
-.card-close:focus-visible,.node:focus-visible{outline:2px solid #3ddc84;outline-offset:2px}
+.card-grid dt{font-size:12px;color:var(--color-muted,#5b4e7a);margin-top:10px;text-transform:uppercase;letter-spacing:.04em}
+.card-grid dd{margin:2px 0 0;font-size:15px;color:var(--color-text,#1e1433)}
+.card-close{margin-top:14px;background:transparent;color:var(--color-link,#a78bfa);border:1px solid var(--color-line,#ddd3f5);border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.card-close:focus-visible,.node:focus-visible{outline:2px solid #6d28d9;outline-offset:2px}
 `;
 
 /* ---------- route entry ---------- */

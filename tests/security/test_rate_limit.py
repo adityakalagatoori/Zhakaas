@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from backend.src import api, security
 
-from _sec import P, idem
+from _sec import P, consented, idem
 
 
 def _client(app, ip: str = "testclient") -> TestClient:
@@ -42,7 +42,7 @@ def test_limit_applies_to_post_writes_too(sec_store):
             client.post(f"{P}/parts/match", json={"text": "bearing 6205"})
         resp = client.post(f"{P}/requests", json={"factory_id": "F-SEC-1", "part_query": "x",
                                                   "qty_needed": 1, "urgency": "planned"},
-                           headers=idem())
+                           headers=consented())
         assert resp.status_code == 429
         assert sec_store.list("requests") == []  # blocked before any write
 

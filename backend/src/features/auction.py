@@ -41,9 +41,9 @@ from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .. import ranking, workflow
+from .. import ranking, security, workflow
 from ..store import get_store
 
 __all__ = [
@@ -331,7 +331,7 @@ def submit_bid(
                 "winner_supplier_id": None,
                 "awarded_at": None,
             }
-            store.put("audit", wid, window)
+            store.put("audit", wid, security.scrub(window))
         else:
             if window.get("status") != "open":
                 raise BidNotAllowed("this auction has already been awarded")
@@ -356,7 +356,7 @@ def submit_bid(
             "reliability_score": reliability,
             "submitted_at": _iso(at),
         }
-        store.put("offers", bid["id"], bid)
+        store.put("offers", bid["id"], security.scrub(bid))
         return {"bid": _bid_view(bid), "window": _window_view(window)}
 
     return store.transact(op)
@@ -420,13 +420,13 @@ def close_auction(store, request_id: str, now: datetime) -> Dict[str, Any]:
             if row["supplier_id"] != winner_id:
                 doc["state"] = _REJECTED
                 doc["rejected_reason"] = "outbid in auction"
-            store.put("offers", doc["id"], doc)
+            store.put("offers", doc["id"], security.scrub(doc))
         for other in store.list("offers", request_id=request_id):
             if other.get("source") != _AUCTION_SOURCE and other.get("state") == _OFFERED:
                 other = dict(other)
                 other["state"] = _REJECTED
                 other["rejected_reason"] = "superseded by auction"
-                store.put("offers", other["id"], other)
+                store.put("offers", other["id"], security.scrub(other))
 
         if req.get("status") == workflow.OPEN:
             workflow.transition(store, request_id, workflow.MATCHED, "auction",
@@ -443,7 +443,7 @@ def close_auction(store, request_id: str, now: datetime) -> Dict[str, Any]:
 
         window = dict(window)
         window.update({"status": "awarded", "winner_supplier_id": winner_id, "awarded_at": _iso(at)})
-        store.put("audit", wid, window)
+        store.put("audit", wid, security.scrub(window))
         return {"request_id": request_id, "status": "awarded", "winner": winner_id,
                 "request_status": held_req.get("status"),
                 "bids": [_bid_view(r) for r in ranked], "window": _window_view(window)}
@@ -470,6 +470,13 @@ class BidIn(BaseModel):
     price_inr: float
     eta_hours: float
     window_minutes: Optional[int] = Field(default=None, ge=MIN_WINDOW_MINUTES, le=MAX_WINDOW_MINUTES)
+
+    @field_validator("supplier_id")
+    @classmethod
+    def _no_personal_id(cls, value: str) -> str:
+        if security.contains_personal(value):
+            raise ValueError("supplier_id must be an identifier, not a personal detail")
+        return value
 
 
 def _error(exc: AuctionError) -> JSONResponse:

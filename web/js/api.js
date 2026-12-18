@@ -207,10 +207,55 @@ async function getText(url) {
   }
 }
 
+/* ---------- Consent ----------
+ * The API refuses to create a request or import stock unless the caller sends `X-Consent: true`.
+ * ensureConsent(form, text) adds a required checkbox to the form (once). requireConsent(form) returns
+ * true only when it is ticked, and otherwise shows the inline message. CONSENT_HEADERS is sent only
+ * after that check passes, so the header always reflects a ticked box.
+ */
+export const CONSENT_HEADERS = Object.freeze({ "X-Consent": "true" });
+
+export function ensureConsent(form, text) {
+  if (!form || form.querySelector("[data-consent-box]")) return;
+  const wrap = document.createElement("div");
+  wrap.className = "consent-field";
+  const label = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.name = "consent";
+  box.dataset.consentBox = "";
+  const span = document.createElement("span");
+  span.textContent = text;
+  label.append(box, " ", span);
+  const note = document.createElement("p");
+  note.className = "alert alert-danger";
+  note.setAttribute("role", "alert");
+  note.dataset.consentError = "";
+  note.hidden = true;
+  box.addEventListener("change", () => { note.hidden = true; });
+  wrap.append(label, note);
+  const submit = form.querySelector('button[type="submit"]');
+  if (submit) submit.before(wrap);
+  else form.append(wrap);
+}
+
+export function requireConsent(form) {
+  const box = form && form.querySelector("[data-consent-box]");
+  if (!box || box.checked) return true;
+  const note = form.querySelector("[data-consent-error]");
+  if (note) {
+    note.textContent = "Please tick the consent box before continuing. [आगे बढ़ने से पहले सहमति दें]";
+    note.hidden = false;
+  }
+  box.focus();
+  return false;
+}
+
 export const SpareSetuAPI = Object.freeze({
   get,
   post,
   getText,
+  CONSENT_HEADERS,
   isOffline: () => offline,
   ApiError,
   API_BASE,

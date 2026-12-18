@@ -94,9 +94,10 @@ def test_quantity_forms(raw, expected):
     assert row_for(res, "6205")["qty"] == expected
 
 
-def test_range_resolves_to_lower_bound_with_note():
+def test_range_gives_null_qty_with_note():
+    # EC-039 / CONTRACT.md: a range cannot become one quantity, so qty is null and a note says why.
     row = row_for(ingest_csv("6205 2RS,5-6,nos\n"), "6205")
-    assert row["qty"] == 5
+    assert row["qty"] is None
     assert any("range" in n for n in row["notes"])
 
 

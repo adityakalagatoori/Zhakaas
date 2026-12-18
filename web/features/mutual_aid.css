@@ -1,13 +1,13 @@
 /* Mutual-Aid Pool widget. All rules are scoped under .ma-root. Uses theme tokens from web/theme.css when present. */
 
 .ma-root {
-  --ma-bg: var(--surface, #0b0f0c);
-  --ma-panel: var(--surface-2, #121a14);
-  --ma-line: var(--border, #1f3324);
-  --ma-text: var(--text, #e8f5e9);
-  --ma-muted: var(--muted, #8aa592);
-  --ma-accent: var(--accent, #22c55e);
-  --ma-accent-ink: var(--accent-ink, #04130a);
+  --ma-bg: var(--surface, #eee8f7);
+  --ma-panel: var(--surface-2, #e9e2f5);
+  --ma-line: var(--border, #e1d7f2);
+  --ma-text: var(--text, #3e246b);
+  --ma-muted: var(--muted, #6e40bf);
+  --ma-accent: var(--accent, #5e22c5);
+  --ma-accent-ink: var(--accent-ink, #eee7fa);
   --ma-warn: #f59e0b;
   --ma-danger: #f87171;
   color: var(--ma-text);
@@ -32,7 +32,7 @@
   padding: 20px;
   border: 1px solid var(--ma-line);
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), transparent 60%), var(--ma-panel);
+  background: linear-gradient(135deg, rgba(94, 34, 197, 0.12), transparent 60%), var(--ma-panel);
 }
 
 .ma-kicker {
@@ -97,7 +97,7 @@
 .ma-root input:focus-visible {
   outline: none;
   border-color: var(--ma-accent);
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+  box-shadow: 0 0 0 3px rgba(94, 34, 197, 0.25);
 }
 
 .ma-cluster {
@@ -216,7 +216,7 @@
 }
 
 .ma-table tbody tr:hover {
-  background: rgba(34, 197, 94, 0.08);
+  background: rgba(94, 34, 197, 0.08);
 }
 
 .ma-table .ma-empty {

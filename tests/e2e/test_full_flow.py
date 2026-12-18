@@ -105,7 +105,8 @@ def _stock(client, supplier_id, raw_name, qty_raw, part_number=None):
 
 
 def _raise_request(client, body, key):
-    resp = client.post(f"{P}/requests", json=body, headers={"Idempotency-Key": key})
+    resp = client.post(f"{P}/requests", json=body,
+                       headers={"Idempotency-Key": key, "X-Consent": "true"})
     assert resp.status_code == 201, resp.text
     return resp.json()
 
@@ -141,7 +142,7 @@ def test_full_flow_request_to_closed_with_idempotency(seeded, clock):
     # Factory raises the request. Creating it matches the part and creates the offers.
     # The query carries the part number: a bare alias such as "bearing 6205" scores 0.7, below
     # the 0.8 threshold (see the strict xfail at the bottom of this file).
-    headers = {"Idempotency-Key": "e2e-flow-key-0001"}
+    headers = {"Idempotency-Key": "e2e-flow-key-0001", "X-Consent": "true"}
     body = {"factory_id": "F-001", "part_query": "bearing 6205 2RS", "qty_needed": 2,
             "urgency": "line_down"}
     created = client.post(f"{P}/requests", json=body, headers=headers)
@@ -286,15 +287,11 @@ def test_request_for_unknown_part_ends_in_no_match(seeded, clock):
     assert record["history"][-1]["actor"] == "system"
 
 
-# --------------------------------------------------------------------------- known source bug
+# --------------------------------------------------------------------------- exact alias
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=("Source bug (backend/src/matcher.py + api.py): a stock row whose name is an exact "
-            "catalogue alias ('6205 bearing') scores 0.7, below MATCH_CONFIDENCE_THRESHOLD 0.8, "
-            "so POST /stock leaves part_id null even though the name is a known alias."),
-)
 def test_exact_alias_stock_row_is_matched(seeded, clock):
+    # Previously xfail(strict): the matcher scored this exact alias below MATCH_CONFIDENCE_THRESHOLD.
+    # It now matches, so the expectation is enforced directly.
     client = _client(seeded["app"])
     row = _stock(client, "S-FACTORY", "6205 bearing", "2")
     assert row["part_id"] == "P-BRG-6205"

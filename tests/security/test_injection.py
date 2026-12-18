@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 import pytest
 
-from _sec import FACTORY_ID, P, PART_ID, SUPPLIER_ID, idem
+from _sec import CONSENT, FACTORY_ID, P, PART_ID, SUPPLIER_ID, consented, idem
 
 PAYLOADS = [
     "' OR '1'='1",
@@ -35,7 +35,7 @@ PAYLOADS = [
     "x" * 500,
 ]
 
-ALLOWED_STATUS = {200, 201, 400, 404, 409, 422}
+ALLOWED_STATUS = {200, 201, 400, 404, 409}
 
 
 def _stock(**overrides) -> dict:
@@ -67,7 +67,7 @@ def _assert_safe(resp, allowed: set) -> None:
 
 
 def _make_request(client) -> str:
-    resp = client.post(f"{P}/requests", json=_request(), headers=idem())
+    resp = client.post(f"{P}/requests", json=_request(), headers=consented())
     assert resp.status_code == 201, resp.text
     return resp.json()["id"]
 
@@ -81,24 +81,24 @@ FIELD_CASES = [
 
 def _send(client, field: str, payload: str, request_id: str):
     if field == "match.text":
-        return client.post(f"{P}/parts/match", json={"text": payload}), {200, 422}
+        return client.post(f"{P}/parts/match", json={"text": payload}), {200, 400}
     if field.startswith("stock."):
         key = field.split(".", 1)[1]
-        return client.post(f"{P}/stock", json=_stock(**{key: payload})), {201, 422}
+        return client.post(f"{P}/stock", json=_stock(**{key: payload})), {201, 400}
     if field == "requests.part_query":
         return client.post(f"{P}/requests", json=_request(part_query=payload),
-                           headers=idem()), {201, 422}
+                           headers=consented()), {201, 400}
     if field == "parts.q":
-        return client.get(f"{P}/parts", params={"q": payload}), {200, 422}
+        return client.get(f"{P}/parts", params={"q": payload}), {200, 400}
     if field == "import.text":
         return client.post(f"{P}/stock/import",
-                           json={"supplier_id": SUPPLIER_ID, "text": payload}), {200, 400, 422}
+                           json={"supplier_id": SUPPLIER_ID, "text": payload}, headers=CONSENT), {200, 400}
     if field == "transition.actor":
         return client.post(f"{P}/requests/{request_id}/transition",
-                           json={"to": "cancelled", "actor": payload, "note": "sec"}), {200, 409, 422}
+                           json={"to": "cancelled", "actor": payload, "note": "sec"}), {200, 409, 400}
     if field == "transition.note":
         return client.post(f"{P}/requests/{request_id}/transition",
-                           json={"to": "cancelled", "actor": "sec-tester", "note": payload}), {200, 409, 422}
+                           json={"to": "cancelled", "actor": "sec-tester", "note": payload}), {200, 409, 400}
     raise AssertionError(field)
 
 
@@ -114,12 +114,12 @@ def test_injection_payload_in_text_field_is_safe(sec_client, field, payload):
 def test_injection_echoed_verbatim_as_data_not_executed(sec_client, payload):
     """A stored script or SQL string comes back as the same literal text."""
     resp = sec_client.post(f"{P}/parts/match", json={"text": payload})
-    _assert_safe(resp, {200, 422})
+    _assert_safe(resp, {200, 400})
     if resp.status_code == 200:
         assert resp.json()["text"] == payload.strip()
 
     resp = sec_client.post(f"{P}/stock", json=_stock(raw_name=payload))
-    _assert_safe(resp, {201, 422})
+    _assert_safe(resp, {201, 400})
     if resp.status_code == 201:
         assert resp.json()["raw_name"] == payload.strip()
 
@@ -127,11 +127,11 @@ def test_injection_echoed_verbatim_as_data_not_executed(sec_client, payload):
 @pytest.mark.parametrize("payload", PAYLOADS[:6], ids=lambda p: repr(p[:24]))
 def test_injection_in_path_parameter_is_404_not_500(sec_client, payload):
     resp = sec_client.get(f"{P}/requests/{quote(payload, safe='')}")
-    _assert_safe(resp, {400, 404, 422})
+    _assert_safe(resp, {400, 404})
 
 
 @pytest.mark.parametrize("payload", PAYLOADS[:6], ids=lambda p: repr(p[:24]))
 def test_injection_in_query_filters_is_safe(sec_client, payload):
-    _assert_safe(sec_client.get(f"{P}/requests", params={"factory_id": payload}), {200, 400, 404, 422})
-    _assert_safe(sec_client.get(f"{P}/suppliers", params={"cluster_id": payload}), {200, 400, 404, 422})
-    _assert_safe(sec_client.get(f"{P}/requests", params={"status": payload}), {400, 422})
+    _assert_safe(sec_client.get(f"{P}/requests", params={"factory_id": payload}), {200, 400, 404})
+    _assert_safe(sec_client.get(f"{P}/suppliers", params={"cluster_id": payload}), {200, 400, 404})
+    _assert_safe(sec_client.get(f"{P}/requests", params={"status": payload}), {400})

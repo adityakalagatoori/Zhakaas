@@ -6,8 +6,10 @@
   <title>Factory Portal | SpareSetu</title>
   <meta name="description" content="Raise a line-down spare part request, track nearby offers and review request history.">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="css/fx.css">
+  <link rel="stylesheet" href="css/scroll.css">
 </head>
-<body>
+<body data-fx-page="factory">
 <main id="factory-root">
   <style>
     #factory-root { max-width: 960px; margin: 0 auto; padding: 16px; box-sizing: border-box; }
@@ -22,9 +24,9 @@
     #factory-root input, #factory-root select { width: 100%; box-sizing: border-box; min-height: 44px; }
     #factory-root #urgency-group { display: flex; flex-wrap: wrap; gap: 8px; }
     #factory-root #urgency-group [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
-    #factory-root #part-suggestions { list-style: none; margin: 0; padding: 0; border: 1px solid #24352a; border-radius: 8px; max-height: 280px; overflow-y: auto; }
+    #factory-root #part-suggestions { list-style: none; margin: 0; padding: 0; border: 1px solid #ddd3f5; border-radius: 8px; max-height: 280px; overflow-y: auto; }
     #factory-root #part-suggestions li { padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; }
-    #factory-root #part-suggestions li[aria-selected="true"] { background: #16241a; }
+    #factory-root #part-suggestions li[aria-selected="true"] { background: #e9e3fb; }
     #factory-root #downtime-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
     #factory-root #history-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
     #factory-root #history-controls > div { display: grid; gap: 4px; min-width: 160px; }
@@ -35,7 +37,7 @@
     #factory-root #tracker-body > * + * { margin-top: 12px; }
     #factory-root #tracker-body .table-wrap { margin-top: 8px; }
     #factory-root #cancel-btn { margin-top: 16px; }
-    #factory-root .muted-note { color: #a9b8a9; font-size: 0.9em; }
+    #factory-root .muted-note { color: #5b4e7a; font-size: 0.9em; }
   </style>
 
   <header id="factory-header">
@@ -220,5 +222,7 @@
   </section>
 </main>
 <script type="module" src="js/factory.js"></script>
+  <script src="js/scroll.js" defer></script>
+  <script type="module" src="js/fx.js"></script>
 </body>
 </html>

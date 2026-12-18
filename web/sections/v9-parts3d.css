@@ -1,14 +1,14 @@
 /* v9-parts3d.css: scoped to .v9-parts3d. Tokens follow theme.css (black, green accent, dark surfaces). */
 
 .v9-parts3d {
-  --v9-bg: var(--bg, #000000);
-  --v9-surface: var(--surface-2, #0f150f);
-  --v9-surface-up: #121d14;
-  --v9-line: var(--line, #24352a);
-  --v9-text: var(--text, #f1f5f1);
-  --v9-muted: var(--muted, #a9b8a9);
-  --v9-accent: var(--accent, #3ddc84);
-  --v9-amber: var(--amber, #ffb020);
+  --v9-bg: var(--bg, #faf8ff);
+  --v9-surface: var(--surface-2, #f5f2ff);
+  --v9-surface-up: #f1ecff;
+  --v9-line: var(--line, #ddd3f5);
+  --v9-text: var(--text, #1e1433);
+  --v9-muted: var(--muted, #5b4e7a);
+  --v9-accent: var(--accent, #6d28d9);
+  --v9-amber: var(--amber, #b45309);
   background: var(--v9-bg);
   color: var(--v9-text);
   font: 16px/1.5 system-ui, "Segoe UI", "Noto Sans Devanagari", sans-serif;
@@ -41,26 +41,26 @@
 .v9-parts3d__list {
   min-height: 0; overflow: auto; padding: 10px; border-radius: 24px;
   background: var(--v9-surface); border: 1px solid var(--v9-line);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .04);
+  box-shadow: 0 14px 30px rgba(46, 16, 101, .45), inset 0 1px 0 rgba(58, 49, 73, .04);
 }
 .v9-parts3d__list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .v9-parts3d__item {
   width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
   font: inherit; color: var(--v9-text); cursor: pointer;
-  background: #101a12; border: 1px solid transparent; border-radius: 18px; padding: 10px 12px;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .35), 0 4px 0 rgba(0, 0, 0, .25);
+  background: #f1ecff; border: 1px solid transparent; border-radius: 18px; padding: 10px 12px;
+  box-shadow: inset 0 -3px 0 rgba(46, 16, 101, .35), 0 4px 0 rgba(46, 16, 101, .25);
   transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
 }
 .v9-parts3d__item:hover { transform: translateY(-1px); background: var(--v9-surface-up); }
 .v9-parts3d__item[aria-current="true"] {
-  border-color: var(--v9-accent); background: #123020;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .35), 0 0 0 3px rgba(61, 220, 132, .15);
+  border-color: var(--v9-accent); background: #e4dcfb;
+  box-shadow: inset 0 -3px 0 rgba(46, 16, 101, .35), 0 0 0 3px rgba(124, 58, 237, .15);
 }
 .v9-parts3d__item:focus-visible { outline: 3px solid var(--v9-accent); outline-offset: 2px; }
 .v9-parts3d__num {
   flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-  background: #1a2b1e; color: var(--v9-accent); font-size: 13px; font-weight: 700;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .3);
+  background: #e4dcfb; color: var(--v9-accent); font-size: 13px; font-weight: 700;
+  box-shadow: inset 0 -2px 0 rgba(46, 16, 101, .3);
 }
 .v9-parts3d__item-text { display: flex; flex-direction: column; min-width: 0; }
 .v9-parts3d__item-name { font-size: 14px; font-weight: 650; line-height: 1.25; }
@@ -70,8 +70,8 @@
 .v9-parts3d__stage {
   position: relative; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
   border-radius: 32px; border: 1px solid var(--v9-line);
-  background: radial-gradient(120% 90% at 50% 20%, #17301f 0%, #0a120c 60%, #050805 100%);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 2px 0 rgba(255, 255, 255, .05);
+  background: radial-gradient(120% 90% at 50% 20%, #e4dcfb 0%, #f3efff 60%, #f3efff 100%);
+  box-shadow: 0 24px 60px rgba(46, 16, 101, .55), inset 0 2px 0 rgba(58, 49, 73, .05);
 }
 .v9-parts3d__canvas { position: relative; flex: 1 1 auto; min-height: 0; }
 /* createStage adds .scene3d to the canvas container itself; override its fixed height so it fills the stage. */
@@ -82,7 +82,7 @@
 }
 .v9-parts3d__hud {
   display: flex; align-items: center; gap: 12px; padding: 12px 16px;
-  border-top: 1px solid var(--v9-line); background: rgba(5, 8, 5, .7);
+  border-top: 1px solid var(--v9-line); background: rgba(250, 248, 255, .7);
 }
 .v9-parts3d__hint { font-size: 13px; color: var(--v9-muted); white-space: nowrap; }
 .v9-parts3d__turn { flex: 1; min-width: 0; accent-color: var(--v9-accent); }
@@ -95,14 +95,14 @@
 .v9-parts3d__card {
   min-height: 0; overflow: auto; padding: 20px; border-radius: 24px;
   background: var(--v9-surface); border: 1px solid var(--v9-line);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .04);
+  box-shadow: 0 14px 30px rgba(46, 16, 101, .45), inset 0 1px 0 rgba(58, 49, 73, .04);
 }
 .v9-parts3d__kicker { margin: 0 0 6px; color: var(--v9-accent); font: 12px ui-monospace, Consolas, monospace; }
 .v9-parts3d__card-title { margin: 0 0 14px; font-size: 20px; line-height: 1.2; }
 .v9-parts3d__spec { margin: 0; display: grid; gap: 10px; }
 .v9-parts3d__spec div {
   padding: 10px 12px; border-radius: 16px; background: var(--v9-surface-up);
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .3);
+  box-shadow: inset 0 -2px 0 rgba(46, 16, 101, .3);
 }
 .v9-parts3d__spec dt { color: var(--v9-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .v9-parts3d__spec dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; }

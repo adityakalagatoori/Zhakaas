@@ -42,7 +42,7 @@ def _load(name: str):
 @pytest.fixture(scope="module")
 def requests_data() -> list[dict]:
     data = _load("requests.json")
-    assert isinstance(data, list) and len(data) == 500, "expected 500 synthetic requests"
+    assert isinstance(data, list) and len(data) >= 500, "expected at least 500 synthetic requests"
     return data
 
 

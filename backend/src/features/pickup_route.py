@@ -29,9 +29,9 @@ import math
 from typing import Any, Optional
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .. import ranking
+from .. import ranking, security
 
 MAX_STOPS = 50
 ROUND_KM = 2
@@ -249,6 +249,13 @@ class StopIn(BaseModel):
     kind: Optional[str] = Field(default="dealer", max_length=32)
     dispatch_hours: Optional[float] = Field(default=0.0, ge=0.0, le=72.0)
 
+    @field_validator("supplier_id")
+    @classmethod
+    def _no_personal_id(cls, value: str) -> str:
+        if security.contains_personal(value):
+            raise ValueError("supplier_id must be an identifier, not a personal detail")
+        return value
+
 
 class PlanRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -260,10 +267,10 @@ class PlanRequest(BaseModel):
 def plan(body: PlanRequest) -> dict[str, Any]:
     """Plan a consolidated pickup tour. Empty ``stops`` returns just the factory."""
     try:
-        return plan_route(
+        return security.scrub(plan_route(
             (body.factory.lat, body.factory.lng),
             [s.model_dump() for s in body.stops],
-        )
+        ))
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 

@@ -358,8 +358,28 @@ def _stock_row(cand, supplier_id, source, observed, expires_dt, now) -> dict:
     }
 
 
-def _merge_into(row: dict, cand: dict, strategy: str) -> tuple:
-    """Merge a duplicate candidate into row. Returns (unit_conflict, qty_conflict)."""
+_LINES_IN_NOTE = 10  # longer line lists are summarised in notes, keeping merges linear
+
+
+def _lines_text(lines: list) -> str:
+    """Line list as shown in merge notes. Short lists are shown in full, as before."""
+    if len(lines) <= _LINES_IN_NOTE:
+        return str(lines)
+    return f"[{lines[0]}, ..., {lines[-1]}] ({len(lines)} lines)"
+
+
+def _add_note(row: dict, note: str, seen: set) -> None:
+    """Append a note once. `seen` mirrors row["notes"] so the check is O(1)."""
+    if note not in seen:
+        seen.add(note)
+        row["notes"].append(note)
+
+
+def _merge_into(row: dict, cand: dict, strategy: str, seen: set) -> tuple:
+    """Merge a duplicate candidate into row. Returns (unit_conflict, qty_conflict).
+
+    `seen` is the set of notes already on row (kept by the caller), so merging is O(1) per line.
+    """
     old_qty = row["qty"]
     existing = [v for v in (row["qty"], cand["qty"]) if v is not None]
     if not existing:
@@ -374,24 +394,23 @@ def _merge_into(row: dict, cand: dict, strategy: str) -> tuple:
         # strategy's number so the row is still usable, but mark it for a human to review.
         if strategy == "max":
             row["notes"].append(
-                f"quantity conflict: line {cand['line']} says {cand['qty']}, lines {row['lines']} "
+                f"quantity conflict: line {cand['line']} says {cand['qty']}, lines {_lines_text(row['lines'])} "
                 f"say {old_qty}; kept {new_qty} (max) pending review")
             if row["status"] == "active":
                 row["status"] = "needs_review"
         else:
-            row["notes"].append(f"lines {row['lines']} and {cand['line']} summed as separate bins "
+            row["notes"].append(f"lines {_lines_text(row['lines'])} and {cand['line']} summed as separate bins "
                                 f"({old_qty} + {cand['qty']})")
     else:
         row["notes"].append(
-            f"merged line {cand['line']} with {row['lines']}: qty {row['qty']} and {cand['qty']} "
+            f"merged line {cand['line']} with {_lines_text(row['lines'])}: qty {row['qty']} and {cand['qty']} "
             f"-> {new_qty} ({strategy})"
         )
     row["qty"] = new_qty
     row["confidence"] = min(row["confidence"], cand["confidence"])
     row["lines"].append(cand["line"])
     for n in cand["notes"]:
-        if n not in row["notes"]:
-            row["notes"].append(n)
+        _add_note(row, n, seen)
     for f in ("part_number_raw", "spec_raw", "qty_raw", "unit_raw"):
         if not row.get(f) and cand.get(f):
             row[f] = cand[f]
@@ -404,11 +423,22 @@ def _merge_into(row: dict, cand: dict, strategy: str) -> tuple:
     return conflict, qty_conflict
 
 
-def _assemble(candidates, rejected, total, supplier_id, source, strategy) -> dict:
-    now = datetime.now(timezone.utc)
-    observed = _utc_now_iso()
+def _reference_time(as_of) -> datetime:
+    """The import's reference time: as_of when given (naive values are taken as UTC), else now."""
+    if as_of is None:
+        return datetime.now(timezone.utc)
+    if not isinstance(as_of, datetime):
+        raise ValueError("as_of must be a datetime")
+    return as_of if as_of.tzinfo else as_of.replace(tzinfo=timezone.utc)
+
+
+def _assemble(candidates, rejected, total, supplier_id, source, strategy, as_of=None) -> dict:
+    # A row whose expires_at is at or before the reference time is "stale", never "active".
+    now = _reference_time(as_of)
+    observed = _fmt_ts(now)
     default_expiry = now + timedelta(days=STALE_AFTER_DAYS)
     merged: dict = {}
+    note_sets: dict = {}  # dedupe key -> set of notes already on that row
     order: list = []
     duplicates = 0
     merge_conflicts = 0
@@ -418,10 +448,11 @@ def _assemble(candidates, rejected, total, supplier_id, source, strategy) -> dic
         if key not in merged:
             expires_dt = cand.get("expires_at") or default_expiry
             merged[key] = _stock_row(cand, supplier_id, source, observed, expires_dt, now)
+            note_sets[key] = set(merged[key]["notes"])
             order.append(key)
             continue
         duplicates += 1
-        unit_conf, qty_conf = _merge_into(merged[key], cand, strategy)
+        unit_conf, qty_conf = _merge_into(merged[key], cand, strategy, note_sets[key])
         if unit_conf:
             merge_conflicts += 1
         if qty_conf:
@@ -512,16 +543,19 @@ def _cell(cells, idx):
 
 
 def ingest_stock_sheet(text: str, supplier_id: str, source: str, *,
-                       duplicate_strategy: str = "max") -> dict:
+                       duplicate_strategy: str = "max", as_of: datetime | None = None) -> dict:
     """Turn a messy CSV/TSV/semicolon sheet into clean stock rows plus a data-quality report.
 
     duplicate_strategy: "max" (default; avoids double counting repeated listings) or "sum"
     (use when the sheet lists separate bins or locations for the same part).
+    as_of: reference time for expiry. Rows whose expires_at is at or before it come back
+    with status "stale". Defaults to the current time.
     """
     _check_common(text, supplier_id, source, duplicate_strategy)
+    reference = _reference_time(as_of)
     body = _prepare(text)
     if not body.strip():
-        return _assemble([], [], 0, supplier_id, source, duplicate_strategy)
+        return _assemble([], [], 0, supplier_id, source, duplicate_strategy, reference)
 
     delim = _detect_delimiter(body)
     csv.field_size_limit(max(csv.field_size_limit(), len(body) + 16))
@@ -575,7 +609,7 @@ def ingest_stock_sheet(text: str, supplier_id: str, source: str, *,
             if expiry_note:
                 cand["notes"].append(expiry_note)
             candidates.append(cand)
-    return _assemble(candidates, rejected, total, supplier_id, source, duplicate_strategy)
+    return _assemble(candidates, rejected, total, supplier_id, source, duplicate_strategy, reference)
 
 
 # ----------------------------------------------------------------------------- SMS

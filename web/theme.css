@@ -1,8 +1,8 @@
 /* ==========================================================================
-   SpareSetu theme: black background, green accent, dark surfaces.
-   Dark theme only. Mobile-first. Owner: D1. Tokens follow sarkari-saathi/web/theme.css.
-   Colours: green #3ddc84 = action and focus, amber #ffb020 = warning,
-   red #ff7a7a = danger. No external CDN, no frameworks.
+   SpareSetu theme: rich white 3D base with lightest violet shading.
+   Light theme only. Mobile-first. Owner: D1. Tokens follow sarkari-saathi/web/theme.css.
+   Colours: violet #6d28d9 = action and focus, amber #b45309 = warning,
+   red #b91c1c = danger. No external CDN, no frameworks.
 
    COMPONENT INDEX
      1.  Tokens          :root colours, spacing, radii, shadows, type, motion, z-index
@@ -28,38 +28,47 @@
 
 /* ---------- 1. Tokens ---------- */
 :root {
-  /* Palette */
-  --bg: #000000;
-  --bg-elev: #050805;
-  --surface: #0c110c;
-  --surface-2: #0c100c;
-  --surface-3: #142014;
-  --surface-hover: #0f2a1a;
-  --line: #24352a;
-  --line-strong: #5f7a68;
+  /* Palette: near-white 3D base with lightest violet shading. Text tokens are deep
+     violet-ink so every body pair clears WCAG AA 4.5:1 on the light base. */
+  --bg: #faf8ff;
+  --bg-elev: #f3efff;
+  --surface: #ffffff;
+  --surface-2: #fbf9ff;
+  --surface-3: #efe9ff;
+  --surface-hover: #ece6ff;
+  --line: #ddd3f5;
+  --line-strong: #7c6fae;
 
-  --text: #f1f5f1;
-  --text-2: #d5e0d5;
-  --muted: #a9b8a9;
-  --text-on-accent: #000000;
+  --text: #1e1433;
+  --text-2: #3b2c5e;
+  --muted: #5b4e7a;
+  --text-on-accent: #ffffff;
 
-  --accent: #3ddc84;
-  --accent-hover: #5ef0a0;
-  --accent-soft: #0d2416;
-  --link: #7ef0b0;
+  --accent: #6d28d9;
+  --accent-hover: #5b21b6;
+  --accent-soft: #ede9fe;
+  --accent-light: #a78bfa;
+  --accent-tint: #ddd6fe;
+  --link: #5b21b6;
 
-  --warn: #ffb020;
-  --warn-soft: #2a1d00;
-  --warn-text: #ffd98a;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --warn-text: #78350f;
 
-  --danger: #ff7a7a;
-  --danger-strong: #ff5a5a;
-  --danger-soft: #2a0d0d;
+  --danger: #b91c1c;
+  --danger-strong: #991b1b;
+  --danger-soft: #fee2e2;
+  --danger-text: #7f1d1d;
 
-  --info: #7ef0b0;
-  --info-soft: #0d2416;
+  --info: #5b21b6;
+  --info-soft: #ede9fe;
 
-  --focus: #3ddc84;
+  --focus: #7c3aed;
+
+  /* 3D base gradients: white to lavender, used by blobs, cards and scene fills */
+  --grad-base: linear-gradient(160deg, #ffffff 0%, #f5f1ff 55%, #ede9fe 100%);
+  --grad-accent: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+  --grad-blob: radial-gradient(circle at 30% 30%, #ede9fe 0%, #c4b5fd 45%, rgba(167, 139, 250, 0) 70%);
 
   /* Spacing scale (4px base) */
   --space-0: 0;
@@ -80,10 +89,10 @@
   --radius-pill: 999px;
 
   /* Shadows (dark UI: shadows plus a faint green glow on lifted items) */
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
-  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.55);
-  --shadow-3: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(61, 220, 132, 0.25);
-  --shadow-glow: 0 0 0 1px rgba(61, 220, 132, 0.25), 0 16px 40px rgba(61, 220, 132, 0.16);
+  --shadow-1: 0 1px 2px rgba(76, 29, 149, 0.08), 0 2px 6px rgba(76, 29, 149, 0.06);
+  --shadow-2: 0 1px 2px rgba(76, 29, 149, 0.08), 0 10px 24px rgba(76, 29, 149, 0.12);
+  --shadow-3: 0 20px 48px rgba(76, 29, 149, 0.18), 0 0 0 1px rgba(124, 58, 237, 0.18);
+  --shadow-glow: 0 0 0 1px rgba(124, 58, 237, 0.22), 0 18px 44px rgba(167, 139, 250, 0.35);
 
   /* Typography: system UI first, Devanagari fallbacks for Hindi and Marathi */
   --font-ui: "Nirmala UI", "Noto Sans Devanagari", "Mangal", system-ui, -apple-system,
@@ -119,7 +128,7 @@
   --touch-min: 44px;
   --content-max: 1120px;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* ---------- 2. Base ---------- */
@@ -245,8 +254,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-5) 0; }
 
 .btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
 .btn-danger:hover { background: var(--danger-soft); color: var(--danger); }
-.btn-danger-solid { background: var(--danger); border-color: var(--danger); color: #000000; }
-.btn-danger-solid:hover { background: var(--danger-strong); border-color: var(--danger-strong); color: #000000; }
+.btn-danger-solid { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+.btn-danger-solid:hover { background: var(--danger-strong); border-color: var(--danger-strong); color: #ffffff; }
 
 .btn-ghost { background: transparent; border-color: transparent; color: var(--link); }
 .btn-ghost:hover { background: var(--surface-hover); border-color: transparent; color: var(--accent); }
@@ -417,7 +426,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-5) 0; }
   letter-spacing: 0.05em;
   white-space: nowrap;
 }
-.table tbody tr:nth-child(even) { background: rgba(61, 220, 132, 0.04); }
+.table tbody tr:nth-child(even) { background: rgba(124, 58, 237, 0.04); }
 .table tbody tr:hover { background: var(--surface-hover); }
 .table tbody tr:last-child td { border-bottom: 0; }
 .table .num, .table td.num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -488,13 +497,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-5) 0; }
   background-repeat: no-repeat;
   padding-right: 36px;
 }
-.input::placeholder, .textarea::placeholder { color: #8a9b8a; opacity: 1; }
+.input::placeholder, .textarea::placeholder { color: #6e6289; opacity: 1; }
 .input:hover, .select:hover, .textarea:hover { border-color: var(--muted); }
 .input:focus, .select:focus, .textarea:focus {
   outline: 3px solid var(--focus);
   outline-offset: 0;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(61, 220, 132, 0.18);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
 }
 .input[disabled], .select[disabled], .textarea[disabled] {
   opacity: 0.5;
@@ -552,7 +561,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-5) 0; }
 .alert-success .alert-icon { color: var(--accent); }
 .alert-warning { border-left-color: var(--warn);   background: var(--warn-soft); color: var(--warn-text); }
 .alert-warning .alert-icon { color: var(--warn); }
-.alert-danger  { border-left-color: var(--danger); background: var(--danger-soft); color: #ffd6d6; }
+.alert-danger  { border-left-color: var(--danger); background: var(--danger-soft); color: #7f1d1d; }
 .alert-danger .alert-icon { color: var(--danger); }
 
 /* ---------- 11. Progress ---------- */
@@ -573,8 +582,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-5) 0; }
   border-radius: inherit;
   transition: width var(--dur-slow) var(--ease);
 }
-.progress-amber .progress-bar  { background: linear-gradient(90deg, var(--warn), #ffd98a); }
-.progress-danger .progress-bar { background: linear-gradient(90deg, var(--danger), #ffb3b3); }
+.progress-amber .progress-bar  { background: linear-gradient(90deg, var(--warn), #78350f); }
+.progress-danger .progress-bar { background: linear-gradient(90deg, var(--danger), #7f1d1d); }
 .progress-label {
   display: flex;
   justify-content: space-between;
@@ -641,14 +650,14 @@ Terminal side paths (no_match, dispatch_failed, cancelled) use .is-alert. */
 .step-label { font-weight: var(--fw-semibold); overflow-wrap: anywhere; }
 
 .step.is-done { color: var(--text-2); }
-.step.is-done::before { background: var(--accent); border-color: var(--accent); color: #000; content: "\2713"; }
+.step.is-done::before { background: var(--accent); border-color: var(--accent); color: #ffffff; content: "\2713"; }
 .step.is-done::after { background: var(--accent); }
 
 .step.is-current { color: var(--accent); }
 .step.is-current::before {
   border-color: var(--accent);
   color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.18);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18);
 }
 
 .step.is-alert { color: var(--danger); }
@@ -724,7 +733,7 @@ Terminal side paths (no_match, dispatch_failed, cancelled) use .is-alert. */
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(61, 220, 132, 0.10), transparent);
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.10), transparent);
   transform: translateX(-100%);
   animation: sp-shimmer 1.4s var(--ease) infinite;
 }
@@ -798,7 +807,7 @@ Terminal side paths (no_match, dispatch_failed, cancelled) use .is-alert. */
   align-items: flex-end;           /* bottom sheet on phones */
   justify-content: center;
   padding: 0;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(250, 248, 255, 0.72);
   animation: sp-fade-in var(--dur-base) var(--ease) both;
 }
 .modal {

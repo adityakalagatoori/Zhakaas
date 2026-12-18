@@ -67,11 +67,6 @@ def test_truncated_json_document_raises_store_error(json_store):
         json_store.get("factories", "F-100")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="JsonStore._read only catches json.JSONDecodeError; a file with non-UTF-8 bytes raises "
-           "UnicodeDecodeError from read_text() instead of the documented StoreError.",
-)
 def test_garbage_json_document_raises_store_error_not_other_exception(json_store):
     path = json_store.root / "parts"
     path.mkdir(parents=True, exist_ok=True)
@@ -218,11 +213,6 @@ def test_match_text_10mb_is_capped_and_fast():
     assert isinstance(results, list)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="normalize() has no length cap: it processes the full 10 MB string and returns "
-           "an unbounded result. Only match_text() truncates (to MAX_QUERY_CHARS).",
-)
 def test_normalize_10mb_truncates_or_rejects():
     start = time.perf_counter()
     try:

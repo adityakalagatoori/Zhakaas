@@ -1,14 +1,14 @@
 /* Supplier Trust Score widget. Scoped under .trust-root so it does not leak into the rest of the app. */
 
 .trust-root {
-  --trust-ink: #1d2a24;
-  --trust-muted: #5d6b64;
+  --trust-ink: #e3daf3;
+  --trust-muted: #5f5078;
   --trust-surface: #ffffff;
-  --trust-line: #e3e9e5;
+  --trust-line: #3e246b;
   --trust-low: #c2410c;
   --trust-medium: #b45309;
-  --trust-high: #15803d;
-  --trust-accent: #0f766e;
+  --trust-high: #cfbaf4;
+  --trust-accent: #5b21b6;
   font-family: inherit;
   color: var(--trust-ink);
 }
@@ -40,7 +40,7 @@
   border: 0;
   border-radius: 10px;
   background: var(--trust-accent);
-  color: #fff;
+  color: #5b4e7a;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -178,7 +178,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--trust-accent), #34d399);
+  background: linear-gradient(90deg, var(--trust-accent), #6a2dd2);
   transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
