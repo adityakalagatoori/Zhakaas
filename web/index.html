@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SpareSetu finds the spare part your production line needs from nearby factories, dealers and repair shops.">
+  <meta name="theme-color" content="#000000">
+  <title>SpareSetu</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%233ddc84' stroke-width='6'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%233ddc84'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="css/shell.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#/home" aria-label="SpareSetu home">
+      <!-- Bearing-ring mark: outer race, rolling balls, hub -->
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="24" cy="24" r="17.5" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+        <circle cx="41.5" cy="24" r="3.2" fill="currentColor"/>
+        <circle cx="32.75" cy="39.15" r="3.2" fill="currentColor"/>
+        <circle cx="15.25" cy="39.15" r="3.2" fill="currentColor"/>
+        <circle cx="6.5" cy="24" r="3.2" fill="currentColor"/>
+        <circle cx="15.25" cy="8.85" r="3.2" fill="currentColor"/>
+        <circle cx="32.75" cy="8.85" r="3.2" fill="currentColor"/>
+        <circle cx="24" cy="24" r="6" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">Spare<span>Setu</span></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Main">
+      <ul>
+        <li><a href="#/home" data-route="home">Home</a></li>
+        <li><a href="#/factory" data-route="factory">Factory</a></li>
+        <li><a href="#/supplier" data-route="supplier">Supplier</a></li>
+        <li><a href="#/ops" data-route="ops">Ops</a></li>
+        <li><a href="#/map" data-route="map">Map</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="offline-banner" id="offline-banner" role="status" hidden>
+    <strong>Offline demo data.</strong> Live services are unreachable, so this page shows saved sample data.
+  </div>
+
+  <main id="view" class="route-view" tabindex="-1" aria-busy="false"></main>
+
+  <div id="route-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script type="module" src="js/shell.js"></script>
+</body>
+</html>

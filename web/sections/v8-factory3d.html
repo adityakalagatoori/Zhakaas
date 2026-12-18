@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu: factory, pinned scroll section</title>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../css/scroll.css">
+  <link rel="stylesheet" href="../css/scene3d.css">
+  <link rel="stylesheet" href="./v8-factory3d.css">
+  <script src="../js/scroll.js"></script>
+</head>
+<body>
+<main>
+  <!-- Pinned factory section. The stage mounts on entry and disposes on exit.
+       Captions appear at data-at 0.2 (the line), 0.5 (the stock) and 0.8 (the delivery). -->
+  <section class="v8-factory3d" data-pin-story data-pin-steps="3"
+           data-label="Clay-style 3D factory: a conveyor line, stacked stock crates and a delivery bay"
+           aria-labelledby="v8-factory3d-title">
+    <header class="v8-factory3d__head" data-reveal="up">
+      <p class="v8-factory3d__eyebrow">From the floor to the field</p>
+      <h2 class="v8-factory3d__title" id="v8-factory3d-title">Follow one spare from the line to your machine</h2>
+      <p class="v8-factory3d__lede">Scroll to walk the factory: the line makes the part, the stock holds it, and the delivery gets it to the plant that needs it.</p>
+    </header>
+
+    <div class="pin-stage">
+      <div class="v8-factory3d__stage" aria-label="Clay-style 3D factory scene"></div>
+
+      <ol class="v8-factory3d__captions" aria-label="Story steps">
+        <li class="v8-factory3d__caption" data-at="0.2">
+          <span class="v8-factory3d__caption-step">01 / 03</span>
+          <span class="v8-factory3d__caption-title">The line</span>
+          <span class="v8-factory3d__caption-body">Bearings, belts, sensors and seals come off the line as the conveyor runs.</span>
+        </li>
+        <li class="v8-factory3d__caption" data-at="0.5">
+          <span class="v8-factory3d__caption-step">02 / 03</span>
+          <span class="v8-factory3d__caption-title">The stock</span>
+          <span class="v8-factory3d__caption-body">Every part is counted and stacked against its machine before it moves.</span>
+        </li>
+        <li class="v8-factory3d__caption" data-at="0.8">
+          <span class="v8-factory3d__caption-step">03 / 03</span>
+          <span class="v8-factory3d__caption-title">The delivery</span>
+          <span class="v8-factory3d__caption-body">Crates leave the bay with the spare already matched to the plant waiting for it.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <script type="module" src="./v8-factory3d.js"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu: v2-story section</title>
+</head>
+<body>
+<main>
+<!-- Pinned scroll story: "Why a stopped line hurts". Owner: visual agent (v2-story).
+     Load web/sections/v2-story.css and web/sections/v2-story.js. scroll.js drives the pin
+     (data-pin-story + data-pin-steps="4") and dispatches 'scrollstory' on this section. -->
+<section class="v2-story" data-pin-story data-pin-steps="4" aria-label="Why a stopped line hurts">
+  <div class="pin-stage v2s-stage">
+
+    <nav class="v2s-dots" aria-label="Story chapters">
+      <span class="v2s-dot" aria-hidden="true"></span>
+      <span class="v2s-dot" aria-hidden="true"></span>
+      <span class="v2s-dot" aria-hidden="true"></span>
+      <span class="v2s-dot" aria-hidden="true"></span>
+    </nav>
+
+    <!-- Chapter 1: the line stops -->
+    <article class="pin-step v2s-chap" data-chap="0">
+      <div class="v2s-copy">
+        <p class="v2s-kicker">01 &middot; The line stops</p>
+        <h2 class="v2s-title">One missing part, and the whole line stops.</h2>
+        <p class="v2s-body">A single sensor fault or a late part halts the belt. Every station waits, and nothing ships.</p>
+      </div>
+      <div class="v2s-art v2s-art-stop" aria-hidden="true">
+        <div class="clay v2s-belt">
+          <span class="clay v2s-part v2s-part-a"></span>
+          <span class="clay v2s-part v2s-part-b"></span>
+          <span class="clay v2s-part v2s-part-c"></span>
+          <span class="clay v2s-stopbar"><b>STOP</b></span>
+        </div>
+        <div class="clay v2s-pedestal"></div>
+      </div>
+    </article>
+
+    <!-- Chapter 2: every hour costs money -->
+    <article class="pin-step v2s-chap" data-chap="1">
+      <div class="v2s-copy">
+        <p class="v2s-kicker">02 &middot; Every hour costs money</p>
+        <h2 class="v2s-title">Each idle hour leaks money from the plant.</h2>
+        <p class="v2s-body">Lost output, idle crews and rework add up fast. Keep scrolling and watch the loss count up.</p>
+      </div>
+      <div class="v2s-art v2s-art-cost" aria-hidden="true">
+        <div class="clay v2s-clock">
+          <span class="v2s-hand v2s-hand-h"></span>
+          <span class="v2s-hand v2s-hand-m"></span>
+          <span class="v2s-hub"></span>
+        </div>
+        <div class="v2s-coins">
+          <span class="clay v2s-coin"></span>
+          <span class="clay v2s-coin"></span>
+          <span class="clay v2s-coin"></span>
+          <span class="clay v2s-coin"></span>
+        </div>
+        <div class="clay v2s-counter" role="status" aria-live="polite">
+          <span class="v2s-counter-label">Loss this stoppage</span>
+          <span class="v2s-counter-value" data-v2s-counter>&#8377; 0</span>
+          <span class="v2s-counter-note">&#8377;1,20,000 per hour &middot; illustrative</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Chapter 3: the part is 4 km away -->
+    <article class="pin-step v2s-chap" data-chap="2">
+      <div class="v2s-copy">
+        <p class="v2s-kicker">03 &middot; The part sits 4 km away</p>
+        <h2 class="v2s-title">The spare you need is 4 km away.</h2>
+        <p class="v2s-body">Finding it, booking transport and fitting it takes hours. SpareSetu points you to the nearest supplier first.</p>
+      </div>
+      <div class="v2s-art v2s-art-far" aria-hidden="true">
+        <div class="clay v2s-factory">
+          <span class="v2s-chimney v2s-chimney-a"></span>
+          <span class="v2s-chimney v2s-chimney-b"></span>
+          <span class="v2s-windows"></span>
+        </div>
+        <div class="v2s-road">
+          <span class="v2s-road-dash"></span>
+          <span class="clay v2s-truck">
+            <span class="v2s-wheel v2s-wheel-a"></span>
+            <span class="v2s-wheel v2s-wheel-b"></span>
+          </span>
+          <span class="v2s-km">4 km</span>
+        </div>
+        <div class="clay v2s-depot">
+          <span class="v2s-crate"></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Chapter 4: the line restarts -->
+    <article class="pin-step v2s-chap" data-chap="3">
+      <div class="v2s-copy">
+        <p class="v2s-kicker">04 &middot; The line restarts</p>
+        <h2 class="v2s-title">Part in, switch on, line running again.</h2>
+        <p class="v2s-body">The moment the spare arrives, production restarts and the loss counter stops.</p>
+      </div>
+      <div class="v2s-art v2s-art-restart" aria-hidden="true">
+        <div class="clay v2s-belt v2s-belt-run">
+          <span class="v2s-stripes"></span>
+          <span class="clay v2s-part v2s-part-run v2s-run-1"></span>
+          <span class="clay v2s-part v2s-part-run v2s-run-2"></span>
+          <span class="clay v2s-part v2s-part-run v2s-run-3"></span>
+        </div>
+        <div class="clay v2s-switch">
+          <span class="clay v2s-knob"></span>
+        </div>
+        <span class="v2s-live"><i></i> Line running</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+</main>
+</body>
+</html>

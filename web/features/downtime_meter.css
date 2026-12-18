@@ -1,0 +1,90 @@
+/* Downtime Cost Meter. Clay style: soft inflated surfaces, inner and outer shadows, chunky radii. */
+.dm-root {
+  --dm-cream: #fff7ec;
+  --dm-peach: #ffd9c2;
+  --dm-mint: #cdf5e3;
+  --dm-lilac: #e3d7ff;
+  --dm-ink: #2d2640;
+  --dm-muted: #6d6585;
+  --dm-accent: #ff7a59;
+  --dm-ok: #1f9d6b;
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+  color: var(--dm-ink);
+}
+
+.dm-root .clay {
+  background: linear-gradient(160deg, var(--dm-cream), #fffdf8);
+  border-radius: 32px;
+  padding: 28px;
+  box-shadow:
+    12px 14px 28px rgba(120, 90, 160, 0.18),
+    -8px -8px 20px rgba(255, 255, 255, 0.9),
+    inset 6px 8px 14px rgba(255, 255, 255, 0.95),
+    inset -8px -10px 18px rgba(255, 170, 130, 0.22);
+  max-width: 720px;
+}
+
+.dm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+.dm-eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dm-muted); }
+.dm-title { margin: 2px 0 0; font-size: 26px; font-weight: 800; }
+
+.dm-live {
+  padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 13px;
+  background: var(--dm-lilac); color: var(--dm-ink);
+  box-shadow: 4px 4px 10px rgba(120, 90, 160, 0.15), inset 2px 2px 6px rgba(255, 255, 255, 0.8);
+}
+.dm-live.is-running { background: var(--dm-mint); color: var(--dm-ok); }
+.dm-live.is-running::before { content: "● "; animation: dm-pulse 1.2s ease-in-out infinite; }
+
+.dm-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; align-items: end; }
+.dm-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--dm-muted); }
+.dm-root .clay-input {
+  border: 0; border-radius: 18px; padding: 12px 14px; font: inherit; color: var(--dm-ink);
+  background: #fff; box-shadow: inset 4px 4px 10px rgba(120, 90, 160, 0.14), inset -3px -3px 8px rgba(255, 255, 255, 0.9);
+}
+.dm-root .clay-input:focus-visible { outline: 3px solid var(--dm-lilac); outline-offset: 2px; }
+.dm-root .clay-btn {
+  border: 0; border-radius: 20px; padding: 13px 18px; font: inherit; font-weight: 800; cursor: pointer;
+  background: linear-gradient(180deg, #ff9a7a, var(--dm-accent)); color: #fff;
+  box-shadow: 6px 8px 16px rgba(255, 122, 89, 0.35), inset 3px 4px 6px rgba(255, 255, 255, 0.45);
+  transition: transform 0.15s ease;
+}
+.dm-root .clay-btn:hover { transform: translateY(-2px) scale(1.02); }
+.dm-root .clay-btn:disabled { opacity: 0.6; cursor: progress; }
+
+.dm-error { color: #b3261e; font-weight: 700; margin: 12px 0 0; }
+.dm-error:empty { display: none; }
+
+.dm-hero {
+  margin: 22px 0; padding: 22px 24px; border-radius: 26px; text-align: center;
+  background: linear-gradient(135deg, var(--dm-peach), #ffe9dc);
+  box-shadow: inset 6px 8px 16px rgba(255, 255, 255, 0.8), inset -6px -8px 14px rgba(255, 122, 89, 0.22), 6px 8px 18px rgba(255, 122, 89, 0.18);
+}
+.dm-label { margin: 0; font-size: 13px; font-weight: 700; color: var(--dm-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.dm-counter { margin: 6px 0 0; font-size: clamp(34px, 6vw, 56px); font-weight: 900; font-variant-numeric: tabular-nums; }
+
+.dm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 0; }
+.dm-root .clay-tile {
+  border-radius: 22px; padding: 16px; background: #fff;
+  box-shadow: 6px 6px 14px rgba(120, 90, 160, 0.12), -4px -4px 10px rgba(255, 255, 255, 0.9), inset 2px 2px 6px rgba(255, 255, 255, 0.9);
+}
+.dm-tile dt { font-size: 12px; font-weight: 700; color: var(--dm-muted); }
+.dm-stat { margin: 6px 0 0; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dm-tile:nth-child(4) .dm-stat { color: var(--dm-ok); }
+
+.dm-bar {
+  margin-top: 20px; height: 18px; border-radius: 999px; overflow: hidden; background: #efe8f7;
+  box-shadow: inset 3px 3px 8px rgba(120, 90, 160, 0.16), inset -2px -2px 6px rgba(255, 255, 255, 0.9);
+}
+.dm-bar-fill {
+  height: 100%; width: 0; border-radius: inherit;
+  background: linear-gradient(90deg, #ffb499, var(--dm-accent));
+  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.5);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dm-caption { margin: 10px 0 0; font-size: 13px; color: var(--dm-muted); }
+
+@keyframes dm-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .dm-live.is-running::before, .dm-bar-fill, .dm-root .clay-btn { animation: none; transition: none; }
+}

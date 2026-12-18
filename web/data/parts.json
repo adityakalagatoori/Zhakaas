@@ -1,0 +1,3906 @@
+[
+  {
+    "id": "P-001",
+    "canonical_name": "Deep groove ball bearing 6000",
+    "category": "bearing",
+    "part_number": "6000",
+    "aliases": [
+      "bearing 6000",
+      "6000",
+      "बेयरिंग 6000",
+      "बेअरिंग 6000",
+      "DGBB 6000"
+    ],
+    "spec": {
+      "bore_mm": 10,
+      "od_mm": 26,
+      "width_mm": 8
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-002",
+    "canonical_name": "Deep groove ball bearing 6001",
+    "category": "bearing",
+    "part_number": "6001",
+    "aliases": [
+      "bearing 6001",
+      "6001",
+      "बेयरिंग 6001",
+      "बेअरिंग 6001",
+      "DGBB 6001"
+    ],
+    "spec": {
+      "bore_mm": 12,
+      "od_mm": 28,
+      "width_mm": 8
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-003",
+    "canonical_name": "Deep groove ball bearing 6002",
+    "category": "bearing",
+    "part_number": "6002",
+    "aliases": [
+      "bearing 6002",
+      "6002",
+      "बेयरिंग 6002",
+      "बेअरिंग 6002",
+      "DGBB 6002"
+    ],
+    "spec": {
+      "bore_mm": 15,
+      "od_mm": 32,
+      "width_mm": 9
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-004",
+    "canonical_name": "Deep groove ball bearing 6003",
+    "category": "bearing",
+    "part_number": "6003",
+    "aliases": [
+      "bearing 6003",
+      "6003",
+      "बेयरिंग 6003",
+      "बेअरिंग 6003",
+      "DGBB 6003"
+    ],
+    "spec": {
+      "bore_mm": 17,
+      "od_mm": 35,
+      "width_mm": 10
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-005",
+    "canonical_name": "Deep groove ball bearing 6004",
+    "category": "bearing",
+    "part_number": "6004",
+    "aliases": [
+      "bearing 6004",
+      "6004",
+      "बेयरिंग 6004",
+      "बेअरिंग 6004",
+      "DGBB 6004"
+    ],
+    "spec": {
+      "bore_mm": 20,
+      "od_mm": 42,
+      "width_mm": 12
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-006",
+    "canonical_name": "Deep groove ball bearing 6005",
+    "category": "bearing",
+    "part_number": "6005",
+    "aliases": [
+      "bearing 6005",
+      "6005",
+      "बेयरिंग 6005",
+      "बेअरिंग 6005",
+      "DGBB 6005"
+    ],
+    "spec": {
+      "bore_mm": 25,
+      "od_mm": 47,
+      "width_mm": 12
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-007",
+    "canonical_name": "Deep groove ball bearing 6200",
+    "category": "bearing",
+    "part_number": "6200",
+    "aliases": [
+      "bearing 6200",
+      "6200",
+      "बेयरिंग 6200",
+      "बेअरिंग 6200",
+      "DGBB 6200"
+    ],
+    "spec": {
+      "bore_mm": 10,
+      "od_mm": 30,
+      "width_mm": 9
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-008",
+    "canonical_name": "Deep groove ball bearing 6201",
+    "category": "bearing",
+    "part_number": "6201",
+    "aliases": [
+      "bearing 6201",
+      "6201",
+      "बेयरिंग 6201",
+      "बेअरिंग 6201",
+      "DGBB 6201"
+    ],
+    "spec": {
+      "bore_mm": 12,
+      "od_mm": 32,
+      "width_mm": 10
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-009",
+    "canonical_name": "Deep groove ball bearing 6202",
+    "category": "bearing",
+    "part_number": "6202",
+    "aliases": [
+      "bearing 6202",
+      "6202",
+      "बेयरिंग 6202",
+      "बेअरिंग 6202",
+      "DGBB 6202"
+    ],
+    "spec": {
+      "bore_mm": 15,
+      "od_mm": 35,
+      "width_mm": 11
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-010",
+    "canonical_name": "Deep groove ball bearing 6203",
+    "category": "bearing",
+    "part_number": "6203",
+    "aliases": [
+      "bearing 6203",
+      "6203",
+      "बेयरिंग 6203",
+      "बेअरिंग 6203",
+      "DGBB 6203"
+    ],
+    "spec": {
+      "bore_mm": 17,
+      "od_mm": 40,
+      "width_mm": 12
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-011",
+    "canonical_name": "Deep groove ball bearing 6204",
+    "category": "bearing",
+    "part_number": "6204",
+    "aliases": [
+      "bearing 6204",
+      "6204",
+      "बेयरिंग 6204",
+      "बेअरिंग 6204",
+      "DGBB 6204"
+    ],
+    "spec": {
+      "bore_mm": 20,
+      "od_mm": 47,
+      "width_mm": 14
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-012",
+    "canonical_name": "Deep groove ball bearing 6205",
+    "category": "bearing",
+    "part_number": "6205",
+    "aliases": [
+      "bearing 6205",
+      "6205",
+      "बेयरिंग 6205",
+      "बेअरिंग 6205",
+      "DGBB 6205"
+    ],
+    "spec": {
+      "bore_mm": 25,
+      "od_mm": 52,
+      "width_mm": 15
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-013",
+    "canonical_name": "Deep groove ball bearing 6206",
+    "category": "bearing",
+    "part_number": "6206",
+    "aliases": [
+      "bearing 6206",
+      "6206",
+      "बेयरिंग 6206",
+      "बेअरिंग 6206",
+      "DGBB 6206"
+    ],
+    "spec": {
+      "bore_mm": 30,
+      "od_mm": 62,
+      "width_mm": 16
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-014",
+    "canonical_name": "Deep groove ball bearing 6207",
+    "category": "bearing",
+    "part_number": "6207",
+    "aliases": [
+      "bearing 6207",
+      "6207",
+      "बेयरिंग 6207",
+      "बेअरिंग 6207",
+      "DGBB 6207"
+    ],
+    "spec": {
+      "bore_mm": 35,
+      "od_mm": 72,
+      "width_mm": 17
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-015",
+    "canonical_name": "Deep groove ball bearing 6208",
+    "category": "bearing",
+    "part_number": "6208",
+    "aliases": [
+      "bearing 6208",
+      "6208",
+      "बेयरिंग 6208",
+      "बेअरिंग 6208",
+      "DGBB 6208"
+    ],
+    "spec": {
+      "bore_mm": 40,
+      "od_mm": 80,
+      "width_mm": 18
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-016",
+    "canonical_name": "Deep groove ball bearing 6209",
+    "category": "bearing",
+    "part_number": "6209",
+    "aliases": [
+      "bearing 6209",
+      "6209",
+      "बेयरिंग 6209",
+      "बेअरिंग 6209",
+      "DGBB 6209"
+    ],
+    "spec": {
+      "bore_mm": 45,
+      "od_mm": 85,
+      "width_mm": 19
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-017",
+    "canonical_name": "Deep groove ball bearing 6210",
+    "category": "bearing",
+    "part_number": "6210",
+    "aliases": [
+      "bearing 6210",
+      "6210",
+      "बेयरिंग 6210",
+      "बेअरिंग 6210",
+      "DGBB 6210"
+    ],
+    "spec": {
+      "bore_mm": 50,
+      "od_mm": 90,
+      "width_mm": 20
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-018",
+    "canonical_name": "Deep groove ball bearing 6211",
+    "category": "bearing",
+    "part_number": "6211",
+    "aliases": [
+      "bearing 6211",
+      "6211",
+      "बेयरिंग 6211",
+      "बेअरिंग 6211",
+      "DGBB 6211"
+    ],
+    "spec": {
+      "bore_mm": 55,
+      "od_mm": 100,
+      "width_mm": 21
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-019",
+    "canonical_name": "Deep groove ball bearing 6212",
+    "category": "bearing",
+    "part_number": "6212",
+    "aliases": [
+      "bearing 6212",
+      "6212",
+      "बेयरिंग 6212",
+      "बेअरिंग 6212",
+      "DGBB 6212"
+    ],
+    "spec": {
+      "bore_mm": 60,
+      "od_mm": 110,
+      "width_mm": 22
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-020",
+    "canonical_name": "Deep groove ball bearing 6300",
+    "category": "bearing",
+    "part_number": "6300",
+    "aliases": [
+      "bearing 6300",
+      "6300",
+      "बेयरिंग 6300",
+      "बेअरिंग 6300",
+      "DGBB 6300"
+    ],
+    "spec": {
+      "bore_mm": 10,
+      "od_mm": 35,
+      "width_mm": 11
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-021",
+    "canonical_name": "Deep groove ball bearing 6301",
+    "category": "bearing",
+    "part_number": "6301",
+    "aliases": [
+      "bearing 6301",
+      "6301",
+      "बेयरिंग 6301",
+      "बेअरिंग 6301",
+      "DGBB 6301"
+    ],
+    "spec": {
+      "bore_mm": 12,
+      "od_mm": 37,
+      "width_mm": 12
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-022",
+    "canonical_name": "Deep groove ball bearing 6302",
+    "category": "bearing",
+    "part_number": "6302",
+    "aliases": [
+      "bearing 6302",
+      "6302",
+      "बेयरिंग 6302",
+      "बेअरिंग 6302",
+      "DGBB 6302"
+    ],
+    "spec": {
+      "bore_mm": 15,
+      "od_mm": 42,
+      "width_mm": 13
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-023",
+    "canonical_name": "Deep groove ball bearing 6303",
+    "category": "bearing",
+    "part_number": "6303",
+    "aliases": [
+      "bearing 6303",
+      "6303",
+      "बेयरिंग 6303",
+      "बेअरिंग 6303",
+      "DGBB 6303"
+    ],
+    "spec": {
+      "bore_mm": 17,
+      "od_mm": 47,
+      "width_mm": 14
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-024",
+    "canonical_name": "Deep groove ball bearing 6304",
+    "category": "bearing",
+    "part_number": "6304",
+    "aliases": [
+      "bearing 6304",
+      "6304",
+      "बेयरिंग 6304",
+      "बेअरिंग 6304",
+      "DGBB 6304"
+    ],
+    "spec": {
+      "bore_mm": 20,
+      "od_mm": 52,
+      "width_mm": 15
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-025",
+    "canonical_name": "Deep groove ball bearing 6305",
+    "category": "bearing",
+    "part_number": "6305",
+    "aliases": [
+      "bearing 6305",
+      "6305",
+      "बेयरिंग 6305",
+      "बेअरिंग 6305",
+      "DGBB 6305"
+    ],
+    "spec": {
+      "bore_mm": 25,
+      "od_mm": 62,
+      "width_mm": 17
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-026",
+    "canonical_name": "Deep groove ball bearing 6306",
+    "category": "bearing",
+    "part_number": "6306",
+    "aliases": [
+      "bearing 6306",
+      "6306",
+      "बेयरिंग 6306",
+      "बेअरिंग 6306",
+      "DGBB 6306"
+    ],
+    "spec": {
+      "bore_mm": 30,
+      "od_mm": 72,
+      "width_mm": 19
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-027",
+    "canonical_name": "Deep groove ball bearing 6307",
+    "category": "bearing",
+    "part_number": "6307",
+    "aliases": [
+      "bearing 6307",
+      "6307",
+      "बेयरिंग 6307",
+      "बेअरिंग 6307",
+      "DGBB 6307"
+    ],
+    "spec": {
+      "bore_mm": 35,
+      "od_mm": 80,
+      "width_mm": 21
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-028",
+    "canonical_name": "Deep groove ball bearing 6308",
+    "category": "bearing",
+    "part_number": "6308",
+    "aliases": [
+      "bearing 6308",
+      "6308",
+      "बेयरिंग 6308",
+      "बेअरिंग 6308",
+      "DGBB 6308"
+    ],
+    "spec": {
+      "bore_mm": 40,
+      "od_mm": 90,
+      "width_mm": 23
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-029",
+    "canonical_name": "Deep groove ball bearing 6309",
+    "category": "bearing",
+    "part_number": "6309",
+    "aliases": [
+      "bearing 6309",
+      "6309",
+      "बेयरिंग 6309",
+      "बेअरिंग 6309",
+      "DGBB 6309"
+    ],
+    "spec": {
+      "bore_mm": 45,
+      "od_mm": 100,
+      "width_mm": 25
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-030",
+    "canonical_name": "Deep groove ball bearing 6310",
+    "category": "bearing",
+    "part_number": "6310",
+    "aliases": [
+      "bearing 6310",
+      "6310",
+      "बेयरिंग 6310",
+      "बेअरिंग 6310",
+      "DGBB 6310"
+    ],
+    "spec": {
+      "bore_mm": 50,
+      "od_mm": 110,
+      "width_mm": 27
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-031",
+    "canonical_name": "Deep groove ball bearing 6008",
+    "category": "bearing",
+    "part_number": "6008",
+    "aliases": [
+      "bearing 6008",
+      "6008",
+      "बेयरिंग 6008",
+      "बेअरिंग 6008",
+      "DGBB 6008"
+    ],
+    "spec": {
+      "bore_mm": 40,
+      "od_mm": 68,
+      "width_mm": 15
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-032",
+    "canonical_name": "Deep groove ball bearing 6010",
+    "category": "bearing",
+    "part_number": "6010",
+    "aliases": [
+      "bearing 6010",
+      "6010",
+      "बेयरिंग 6010",
+      "बेअरिंग 6010",
+      "DGBB 6010"
+    ],
+    "spec": {
+      "bore_mm": 50,
+      "od_mm": 80,
+      "width_mm": 16
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-033",
+    "canonical_name": "Deep groove ball bearing 6012",
+    "category": "bearing",
+    "part_number": "6012",
+    "aliases": [
+      "bearing 6012",
+      "6012",
+      "बेयरिंग 6012",
+      "बेअरिंग 6012",
+      "DGBB 6012"
+    ],
+    "spec": {
+      "bore_mm": 60,
+      "od_mm": 95,
+      "width_mm": 18
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-034",
+    "canonical_name": "Deep groove ball bearing 6205-2RS",
+    "category": "bearing",
+    "part_number": "6205-2RS",
+    "aliases": [
+      "bearing 6205-2RS",
+      "6205 2rs",
+      "बेयरिंग 6205-2RS",
+      "बेअरिंग 6205-2RS",
+      "DGBB 6205-2RS"
+    ],
+    "spec": {
+      "bore_mm": 25,
+      "od_mm": 52,
+      "width_mm": 15,
+      "shield": "2RS"
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-035",
+    "canonical_name": "Deep groove ball bearing 6204-2RS",
+    "category": "bearing",
+    "part_number": "6204-2RS",
+    "aliases": [
+      "bearing 6204-2RS",
+      "6204 2rs",
+      "बेयरिंग 6204-2RS",
+      "बेअरिंग 6204-2RS",
+      "DGBB 6204-2RS"
+    ],
+    "spec": {
+      "bore_mm": 20,
+      "od_mm": 47,
+      "width_mm": 14,
+      "shield": "2RS"
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-036",
+    "canonical_name": "Deep groove ball bearing 6206-2RS",
+    "category": "bearing",
+    "part_number": "6206-2RS",
+    "aliases": [
+      "bearing 6206-2RS",
+      "6206 2rs",
+      "बेयरिंग 6206-2RS",
+      "बेअरिंग 6206-2RS",
+      "DGBB 6206-2RS"
+    ],
+    "spec": {
+      "bore_mm": 30,
+      "od_mm": 62,
+      "width_mm": 16,
+      "shield": "2RS"
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-037",
+    "canonical_name": "Deep groove ball bearing 6305-2RS",
+    "category": "bearing",
+    "part_number": "6305-2RS",
+    "aliases": [
+      "bearing 6305-2RS",
+      "6305 2rs",
+      "बेयरिंग 6305-2RS",
+      "बेअरिंग 6305-2RS",
+      "DGBB 6305-2RS"
+    ],
+    "spec": {
+      "bore_mm": 25,
+      "od_mm": 62,
+      "width_mm": 17,
+      "shield": "2RS"
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-038",
+    "canonical_name": "Deep groove ball bearing 6306-2RS",
+    "category": "bearing",
+    "part_number": "6306-2RS",
+    "aliases": [
+      "bearing 6306-2RS",
+      "6306 2rs",
+      "बेयरिंग 6306-2RS",
+      "बेअरिंग 6306-2RS",
+      "DGBB 6306-2RS"
+    ],
+    "spec": {
+      "bore_mm": 30,
+      "od_mm": 72,
+      "width_mm": 19,
+      "shield": "2RS"
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-039",
+    "canonical_name": "Deep groove ball bearing 6207-2RS",
+    "category": "bearing",
+    "part_number": "6207-2RS",
+    "aliases": [
+      "bearing 6207-2RS",
+      "6207 2rs",
+      "बेयरिंग 6207-2RS",
+      "बेअरिंग 6207-2RS",
+      "DGBB 6207-2RS"
+    ],
+    "spec": {
+      "bore_mm": 35,
+      "od_mm": 72,
+      "width_mm": 17,
+      "shield": "2RS"
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-040",
+    "canonical_name": "Deep groove ball bearing 6203-2RS",
+    "category": "bearing",
+    "part_number": "6203-2RS",
+    "aliases": [
+      "bearing 6203-2RS",
+      "6203 2rs",
+      "बेयरिंग 6203-2RS",
+      "बेअरिंग 6203-2RS",
+      "DGBB 6203-2RS"
+    ],
+    "spec": {
+      "bore_mm": 17,
+      "od_mm": 40,
+      "width_mm": 12,
+      "shield": "2RS"
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-041",
+    "canonical_name": "Deep groove ball bearing 6202-2RS",
+    "category": "bearing",
+    "part_number": "6202-2RS",
+    "aliases": [
+      "bearing 6202-2RS",
+      "6202 2rs",
+      "बेयरिंग 6202-2RS",
+      "बेअरिंग 6202-2RS",
+      "DGBB 6202-2RS"
+    ],
+    "spec": {
+      "bore_mm": 15,
+      "od_mm": 35,
+      "width_mm": 11,
+      "shield": "2RS"
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-042",
+    "canonical_name": "Deep groove ball bearing 6205-ZZ",
+    "category": "bearing",
+    "part_number": "6205-ZZ",
+    "aliases": [
+      "bearing 6205-ZZ",
+      "6205 zz",
+      "बेयरिंग 6205-ZZ",
+      "बेअरिंग 6205-ZZ",
+      "DGBB 6205-ZZ"
+    ],
+    "spec": {
+      "bore_mm": 25,
+      "od_mm": 52,
+      "width_mm": 15,
+      "shield": "ZZ"
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-043",
+    "canonical_name": "Deep groove ball bearing 6304-ZZ",
+    "category": "bearing",
+    "part_number": "6304-ZZ",
+    "aliases": [
+      "bearing 6304-ZZ",
+      "6304 zz",
+      "बेयरिंग 6304-ZZ",
+      "बेअरिंग 6304-ZZ",
+      "DGBB 6304-ZZ"
+    ],
+    "spec": {
+      "bore_mm": 20,
+      "od_mm": 52,
+      "width_mm": 15,
+      "shield": "ZZ"
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-044",
+    "canonical_name": "Tapered roller bearing 30205",
+    "category": "bearing",
+    "part_number": "30205",
+    "aliases": [
+      "bearing 30205",
+      "30205",
+      "बेयरिंग 30205",
+      "बेअरिंग 30205",
+      "DGBB 30205"
+    ],
+    "spec": {
+      "bore_mm": 25,
+      "od_mm": 52,
+      "width_mm": 16.25
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-045",
+    "canonical_name": "Tapered roller bearing 30206",
+    "category": "bearing",
+    "part_number": "30206",
+    "aliases": [
+      "bearing 30206",
+      "30206",
+      "बेयरिंग 30206",
+      "बेअरिंग 30206",
+      "DGBB 30206"
+    ],
+    "spec": {
+      "bore_mm": 30,
+      "od_mm": 62,
+      "width_mm": 17.25
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-046",
+    "canonical_name": "Tapered roller bearing 30207",
+    "category": "bearing",
+    "part_number": "30207",
+    "aliases": [
+      "bearing 30207",
+      "30207",
+      "बेयरिंग 30207",
+      "बेअरिंग 30207",
+      "DGBB 30207"
+    ],
+    "spec": {
+      "bore_mm": 35,
+      "od_mm": 72,
+      "width_mm": 18.25
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-047",
+    "canonical_name": "Self aligning ball bearing 1205",
+    "category": "bearing",
+    "part_number": "1205",
+    "aliases": [
+      "bearing 1205",
+      "1205",
+      "बेयरिंग 1205",
+      "बेअरिंग 1205",
+      "DGBB 1205"
+    ],
+    "spec": {
+      "bore_mm": 25,
+      "od_mm": 52,
+      "width_mm": 15
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-048",
+    "canonical_name": "Pillow block bearing unit UCP205",
+    "category": "bearing",
+    "part_number": "UCP205",
+    "aliases": [
+      "bearing UCP205",
+      "ucp205",
+      "बेयरिंग UCP205",
+      "बेअरिंग UCP205",
+      "DGBB UCP205"
+    ],
+    "spec": {
+      "bore_mm": 25
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-049",
+    "canonical_name": "Cylindrical roller bearing NU205",
+    "category": "bearing",
+    "part_number": "NU205",
+    "aliases": [
+      "bearing NU205",
+      "nu205",
+      "बेयरिंग NU205",
+      "बेअरिंग NU205",
+      "DGBB NU205"
+    ],
+    "spec": {
+      "bore_mm": 25,
+      "od_mm": 52,
+      "width_mm": 15
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-050",
+    "canonical_name": "Angular contact bearing 7205",
+    "category": "bearing",
+    "part_number": "7205",
+    "aliases": [
+      "bearing 7205",
+      "7205",
+      "बेयरिंग 7205",
+      "बेअरिंग 7205",
+      "DGBB 7205"
+    ],
+    "spec": {
+      "bore_mm": 25,
+      "od_mm": 52,
+      "width_mm": 15
+    },
+    "unit": "nos",
+    "en_name": "bearing"
+  },
+  {
+    "id": "P-051",
+    "canonical_name": "V-belt A section 660 mm",
+    "category": "belt",
+    "part_number": "A-660",
+    "aliases": [
+      "v belt A-660",
+      "a 660",
+      "वी बेल्ट A-660",
+      "व्ही बेल्ट A-660",
+      "VB A-660"
+    ],
+    "spec": {
+      "section": "A",
+      "length_mm": 660
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-052",
+    "canonical_name": "V-belt A section 813 mm",
+    "category": "belt",
+    "part_number": "A-813",
+    "aliases": [
+      "v belt A-813",
+      "a 813",
+      "वी बेल्ट A-813",
+      "व्ही बेल्ट A-813",
+      "VB A-813"
+    ],
+    "spec": {
+      "section": "A",
+      "length_mm": 813
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-053",
+    "canonical_name": "V-belt A section 1016 mm",
+    "category": "belt",
+    "part_number": "A-1016",
+    "aliases": [
+      "v belt A-1016",
+      "a 1016",
+      "वी बेल्ट A-1016",
+      "व्ही बेल्ट A-1016",
+      "VB A-1016"
+    ],
+    "spec": {
+      "section": "A",
+      "length_mm": 1016
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-054",
+    "canonical_name": "V-belt A section 1219 mm",
+    "category": "belt",
+    "part_number": "A-1219",
+    "aliases": [
+      "v belt A-1219",
+      "a 1219",
+      "वी बेल्ट A-1219",
+      "व्ही बेल्ट A-1219",
+      "VB A-1219"
+    ],
+    "spec": {
+      "section": "A",
+      "length_mm": 1219
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-055",
+    "canonical_name": "V-belt A section 1372 mm",
+    "category": "belt",
+    "part_number": "A-1372",
+    "aliases": [
+      "v belt A-1372",
+      "a 1372",
+      "वी बेल्ट A-1372",
+      "व्ही बेल्ट A-1372",
+      "VB A-1372"
+    ],
+    "spec": {
+      "section": "A",
+      "length_mm": 1372
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-056",
+    "canonical_name": "V-belt B section 1016 mm",
+    "category": "belt",
+    "part_number": "B-1016",
+    "aliases": [
+      "v belt B-1016",
+      "b 1016",
+      "वी बेल्ट B-1016",
+      "व्ही बेल्ट B-1016",
+      "VB B-1016"
+    ],
+    "spec": {
+      "section": "B",
+      "length_mm": 1016
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-057",
+    "canonical_name": "V-belt B section 1346 mm",
+    "category": "belt",
+    "part_number": "B-1346",
+    "aliases": [
+      "v belt B-1346",
+      "b 1346",
+      "वी बेल्ट B-1346",
+      "व्ही बेल्ट B-1346",
+      "VB B-1346"
+    ],
+    "spec": {
+      "section": "B",
+      "length_mm": 1346
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-058",
+    "canonical_name": "V-belt B section 1651 mm",
+    "category": "belt",
+    "part_number": "B-1651",
+    "aliases": [
+      "v belt B-1651",
+      "b 1651",
+      "वी बेल्ट B-1651",
+      "व्ही बेल्ट B-1651",
+      "VB B-1651"
+    ],
+    "spec": {
+      "section": "B",
+      "length_mm": 1651
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-059",
+    "canonical_name": "V-belt B section 2032 mm",
+    "category": "belt",
+    "part_number": "B-2032",
+    "aliases": [
+      "v belt B-2032",
+      "b 2032",
+      "वी बेल्ट B-2032",
+      "व्ही बेल्ट B-2032",
+      "VB B-2032"
+    ],
+    "spec": {
+      "section": "B",
+      "length_mm": 2032
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-060",
+    "canonical_name": "V-belt B section 2540 mm",
+    "category": "belt",
+    "part_number": "B-2540",
+    "aliases": [
+      "v belt B-2540",
+      "b 2540",
+      "वी बेल्ट B-2540",
+      "व्ही बेल्ट B-2540",
+      "VB B-2540"
+    ],
+    "spec": {
+      "section": "B",
+      "length_mm": 2540
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-061",
+    "canonical_name": "V-belt SPZ section 1000 mm",
+    "category": "belt",
+    "part_number": "SPZ-1000",
+    "aliases": [
+      "v belt SPZ-1000",
+      "spz 1000",
+      "वी बेल्ट SPZ-1000",
+      "व्ही बेल्ट SPZ-1000",
+      "VB SPZ-1000"
+    ],
+    "spec": {
+      "section": "SPZ",
+      "length_mm": 1000
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-062",
+    "canonical_name": "V-belt SPZ section 1250 mm",
+    "category": "belt",
+    "part_number": "SPZ-1250",
+    "aliases": [
+      "v belt SPZ-1250",
+      "spz 1250",
+      "वी बेल्ट SPZ-1250",
+      "व्ही बेल्ट SPZ-1250",
+      "VB SPZ-1250"
+    ],
+    "spec": {
+      "section": "SPZ",
+      "length_mm": 1250
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-063",
+    "canonical_name": "V-belt SPZ section 1400 mm",
+    "category": "belt",
+    "part_number": "SPZ-1400",
+    "aliases": [
+      "v belt SPZ-1400",
+      "spz 1400",
+      "वी बेल्ट SPZ-1400",
+      "व्ही बेल्ट SPZ-1400",
+      "VB SPZ-1400"
+    ],
+    "spec": {
+      "section": "SPZ",
+      "length_mm": 1400
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-064",
+    "canonical_name": "V-belt SPZ section 1600 mm",
+    "category": "belt",
+    "part_number": "SPZ-1600",
+    "aliases": [
+      "v belt SPZ-1600",
+      "spz 1600",
+      "वी बेल्ट SPZ-1600",
+      "व्ही बेल्ट SPZ-1600",
+      "VB SPZ-1600"
+    ],
+    "spec": {
+      "section": "SPZ",
+      "length_mm": 1600
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-065",
+    "canonical_name": "V-belt SPZ section 1800 mm",
+    "category": "belt",
+    "part_number": "SPZ-1800",
+    "aliases": [
+      "v belt SPZ-1800",
+      "spz 1800",
+      "वी बेल्ट SPZ-1800",
+      "व्ही बेल्ट SPZ-1800",
+      "VB SPZ-1800"
+    ],
+    "spec": {
+      "section": "SPZ",
+      "length_mm": 1800
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-066",
+    "canonical_name": "V-belt SPZ section 2000 mm",
+    "category": "belt",
+    "part_number": "SPZ-2000",
+    "aliases": [
+      "v belt SPZ-2000",
+      "spz 2000",
+      "वी बेल्ट SPZ-2000",
+      "व्ही बेल्ट SPZ-2000",
+      "VB SPZ-2000"
+    ],
+    "spec": {
+      "section": "SPZ",
+      "length_mm": 2000
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-067",
+    "canonical_name": "V-belt SPA section 1000 mm",
+    "category": "belt",
+    "part_number": "SPA-1000",
+    "aliases": [
+      "v belt SPA-1000",
+      "spa 1000",
+      "वी बेल्ट SPA-1000",
+      "व्ही बेल्ट SPA-1000",
+      "VB SPA-1000"
+    ],
+    "spec": {
+      "section": "SPA",
+      "length_mm": 1000
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-068",
+    "canonical_name": "V-belt SPA section 1250 mm",
+    "category": "belt",
+    "part_number": "SPA-1250",
+    "aliases": [
+      "v belt SPA-1250",
+      "spa 1250",
+      "वी बेल्ट SPA-1250",
+      "व्ही बेल्ट SPA-1250",
+      "VB SPA-1250"
+    ],
+    "spec": {
+      "section": "SPA",
+      "length_mm": 1250
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-069",
+    "canonical_name": "V-belt SPA section 1600 mm",
+    "category": "belt",
+    "part_number": "SPA-1600",
+    "aliases": [
+      "v belt SPA-1600",
+      "spa 1600",
+      "वी बेल्ट SPA-1600",
+      "व्ही बेल्ट SPA-1600",
+      "VB SPA-1600"
+    ],
+    "spec": {
+      "section": "SPA",
+      "length_mm": 1600
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-070",
+    "canonical_name": "V-belt SPA section 2000 mm",
+    "category": "belt",
+    "part_number": "SPA-2000",
+    "aliases": [
+      "v belt SPA-2000",
+      "spa 2000",
+      "वी बेल्ट SPA-2000",
+      "व्ही बेल्ट SPA-2000",
+      "VB SPA-2000"
+    ],
+    "spec": {
+      "section": "SPA",
+      "length_mm": 2000
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-071",
+    "canonical_name": "V-belt SPA section 2240 mm",
+    "category": "belt",
+    "part_number": "SPA-2240",
+    "aliases": [
+      "v belt SPA-2240",
+      "spa 2240",
+      "वी बेल्ट SPA-2240",
+      "व्ही बेल्ट SPA-2240",
+      "VB SPA-2240"
+    ],
+    "spec": {
+      "section": "SPA",
+      "length_mm": 2240
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-072",
+    "canonical_name": "V-belt SPB section 1400 mm",
+    "category": "belt",
+    "part_number": "SPB-1400",
+    "aliases": [
+      "v belt SPB-1400",
+      "spb 1400",
+      "वी बेल्ट SPB-1400",
+      "व्ही बेल्ट SPB-1400",
+      "VB SPB-1400"
+    ],
+    "spec": {
+      "section": "SPB",
+      "length_mm": 1400
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-073",
+    "canonical_name": "V-belt SPB section 1800 mm",
+    "category": "belt",
+    "part_number": "SPB-1800",
+    "aliases": [
+      "v belt SPB-1800",
+      "spb 1800",
+      "वी बेल्ट SPB-1800",
+      "व्ही बेल्ट SPB-1800",
+      "VB SPB-1800"
+    ],
+    "spec": {
+      "section": "SPB",
+      "length_mm": 1800
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-074",
+    "canonical_name": "V-belt SPB section 2240 mm",
+    "category": "belt",
+    "part_number": "SPB-2240",
+    "aliases": [
+      "v belt SPB-2240",
+      "spb 2240",
+      "वी बेल्ट SPB-2240",
+      "व्ही बेल्ट SPB-2240",
+      "VB SPB-2240"
+    ],
+    "spec": {
+      "section": "SPB",
+      "length_mm": 2240
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-075",
+    "canonical_name": "V-belt SPB section 2800 mm",
+    "category": "belt",
+    "part_number": "SPB-2800",
+    "aliases": [
+      "v belt SPB-2800",
+      "spb 2800",
+      "वी बेल्ट SPB-2800",
+      "व्ही बेल्ट SPB-2800",
+      "VB SPB-2800"
+    ],
+    "spec": {
+      "section": "SPB",
+      "length_mm": 2800
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-076",
+    "canonical_name": "V-belt C section 1600 mm",
+    "category": "belt",
+    "part_number": "C-1600",
+    "aliases": [
+      "v belt C-1600",
+      "c 1600",
+      "वी बेल्ट C-1600",
+      "व्ही बेल्ट C-1600",
+      "VB C-1600"
+    ],
+    "spec": {
+      "section": "C",
+      "length_mm": 1600
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-077",
+    "canonical_name": "V-belt C section 2000 mm",
+    "category": "belt",
+    "part_number": "C-2000",
+    "aliases": [
+      "v belt C-2000",
+      "c 2000",
+      "वी बेल्ट C-2000",
+      "व्ही बेल्ट C-2000",
+      "VB C-2000"
+    ],
+    "spec": {
+      "section": "C",
+      "length_mm": 2000
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-078",
+    "canonical_name": "V-belt C section 2500 mm",
+    "category": "belt",
+    "part_number": "C-2500",
+    "aliases": [
+      "v belt C-2500",
+      "c 2500",
+      "वी बेल्ट C-2500",
+      "व्ही बेल्ट C-2500",
+      "VB C-2500"
+    ],
+    "spec": {
+      "section": "C",
+      "length_mm": 2500
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-079",
+    "canonical_name": "V-belt C section 3150 mm",
+    "category": "belt",
+    "part_number": "C-3150",
+    "aliases": [
+      "v belt C-3150",
+      "c 3150",
+      "वी बेल्ट C-3150",
+      "व्ही बेल्ट C-3150",
+      "VB C-3150"
+    ],
+    "spec": {
+      "section": "C",
+      "length_mm": 3150
+    },
+    "unit": "nos",
+    "en_name": "v belt"
+  },
+  {
+    "id": "P-080",
+    "canonical_name": "Timing belt HTD 8M 1200 mm",
+    "category": "belt",
+    "part_number": "HTD-8M-1200",
+    "aliases": [
+      "timing belt HTD-8M-1200",
+      "htd 8m 1200",
+      "वी बेल्ट HTD-8M-1200",
+      "व्ही बेल्ट HTD-8M-1200",
+      "VB HTD-8M-1200"
+    ],
+    "spec": {
+      "section": "HTD",
+      "pitch": "8M",
+      "length_mm": 1200
+    },
+    "unit": "nos",
+    "en_name": "timing belt"
+  },
+  {
+    "id": "P-081",
+    "canonical_name": "Proximity sensor M8 PNP NO 2 mm",
+    "category": "sensor",
+    "part_number": "PROX-M8-PNP-NO-2MM",
+    "aliases": [
+      "proximity sensor PROX-M8-PNP-NO-2MM",
+      "prox m8 pnp no 2mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M8-PNP-NO-2MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M8-PNP-NO-2MM",
+      "prox PROX-M8-PNP-NO-2MM"
+    ],
+    "spec": {
+      "thread": "M8",
+      "sensing_mm": 2,
+      "output": "PNP",
+      "contact": "NO"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-082",
+    "canonical_name": "Proximity sensor M8 PNP NC 2 mm",
+    "category": "sensor",
+    "part_number": "PROX-M8-PNP-NC-2MM",
+    "aliases": [
+      "proximity sensor PROX-M8-PNP-NC-2MM",
+      "prox m8 pnp nc 2mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M8-PNP-NC-2MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M8-PNP-NC-2MM",
+      "prox PROX-M8-PNP-NC-2MM"
+    ],
+    "spec": {
+      "thread": "M8",
+      "sensing_mm": 2,
+      "output": "PNP",
+      "contact": "NC"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-083",
+    "canonical_name": "Proximity sensor M8 NPN NO 2 mm",
+    "category": "sensor",
+    "part_number": "PROX-M8-NPN-NO-2MM",
+    "aliases": [
+      "proximity sensor PROX-M8-NPN-NO-2MM",
+      "prox m8 npn no 2mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M8-NPN-NO-2MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M8-NPN-NO-2MM",
+      "prox PROX-M8-NPN-NO-2MM"
+    ],
+    "spec": {
+      "thread": "M8",
+      "sensing_mm": 2,
+      "output": "NPN",
+      "contact": "NO"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-084",
+    "canonical_name": "Proximity sensor M8 NPN NC 2 mm",
+    "category": "sensor",
+    "part_number": "PROX-M8-NPN-NC-2MM",
+    "aliases": [
+      "proximity sensor PROX-M8-NPN-NC-2MM",
+      "prox m8 npn nc 2mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M8-NPN-NC-2MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M8-NPN-NC-2MM",
+      "prox PROX-M8-NPN-NC-2MM"
+    ],
+    "spec": {
+      "thread": "M8",
+      "sensing_mm": 2,
+      "output": "NPN",
+      "contact": "NC"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-085",
+    "canonical_name": "Proximity sensor M12 PNP NO 4 mm",
+    "category": "sensor",
+    "part_number": "PROX-M12-PNP-NO-4MM",
+    "aliases": [
+      "proximity sensor PROX-M12-PNP-NO-4MM",
+      "prox m12 pnp no 4mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M12-PNP-NO-4MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M12-PNP-NO-4MM",
+      "prox PROX-M12-PNP-NO-4MM"
+    ],
+    "spec": {
+      "thread": "M12",
+      "sensing_mm": 4,
+      "output": "PNP",
+      "contact": "NO"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-086",
+    "canonical_name": "Proximity sensor M12 PNP NC 4 mm",
+    "category": "sensor",
+    "part_number": "PROX-M12-PNP-NC-4MM",
+    "aliases": [
+      "proximity sensor PROX-M12-PNP-NC-4MM",
+      "prox m12 pnp nc 4mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M12-PNP-NC-4MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M12-PNP-NC-4MM",
+      "prox PROX-M12-PNP-NC-4MM"
+    ],
+    "spec": {
+      "thread": "M12",
+      "sensing_mm": 4,
+      "output": "PNP",
+      "contact": "NC"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-087",
+    "canonical_name": "Proximity sensor M12 NPN NO 4 mm",
+    "category": "sensor",
+    "part_number": "PROX-M12-NPN-NO-4MM",
+    "aliases": [
+      "proximity sensor PROX-M12-NPN-NO-4MM",
+      "prox m12 npn no 4mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M12-NPN-NO-4MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M12-NPN-NO-4MM",
+      "prox PROX-M12-NPN-NO-4MM"
+    ],
+    "spec": {
+      "thread": "M12",
+      "sensing_mm": 4,
+      "output": "NPN",
+      "contact": "NO"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-088",
+    "canonical_name": "Proximity sensor M12 NPN NC 4 mm",
+    "category": "sensor",
+    "part_number": "PROX-M12-NPN-NC-4MM",
+    "aliases": [
+      "proximity sensor PROX-M12-NPN-NC-4MM",
+      "prox m12 npn nc 4mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M12-NPN-NC-4MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M12-NPN-NC-4MM",
+      "prox PROX-M12-NPN-NC-4MM"
+    ],
+    "spec": {
+      "thread": "M12",
+      "sensing_mm": 4,
+      "output": "NPN",
+      "contact": "NC"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-089",
+    "canonical_name": "Proximity sensor M18 PNP NO 8 mm",
+    "category": "sensor",
+    "part_number": "PROX-M18-PNP-NO-8MM",
+    "aliases": [
+      "proximity sensor PROX-M18-PNP-NO-8MM",
+      "prox m18 pnp no 8mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M18-PNP-NO-8MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M18-PNP-NO-8MM",
+      "prox PROX-M18-PNP-NO-8MM"
+    ],
+    "spec": {
+      "thread": "M18",
+      "sensing_mm": 8,
+      "output": "PNP",
+      "contact": "NO"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-090",
+    "canonical_name": "Proximity sensor M18 PNP NC 8 mm",
+    "category": "sensor",
+    "part_number": "PROX-M18-PNP-NC-8MM",
+    "aliases": [
+      "proximity sensor PROX-M18-PNP-NC-8MM",
+      "prox m18 pnp nc 8mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M18-PNP-NC-8MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M18-PNP-NC-8MM",
+      "prox PROX-M18-PNP-NC-8MM"
+    ],
+    "spec": {
+      "thread": "M18",
+      "sensing_mm": 8,
+      "output": "PNP",
+      "contact": "NC"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-091",
+    "canonical_name": "Proximity sensor M18 NPN NO 8 mm",
+    "category": "sensor",
+    "part_number": "PROX-M18-NPN-NO-8MM",
+    "aliases": [
+      "proximity sensor PROX-M18-NPN-NO-8MM",
+      "prox m18 npn no 8mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M18-NPN-NO-8MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M18-NPN-NO-8MM",
+      "prox PROX-M18-NPN-NO-8MM"
+    ],
+    "spec": {
+      "thread": "M18",
+      "sensing_mm": 8,
+      "output": "NPN",
+      "contact": "NO"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-092",
+    "canonical_name": "Proximity sensor M18 NPN NC 8 mm",
+    "category": "sensor",
+    "part_number": "PROX-M18-NPN-NC-8MM",
+    "aliases": [
+      "proximity sensor PROX-M18-NPN-NC-8MM",
+      "prox m18 npn nc 8mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M18-NPN-NC-8MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M18-NPN-NC-8MM",
+      "prox PROX-M18-NPN-NC-8MM"
+    ],
+    "spec": {
+      "thread": "M18",
+      "sensing_mm": 8,
+      "output": "NPN",
+      "contact": "NC"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-093",
+    "canonical_name": "Proximity sensor M30 PNP NO 15 mm",
+    "category": "sensor",
+    "part_number": "PROX-M30-PNP-NO-15MM",
+    "aliases": [
+      "proximity sensor PROX-M30-PNP-NO-15MM",
+      "prox m30 pnp no 15mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M30-PNP-NO-15MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M30-PNP-NO-15MM",
+      "prox PROX-M30-PNP-NO-15MM"
+    ],
+    "spec": {
+      "thread": "M30",
+      "sensing_mm": 15,
+      "output": "PNP",
+      "contact": "NO"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-094",
+    "canonical_name": "Proximity sensor M30 PNP NC 15 mm",
+    "category": "sensor",
+    "part_number": "PROX-M30-PNP-NC-15MM",
+    "aliases": [
+      "proximity sensor PROX-M30-PNP-NC-15MM",
+      "prox m30 pnp nc 15mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M30-PNP-NC-15MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M30-PNP-NC-15MM",
+      "prox PROX-M30-PNP-NC-15MM"
+    ],
+    "spec": {
+      "thread": "M30",
+      "sensing_mm": 15,
+      "output": "PNP",
+      "contact": "NC"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-095",
+    "canonical_name": "Proximity sensor M30 NPN NO 15 mm",
+    "category": "sensor",
+    "part_number": "PROX-M30-NPN-NO-15MM",
+    "aliases": [
+      "proximity sensor PROX-M30-NPN-NO-15MM",
+      "prox m30 npn no 15mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M30-NPN-NO-15MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M30-NPN-NO-15MM",
+      "prox PROX-M30-NPN-NO-15MM"
+    ],
+    "spec": {
+      "thread": "M30",
+      "sensing_mm": 15,
+      "output": "NPN",
+      "contact": "NO"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-096",
+    "canonical_name": "Proximity sensor M30 NPN NC 15 mm",
+    "category": "sensor",
+    "part_number": "PROX-M30-NPN-NC-15MM",
+    "aliases": [
+      "proximity sensor PROX-M30-NPN-NC-15MM",
+      "prox m30 npn nc 15mm",
+      "प्रॉक्सिमिटी सेंसर PROX-M30-NPN-NC-15MM",
+      "प्रॉक्सिमिटी सेन्सर PROX-M30-NPN-NC-15MM",
+      "prox PROX-M30-NPN-NC-15MM"
+    ],
+    "spec": {
+      "thread": "M30",
+      "sensing_mm": 15,
+      "output": "NPN",
+      "contact": "NC"
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-097",
+    "canonical_name": "Photoelectric sensor diffuse 500 mm",
+    "category": "sensor",
+    "part_number": "PHOTO-DIFF-500MM",
+    "aliases": [
+      "proximity sensor PHOTO-DIFF-500MM",
+      "photo diff 500mm",
+      "प्रॉक्सिमिटी सेंसर PHOTO-DIFF-500MM",
+      "प्रॉक्सिमिटी सेन्सर PHOTO-DIFF-500MM",
+      "prox PHOTO-DIFF-500MM"
+    ],
+    "spec": {
+      "type": "diffuse",
+      "range_mm": 500
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-098",
+    "canonical_name": "Photoelectric sensor through-beam 10 m",
+    "category": "sensor",
+    "part_number": "PHOTO-THRU-10M",
+    "aliases": [
+      "proximity sensor PHOTO-THRU-10M",
+      "photo thru 10m",
+      "प्रॉक्सिमिटी सेंसर PHOTO-THRU-10M",
+      "प्रॉक्सिमिटी सेन्सर PHOTO-THRU-10M",
+      "prox PHOTO-THRU-10M"
+    ],
+    "spec": {
+      "type": "through_beam",
+      "range_mm": 10000
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-099",
+    "canonical_name": "Photoelectric sensor retro-reflective 4 m",
+    "category": "sensor",
+    "part_number": "PHOTO-RETRO-4M",
+    "aliases": [
+      "proximity sensor PHOTO-RETRO-4M",
+      "photo retro 4m",
+      "प्रॉक्सिमिटी सेंसर PHOTO-RETRO-4M",
+      "प्रॉक्सिमिटी सेन्सर PHOTO-RETRO-4M",
+      "prox PHOTO-RETRO-4M"
+    ],
+    "spec": {
+      "type": "retro",
+      "range_mm": 4000
+    },
+    "unit": "pcs",
+    "en_name": "proximity sensor"
+  },
+  {
+    "id": "P-100",
+    "canonical_name": "Cylinder magnetic reed switch D-A93",
+    "category": "sensor",
+    "part_number": "MAG-CYL-D-A93",
+    "aliases": [
+      "cylinder sensor MAG-CYL-D-A93",
+      "mag cyl d a93",
+      "प्रॉक्सिमिटी सेंसर MAG-CYL-D-A93",
+      "प्रॉक्सिमिटी सेन्सर MAG-CYL-D-A93",
+      "prox MAG-CYL-D-A93"
+    ],
+    "spec": {
+      "type": "reed_magnetic",
+      "fits": "cylinder"
+    },
+    "unit": "pcs",
+    "en_name": "cylinder sensor"
+  },
+  {
+    "id": "P-101",
+    "canonical_name": "Cylinder magnetic reed switch D-C73",
+    "category": "sensor",
+    "part_number": "MAG-CYL-D-C73",
+    "aliases": [
+      "cylinder sensor MAG-CYL-D-C73",
+      "mag cyl d c73",
+      "प्रॉक्सिमिटी सेंसर MAG-CYL-D-C73",
+      "प्रॉक्सिमिटी सेन्सर MAG-CYL-D-C73",
+      "prox MAG-CYL-D-C73"
+    ],
+    "spec": {
+      "type": "reed_magnetic",
+      "fits": "cylinder"
+    },
+    "unit": "pcs",
+    "en_name": "cylinder sensor"
+  },
+  {
+    "id": "P-102",
+    "canonical_name": "Cylinder magnetic reed switch M5",
+    "category": "sensor",
+    "part_number": "MAG-CYL-REED-M5",
+    "aliases": [
+      "cylinder sensor MAG-CYL-REED-M5",
+      "mag cyl reed m5",
+      "प्रॉक्सिमिटी सेंसर MAG-CYL-REED-M5",
+      "प्रॉक्सिमिटी सेन्सर MAG-CYL-REED-M5",
+      "prox MAG-CYL-REED-M5"
+    ],
+    "spec": {
+      "type": "reed_magnetic",
+      "fits": "cylinder",
+      "thread": "M5"
+    },
+    "unit": "pcs",
+    "en_name": "cylinder sensor"
+  },
+  {
+    "id": "P-103",
+    "canonical_name": "Capacitive sensor M18 PNP 10 mm",
+    "category": "sensor",
+    "part_number": "CAP-M18-PNP-10MM",
+    "aliases": [
+      "capacitive sensor CAP-M18-PNP-10MM",
+      "cap m18 pnp 10mm",
+      "प्रॉक्सिमिटी सेंसर CAP-M18-PNP-10MM",
+      "प्रॉक्सिमिटी सेन्सर CAP-M18-PNP-10MM",
+      "prox CAP-M18-PNP-10MM"
+    ],
+    "spec": {
+      "thread": "M18",
+      "sensing_mm": 10,
+      "output": "PNP"
+    },
+    "unit": "pcs",
+    "en_name": "capacitive sensor"
+  },
+  {
+    "id": "P-104",
+    "canonical_name": "Capacitive sensor M30 PNP 15 mm",
+    "category": "sensor",
+    "part_number": "CAP-M30-PNP-15MM",
+    "aliases": [
+      "capacitive sensor CAP-M30-PNP-15MM",
+      "cap m30 pnp 15mm",
+      "प्रॉक्सिमिटी सेंसर CAP-M30-PNP-15MM",
+      "प्रॉक्सिमिटी सेन्सर CAP-M30-PNP-15MM",
+      "prox CAP-M30-PNP-15MM"
+    ],
+    "spec": {
+      "thread": "M30",
+      "sensing_mm": 15,
+      "output": "PNP"
+    },
+    "unit": "pcs",
+    "en_name": "capacitive sensor"
+  },
+  {
+    "id": "P-105",
+    "canonical_name": "Capacitive sensor M12 NPN 4 mm",
+    "category": "sensor",
+    "part_number": "CAP-M12-NPN-4MM",
+    "aliases": [
+      "capacitive sensor CAP-M12-NPN-4MM",
+      "cap m12 npn 4mm",
+      "प्रॉक्सिमिटी सेंसर CAP-M12-NPN-4MM",
+      "प्रॉक्सिमिटी सेन्सर CAP-M12-NPN-4MM",
+      "prox CAP-M12-NPN-4MM"
+    ],
+    "spec": {
+      "thread": "M12",
+      "sensing_mm": 4,
+      "output": "NPN"
+    },
+    "unit": "pcs",
+    "en_name": "capacitive sensor"
+  },
+  {
+    "id": "P-106",
+    "canonical_name": "Solenoid valve 3/2 G1/8 24VDC",
+    "category": "valve",
+    "part_number": "SV-3/2-G1/8-24VDC",
+    "aliases": [
+      "solenoid valve SV-3/2-G1/8-24VDC",
+      "sv 3/2 g1/8 24vdc",
+      "सोलेनॉइड वाल्व SV-3/2-G1/8-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-3/2-G1/8-24VDC",
+      "sol vlv SV-3/2-G1/8-24VDC"
+    ],
+    "spec": {
+      "ways": "3/2",
+      "port": "G1/8",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-107",
+    "canonical_name": "Solenoid valve 3/2 G1/8 220VAC",
+    "category": "valve",
+    "part_number": "SV-3/2-G1/8-220VAC",
+    "aliases": [
+      "solenoid valve SV-3/2-G1/8-220VAC",
+      "sv 3/2 g1/8 220vac",
+      "सोलेनॉइड वाल्व SV-3/2-G1/8-220VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-3/2-G1/8-220VAC",
+      "sol vlv SV-3/2-G1/8-220VAC"
+    ],
+    "spec": {
+      "ways": "3/2",
+      "port": "G1/8",
+      "voltage": "220VAC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-108",
+    "canonical_name": "Solenoid valve 3/2 G1/4 24VDC",
+    "category": "valve",
+    "part_number": "SV-3/2-G1/4-24VDC",
+    "aliases": [
+      "solenoid valve SV-3/2-G1/4-24VDC",
+      "sv 3/2 g1/4 24vdc",
+      "सोलेनॉइड वाल्व SV-3/2-G1/4-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-3/2-G1/4-24VDC",
+      "sol vlv SV-3/2-G1/4-24VDC"
+    ],
+    "spec": {
+      "ways": "3/2",
+      "port": "G1/4",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-109",
+    "canonical_name": "Solenoid valve 3/2 G1/4 220VAC",
+    "category": "valve",
+    "part_number": "SV-3/2-G1/4-220VAC",
+    "aliases": [
+      "solenoid valve SV-3/2-G1/4-220VAC",
+      "sv 3/2 g1/4 220vac",
+      "सोलेनॉइड वाल्व SV-3/2-G1/4-220VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-3/2-G1/4-220VAC",
+      "sol vlv SV-3/2-G1/4-220VAC"
+    ],
+    "spec": {
+      "ways": "3/2",
+      "port": "G1/4",
+      "voltage": "220VAC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-110",
+    "canonical_name": "Solenoid valve 3/2 G3/8 24VDC",
+    "category": "valve",
+    "part_number": "SV-3/2-G3/8-24VDC",
+    "aliases": [
+      "solenoid valve SV-3/2-G3/8-24VDC",
+      "sv 3/2 g3/8 24vdc",
+      "सोलेनॉइड वाल्व SV-3/2-G3/8-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-3/2-G3/8-24VDC",
+      "sol vlv SV-3/2-G3/8-24VDC"
+    ],
+    "spec": {
+      "ways": "3/2",
+      "port": "G3/8",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-111",
+    "canonical_name": "Solenoid valve 3/2 G3/8 220VAC",
+    "category": "valve",
+    "part_number": "SV-3/2-G3/8-220VAC",
+    "aliases": [
+      "solenoid valve SV-3/2-G3/8-220VAC",
+      "sv 3/2 g3/8 220vac",
+      "सोलेनॉइड वाल्व SV-3/2-G3/8-220VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-3/2-G3/8-220VAC",
+      "sol vlv SV-3/2-G3/8-220VAC"
+    ],
+    "spec": {
+      "ways": "3/2",
+      "port": "G3/8",
+      "voltage": "220VAC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-112",
+    "canonical_name": "Solenoid valve 3/2 G1/2 24VDC",
+    "category": "valve",
+    "part_number": "SV-3/2-G1/2-24VDC",
+    "aliases": [
+      "solenoid valve SV-3/2-G1/2-24VDC",
+      "sv 3/2 g1/2 24vdc",
+      "सोलेनॉइड वाल्व SV-3/2-G1/2-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-3/2-G1/2-24VDC",
+      "sol vlv SV-3/2-G1/2-24VDC"
+    ],
+    "spec": {
+      "ways": "3/2",
+      "port": "G1/2",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-113",
+    "canonical_name": "Solenoid valve 3/2 G1/2 220VAC",
+    "category": "valve",
+    "part_number": "SV-3/2-G1/2-220VAC",
+    "aliases": [
+      "solenoid valve SV-3/2-G1/2-220VAC",
+      "sv 3/2 g1/2 220vac",
+      "सोलेनॉइड वाल्व SV-3/2-G1/2-220VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-3/2-G1/2-220VAC",
+      "sol vlv SV-3/2-G1/2-220VAC"
+    ],
+    "spec": {
+      "ways": "3/2",
+      "port": "G1/2",
+      "voltage": "220VAC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-114",
+    "canonical_name": "Solenoid valve 5/2 G1/8 24VDC",
+    "category": "valve",
+    "part_number": "SV-5/2-G1/8-24VDC",
+    "aliases": [
+      "solenoid valve SV-5/2-G1/8-24VDC",
+      "sv 5/2 g1/8 24vdc",
+      "सोलेनॉइड वाल्व SV-5/2-G1/8-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/2-G1/8-24VDC",
+      "sol vlv SV-5/2-G1/8-24VDC"
+    ],
+    "spec": {
+      "ways": "5/2",
+      "port": "G1/8",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-115",
+    "canonical_name": "Solenoid valve 5/2 G1/8 220VAC",
+    "category": "valve",
+    "part_number": "SV-5/2-G1/8-220VAC",
+    "aliases": [
+      "solenoid valve SV-5/2-G1/8-220VAC",
+      "sv 5/2 g1/8 220vac",
+      "सोलेनॉइड वाल्व SV-5/2-G1/8-220VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/2-G1/8-220VAC",
+      "sol vlv SV-5/2-G1/8-220VAC"
+    ],
+    "spec": {
+      "ways": "5/2",
+      "port": "G1/8",
+      "voltage": "220VAC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-116",
+    "canonical_name": "Solenoid valve 5/2 G1/4 24VDC",
+    "category": "valve",
+    "part_number": "SV-5/2-G1/4-24VDC",
+    "aliases": [
+      "solenoid valve SV-5/2-G1/4-24VDC",
+      "sv 5/2 g1/4 24vdc",
+      "सोलेनॉइड वाल्व SV-5/2-G1/4-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/2-G1/4-24VDC",
+      "sol vlv SV-5/2-G1/4-24VDC"
+    ],
+    "spec": {
+      "ways": "5/2",
+      "port": "G1/4",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-117",
+    "canonical_name": "Solenoid valve 5/2 G1/4 220VAC",
+    "category": "valve",
+    "part_number": "SV-5/2-G1/4-220VAC",
+    "aliases": [
+      "solenoid valve SV-5/2-G1/4-220VAC",
+      "sv 5/2 g1/4 220vac",
+      "सोलेनॉइड वाल्व SV-5/2-G1/4-220VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/2-G1/4-220VAC",
+      "sol vlv SV-5/2-G1/4-220VAC"
+    ],
+    "spec": {
+      "ways": "5/2",
+      "port": "G1/4",
+      "voltage": "220VAC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-118",
+    "canonical_name": "Solenoid valve 5/2 G3/8 24VDC",
+    "category": "valve",
+    "part_number": "SV-5/2-G3/8-24VDC",
+    "aliases": [
+      "solenoid valve SV-5/2-G3/8-24VDC",
+      "sv 5/2 g3/8 24vdc",
+      "सोलेनॉइड वाल्व SV-5/2-G3/8-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/2-G3/8-24VDC",
+      "sol vlv SV-5/2-G3/8-24VDC"
+    ],
+    "spec": {
+      "ways": "5/2",
+      "port": "G3/8",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-119",
+    "canonical_name": "Solenoid valve 5/2 G3/8 220VAC",
+    "category": "valve",
+    "part_number": "SV-5/2-G3/8-220VAC",
+    "aliases": [
+      "solenoid valve SV-5/2-G3/8-220VAC",
+      "sv 5/2 g3/8 220vac",
+      "सोलेनॉइड वाल्व SV-5/2-G3/8-220VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/2-G3/8-220VAC",
+      "sol vlv SV-5/2-G3/8-220VAC"
+    ],
+    "spec": {
+      "ways": "5/2",
+      "port": "G3/8",
+      "voltage": "220VAC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-120",
+    "canonical_name": "Solenoid valve 5/2 G1/2 24VDC",
+    "category": "valve",
+    "part_number": "SV-5/2-G1/2-24VDC",
+    "aliases": [
+      "solenoid valve SV-5/2-G1/2-24VDC",
+      "sv 5/2 g1/2 24vdc",
+      "सोलेनॉइड वाल्व SV-5/2-G1/2-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/2-G1/2-24VDC",
+      "sol vlv SV-5/2-G1/2-24VDC"
+    ],
+    "spec": {
+      "ways": "5/2",
+      "port": "G1/2",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-121",
+    "canonical_name": "Solenoid valve 5/2 G1/2 220VAC",
+    "category": "valve",
+    "part_number": "SV-5/2-G1/2-220VAC",
+    "aliases": [
+      "solenoid valve SV-5/2-G1/2-220VAC",
+      "sv 5/2 g1/2 220vac",
+      "सोलेनॉइड वाल्व SV-5/2-G1/2-220VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/2-G1/2-220VAC",
+      "sol vlv SV-5/2-G1/2-220VAC"
+    ],
+    "spec": {
+      "ways": "5/2",
+      "port": "G1/2",
+      "voltage": "220VAC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-122",
+    "canonical_name": "Solenoid valve 2/2 NC G1/4 24VDC",
+    "category": "valve",
+    "part_number": "SV-2/2-NC-G1/4-24VDC",
+    "aliases": [
+      "solenoid valve SV-2/2-NC-G1/4-24VDC",
+      "sv 2/2 nc g1/4 24vdc",
+      "सोलेनॉइड वाल्व SV-2/2-NC-G1/4-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-2/2-NC-G1/4-24VDC",
+      "sol vlv SV-2/2-NC-G1/4-24VDC"
+    ],
+    "spec": {
+      "ways": "2/2",
+      "port": "G1/4",
+      "voltage": "24VDC",
+      "normal": "NC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-123",
+    "canonical_name": "Solenoid valve 2/2 NC G1/4 220VAC",
+    "category": "valve",
+    "part_number": "SV-2/2-NC-G1/4-220VAC",
+    "aliases": [
+      "solenoid valve SV-2/2-NC-G1/4-220VAC",
+      "sv 2/2 nc g1/4 220vac",
+      "सोलेनॉइड वाल्व SV-2/2-NC-G1/4-220VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-2/2-NC-G1/4-220VAC",
+      "sol vlv SV-2/2-NC-G1/4-220VAC"
+    ],
+    "spec": {
+      "ways": "2/2",
+      "port": "G1/4",
+      "voltage": "220VAC",
+      "normal": "NC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-124",
+    "canonical_name": "Solenoid valve 2/2 NC G1/4 110VAC",
+    "category": "valve",
+    "part_number": "SV-2/2-NC-G1/4-110VAC",
+    "aliases": [
+      "solenoid valve SV-2/2-NC-G1/4-110VAC",
+      "sv 2/2 nc g1/4 110vac",
+      "सोलेनॉइड वाल्व SV-2/2-NC-G1/4-110VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-2/2-NC-G1/4-110VAC",
+      "sol vlv SV-2/2-NC-G1/4-110VAC"
+    ],
+    "spec": {
+      "ways": "2/2",
+      "port": "G1/4",
+      "voltage": "110VAC",
+      "normal": "NC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-125",
+    "canonical_name": "Solenoid valve 2/2 NC G1/2 24VDC",
+    "category": "valve",
+    "part_number": "SV-2/2-NC-G1/2-24VDC",
+    "aliases": [
+      "solenoid valve SV-2/2-NC-G1/2-24VDC",
+      "sv 2/2 nc g1/2 24vdc",
+      "सोलेनॉइड वाल्व SV-2/2-NC-G1/2-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-2/2-NC-G1/2-24VDC",
+      "sol vlv SV-2/2-NC-G1/2-24VDC"
+    ],
+    "spec": {
+      "ways": "2/2",
+      "port": "G1/2",
+      "voltage": "24VDC",
+      "normal": "NC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-126",
+    "canonical_name": "Solenoid valve 2/2 NC G1/2 220VAC",
+    "category": "valve",
+    "part_number": "SV-2/2-NC-G1/2-220VAC",
+    "aliases": [
+      "solenoid valve SV-2/2-NC-G1/2-220VAC",
+      "sv 2/2 nc g1/2 220vac",
+      "सोलेनॉइड वाल्व SV-2/2-NC-G1/2-220VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-2/2-NC-G1/2-220VAC",
+      "sol vlv SV-2/2-NC-G1/2-220VAC"
+    ],
+    "spec": {
+      "ways": "2/2",
+      "port": "G1/2",
+      "voltage": "220VAC",
+      "normal": "NC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-127",
+    "canonical_name": "Solenoid valve 2/2 NC G1/2 110VAC",
+    "category": "valve",
+    "part_number": "SV-2/2-NC-G1/2-110VAC",
+    "aliases": [
+      "solenoid valve SV-2/2-NC-G1/2-110VAC",
+      "sv 2/2 nc g1/2 110vac",
+      "सोलेनॉइड वाल्व SV-2/2-NC-G1/2-110VAC",
+      "सोलेनॉइड व्हॉल्व्ह SV-2/2-NC-G1/2-110VAC",
+      "sol vlv SV-2/2-NC-G1/2-110VAC"
+    ],
+    "spec": {
+      "ways": "2/2",
+      "port": "G1/2",
+      "voltage": "110VAC",
+      "normal": "NC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-128",
+    "canonical_name": "Solenoid valve 5/3 closed centre G1/4 24VDC",
+    "category": "valve",
+    "part_number": "SV-5/3-CC-G1/4-24VDC",
+    "aliases": [
+      "solenoid valve SV-5/3-CC-G1/4-24VDC",
+      "sv 5/3 cc g1/4 24vdc",
+      "सोलेनॉइड वाल्व SV-5/3-CC-G1/4-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/3-CC-G1/4-24VDC",
+      "sol vlv SV-5/3-CC-G1/4-24VDC"
+    ],
+    "spec": {
+      "ways": "5/3",
+      "port": "G1/4",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-129",
+    "canonical_name": "Solenoid valve 5/3 closed centre G3/8 24VDC",
+    "category": "valve",
+    "part_number": "SV-5/3-CC-G3/8-24VDC",
+    "aliases": [
+      "solenoid valve SV-5/3-CC-G3/8-24VDC",
+      "sv 5/3 cc g3/8 24vdc",
+      "सोलेनॉइड वाल्व SV-5/3-CC-G3/8-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/3-CC-G3/8-24VDC",
+      "sol vlv SV-5/3-CC-G3/8-24VDC"
+    ],
+    "spec": {
+      "ways": "5/3",
+      "port": "G3/8",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-130",
+    "canonical_name": "Solenoid valve 5/3 closed centre G1/2 24VDC",
+    "category": "valve",
+    "part_number": "SV-5/3-CC-G1/2-24VDC",
+    "aliases": [
+      "solenoid valve SV-5/3-CC-G1/2-24VDC",
+      "sv 5/3 cc g1/2 24vdc",
+      "सोलेनॉइड वाल्व SV-5/3-CC-G1/2-24VDC",
+      "सोलेनॉइड व्हॉल्व्ह SV-5/3-CC-G1/2-24VDC",
+      "sol vlv SV-5/3-CC-G1/2-24VDC"
+    ],
+    "spec": {
+      "ways": "5/3",
+      "port": "G1/2",
+      "voltage": "24VDC"
+    },
+    "unit": "nos",
+    "en_name": "solenoid valve"
+  },
+  {
+    "id": "P-131",
+    "canonical_name": "Three phase motor 0.5 HP 2 pole",
+    "category": "motor",
+    "part_number": "IM-0.5HP-2P",
+    "aliases": [
+      "motor IM-0.5HP-2P",
+      "im 0.5hp 2p",
+      "मोटर IM-0.5HP-2P",
+      "मोटार IM-0.5HP-2P",
+      "mtr IM-0.5HP-2P"
+    ],
+    "spec": {
+      "power_hp": 0.5,
+      "poles": 2,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-132",
+    "canonical_name": "Three phase motor 0.5 HP 4 pole",
+    "category": "motor",
+    "part_number": "IM-0.5HP-4P",
+    "aliases": [
+      "motor IM-0.5HP-4P",
+      "im 0.5hp 4p",
+      "मोटर IM-0.5HP-4P",
+      "मोटार IM-0.5HP-4P",
+      "mtr IM-0.5HP-4P"
+    ],
+    "spec": {
+      "power_hp": 0.5,
+      "poles": 4,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-133",
+    "canonical_name": "Three phase motor 1 HP 2 pole",
+    "category": "motor",
+    "part_number": "IM-1HP-2P",
+    "aliases": [
+      "motor IM-1HP-2P",
+      "im 1hp 2p",
+      "मोटर IM-1HP-2P",
+      "मोटार IM-1HP-2P",
+      "mtr IM-1HP-2P"
+    ],
+    "spec": {
+      "power_hp": 1,
+      "poles": 2,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-134",
+    "canonical_name": "Three phase motor 1 HP 4 pole",
+    "category": "motor",
+    "part_number": "IM-1HP-4P",
+    "aliases": [
+      "motor IM-1HP-4P",
+      "im 1hp 4p",
+      "मोटर IM-1HP-4P",
+      "मोटार IM-1HP-4P",
+      "mtr IM-1HP-4P"
+    ],
+    "spec": {
+      "power_hp": 1,
+      "poles": 4,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-135",
+    "canonical_name": "Three phase motor 2 HP 2 pole",
+    "category": "motor",
+    "part_number": "IM-2HP-2P",
+    "aliases": [
+      "motor IM-2HP-2P",
+      "im 2hp 2p",
+      "मोटर IM-2HP-2P",
+      "मोटार IM-2HP-2P",
+      "mtr IM-2HP-2P"
+    ],
+    "spec": {
+      "power_hp": 2,
+      "poles": 2,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-136",
+    "canonical_name": "Three phase motor 2 HP 4 pole",
+    "category": "motor",
+    "part_number": "IM-2HP-4P",
+    "aliases": [
+      "motor IM-2HP-4P",
+      "im 2hp 4p",
+      "मोटर IM-2HP-4P",
+      "मोटार IM-2HP-4P",
+      "mtr IM-2HP-4P"
+    ],
+    "spec": {
+      "power_hp": 2,
+      "poles": 4,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-137",
+    "canonical_name": "Three phase motor 3 HP 2 pole",
+    "category": "motor",
+    "part_number": "IM-3HP-2P",
+    "aliases": [
+      "motor IM-3HP-2P",
+      "im 3hp 2p",
+      "मोटर IM-3HP-2P",
+      "मोटार IM-3HP-2P",
+      "mtr IM-3HP-2P"
+    ],
+    "spec": {
+      "power_hp": 3,
+      "poles": 2,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-138",
+    "canonical_name": "Three phase motor 3 HP 4 pole",
+    "category": "motor",
+    "part_number": "IM-3HP-4P",
+    "aliases": [
+      "motor IM-3HP-4P",
+      "im 3hp 4p",
+      "मोटर IM-3HP-4P",
+      "मोटार IM-3HP-4P",
+      "mtr IM-3HP-4P"
+    ],
+    "spec": {
+      "power_hp": 3,
+      "poles": 4,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-139",
+    "canonical_name": "Three phase motor 5 HP 2 pole",
+    "category": "motor",
+    "part_number": "IM-5HP-2P",
+    "aliases": [
+      "motor IM-5HP-2P",
+      "im 5hp 2p",
+      "मोटर IM-5HP-2P",
+      "मोटार IM-5HP-2P",
+      "mtr IM-5HP-2P"
+    ],
+    "spec": {
+      "power_hp": 5,
+      "poles": 2,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-140",
+    "canonical_name": "Three phase motor 5 HP 4 pole",
+    "category": "motor",
+    "part_number": "IM-5HP-4P",
+    "aliases": [
+      "motor IM-5HP-4P",
+      "im 5hp 4p",
+      "मोटर IM-5HP-4P",
+      "मोटार IM-5HP-4P",
+      "mtr IM-5HP-4P"
+    ],
+    "spec": {
+      "power_hp": 5,
+      "poles": 4,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-141",
+    "canonical_name": "Three phase motor 7.5 HP 2 pole",
+    "category": "motor",
+    "part_number": "IM-7.5HP-2P",
+    "aliases": [
+      "motor IM-7.5HP-2P",
+      "im 7.5hp 2p",
+      "मोटर IM-7.5HP-2P",
+      "मोटार IM-7.5HP-2P",
+      "mtr IM-7.5HP-2P"
+    ],
+    "spec": {
+      "power_hp": 7.5,
+      "poles": 2,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-142",
+    "canonical_name": "Three phase motor 7.5 HP 4 pole",
+    "category": "motor",
+    "part_number": "IM-7.5HP-4P",
+    "aliases": [
+      "motor IM-7.5HP-4P",
+      "im 7.5hp 4p",
+      "मोटर IM-7.5HP-4P",
+      "मोटार IM-7.5HP-4P",
+      "mtr IM-7.5HP-4P"
+    ],
+    "spec": {
+      "power_hp": 7.5,
+      "poles": 4,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-143",
+    "canonical_name": "Three phase motor 10 HP 2 pole",
+    "category": "motor",
+    "part_number": "IM-10HP-2P",
+    "aliases": [
+      "motor IM-10HP-2P",
+      "im 10hp 2p",
+      "मोटर IM-10HP-2P",
+      "मोटार IM-10HP-2P",
+      "mtr IM-10HP-2P"
+    ],
+    "spec": {
+      "power_hp": 10,
+      "poles": 2,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-144",
+    "canonical_name": "Three phase motor 10 HP 4 pole",
+    "category": "motor",
+    "part_number": "IM-10HP-4P",
+    "aliases": [
+      "motor IM-10HP-4P",
+      "im 10hp 4p",
+      "मोटर IM-10HP-4P",
+      "मोटार IM-10HP-4P",
+      "mtr IM-10HP-4P"
+    ],
+    "spec": {
+      "power_hp": 10,
+      "poles": 4,
+      "phase": 3
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-145",
+    "canonical_name": "Single phase motor 0.25 HP 2 pole",
+    "category": "motor",
+    "part_number": "SPM-0.25HP-2P",
+    "aliases": [
+      "motor SPM-0.25HP-2P",
+      "spm 0.25hp 2p",
+      "मोटर SPM-0.25HP-2P",
+      "मोटार SPM-0.25HP-2P",
+      "mtr SPM-0.25HP-2P"
+    ],
+    "spec": {
+      "power_hp": 0.25,
+      "poles": 2,
+      "phase": 1
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-146",
+    "canonical_name": "Single phase motor 0.5 HP 2 pole",
+    "category": "motor",
+    "part_number": "SPM-0.5HP-2P",
+    "aliases": [
+      "motor SPM-0.5HP-2P",
+      "spm 0.5hp 2p",
+      "मोटर SPM-0.5HP-2P",
+      "मोटार SPM-0.5HP-2P",
+      "mtr SPM-0.5HP-2P"
+    ],
+    "spec": {
+      "power_hp": 0.5,
+      "poles": 2,
+      "phase": 1
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-147",
+    "canonical_name": "Single phase motor 1 HP 2 pole",
+    "category": "motor",
+    "part_number": "SPM-1HP-2P",
+    "aliases": [
+      "motor SPM-1HP-2P",
+      "spm 1hp 2p",
+      "मोटर SPM-1HP-2P",
+      "मोटार SPM-1HP-2P",
+      "mtr SPM-1HP-2P"
+    ],
+    "spec": {
+      "power_hp": 1,
+      "poles": 2,
+      "phase": 1
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-148",
+    "canonical_name": "Single phase motor 2 HP 2 pole",
+    "category": "motor",
+    "part_number": "SPM-2HP-2P",
+    "aliases": [
+      "motor SPM-2HP-2P",
+      "spm 2hp 2p",
+      "मोटर SPM-2HP-2P",
+      "मोटार SPM-2HP-2P",
+      "mtr SPM-2HP-2P"
+    ],
+    "spec": {
+      "power_hp": 2,
+      "poles": 2,
+      "phase": 1
+    },
+    "unit": "nos",
+    "en_name": "motor"
+  },
+  {
+    "id": "P-149",
+    "canonical_name": "Servo motor 400 W",
+    "category": "motor",
+    "part_number": "SRV-400W",
+    "aliases": [
+      "servo motor SRV-400W",
+      "srv 400w",
+      "मोटर SRV-400W",
+      "मोटार SRV-400W",
+      "mtr SRV-400W"
+    ],
+    "spec": {
+      "power_w": 400
+    },
+    "unit": "nos",
+    "en_name": "servo motor"
+  },
+  {
+    "id": "P-150",
+    "canonical_name": "Servo motor 750 W",
+    "category": "motor",
+    "part_number": "SRV-750W",
+    "aliases": [
+      "servo motor SRV-750W",
+      "srv 750w",
+      "मोटर SRV-750W",
+      "मोटार SRV-750W",
+      "mtr SRV-750W"
+    ],
+    "spec": {
+      "power_w": 750
+    },
+    "unit": "nos",
+    "en_name": "servo motor"
+  },
+  {
+    "id": "P-151",
+    "canonical_name": "Helical gear reducer 1:10 frame 100",
+    "category": "gearbox",
+    "part_number": "GB-HX-100-1:10",
+    "aliases": [
+      "gearbox GB-HX-100-1:10",
+      "gb hx 100 1:10",
+      "गियरबॉक्स GB-HX-100-1:10",
+      "गिअरबॉक्स GB-HX-100-1:10",
+      "gbox GB-HX-100-1:10"
+    ],
+    "spec": {
+      "ratio": 10,
+      "frame_mm": 100
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-152",
+    "canonical_name": "Helical gear reducer 1:10 frame 150",
+    "category": "gearbox",
+    "part_number": "GB-HX-150-1:10",
+    "aliases": [
+      "gearbox GB-HX-150-1:10",
+      "gb hx 150 1:10",
+      "गियरबॉक्स GB-HX-150-1:10",
+      "गिअरबॉक्स GB-HX-150-1:10",
+      "gbox GB-HX-150-1:10"
+    ],
+    "spec": {
+      "ratio": 10,
+      "frame_mm": 150
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-153",
+    "canonical_name": "Helical gear reducer 1:20 frame 100",
+    "category": "gearbox",
+    "part_number": "GB-HX-100-1:20",
+    "aliases": [
+      "gearbox GB-HX-100-1:20",
+      "gb hx 100 1:20",
+      "गियरबॉक्स GB-HX-100-1:20",
+      "गिअरबॉक्स GB-HX-100-1:20",
+      "gbox GB-HX-100-1:20"
+    ],
+    "spec": {
+      "ratio": 20,
+      "frame_mm": 100
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-154",
+    "canonical_name": "Helical gear reducer 1:20 frame 150",
+    "category": "gearbox",
+    "part_number": "GB-HX-150-1:20",
+    "aliases": [
+      "gearbox GB-HX-150-1:20",
+      "gb hx 150 1:20",
+      "गियरबॉक्स GB-HX-150-1:20",
+      "गिअरबॉक्स GB-HX-150-1:20",
+      "gbox GB-HX-150-1:20"
+    ],
+    "spec": {
+      "ratio": 20,
+      "frame_mm": 150
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-155",
+    "canonical_name": "Helical gear reducer 1:40 frame 100",
+    "category": "gearbox",
+    "part_number": "GB-HX-100-1:40",
+    "aliases": [
+      "gearbox GB-HX-100-1:40",
+      "gb hx 100 1:40",
+      "गियरबॉक्स GB-HX-100-1:40",
+      "गिअरबॉक्स GB-HX-100-1:40",
+      "gbox GB-HX-100-1:40"
+    ],
+    "spec": {
+      "ratio": 40,
+      "frame_mm": 100
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-156",
+    "canonical_name": "Helical gear reducer 1:40 frame 150",
+    "category": "gearbox",
+    "part_number": "GB-HX-150-1:40",
+    "aliases": [
+      "gearbox GB-HX-150-1:40",
+      "gb hx 150 1:40",
+      "गियरबॉक्स GB-HX-150-1:40",
+      "गिअरबॉक्स GB-HX-150-1:40",
+      "gbox GB-HX-150-1:40"
+    ],
+    "spec": {
+      "ratio": 40,
+      "frame_mm": 150
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-157",
+    "canonical_name": "Helical gear reducer 1:60 frame 100",
+    "category": "gearbox",
+    "part_number": "GB-HX-100-1:60",
+    "aliases": [
+      "gearbox GB-HX-100-1:60",
+      "gb hx 100 1:60",
+      "गियरबॉक्स GB-HX-100-1:60",
+      "गिअरबॉक्स GB-HX-100-1:60",
+      "gbox GB-HX-100-1:60"
+    ],
+    "spec": {
+      "ratio": 60,
+      "frame_mm": 100
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-158",
+    "canonical_name": "Helical gear reducer 1:60 frame 150",
+    "category": "gearbox",
+    "part_number": "GB-HX-150-1:60",
+    "aliases": [
+      "gearbox GB-HX-150-1:60",
+      "gb hx 150 1:60",
+      "गियरबॉक्स GB-HX-150-1:60",
+      "गिअरबॉक्स GB-HX-150-1:60",
+      "gbox GB-HX-150-1:60"
+    ],
+    "spec": {
+      "ratio": 60,
+      "frame_mm": 150
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-159",
+    "canonical_name": "Worm gear reducer 1:10 frame 40",
+    "category": "gearbox",
+    "part_number": "GB-WM-40-1:10",
+    "aliases": [
+      "gearbox GB-WM-40-1:10",
+      "gb wm 40 1:10",
+      "गियरबॉक्स GB-WM-40-1:10",
+      "गिअरबॉक्स GB-WM-40-1:10",
+      "gbox GB-WM-40-1:10"
+    ],
+    "spec": {
+      "ratio": 10,
+      "frame_mm": 40
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-160",
+    "canonical_name": "Worm gear reducer 1:20 frame 40",
+    "category": "gearbox",
+    "part_number": "GB-WM-40-1:20",
+    "aliases": [
+      "gearbox GB-WM-40-1:20",
+      "gb wm 40 1:20",
+      "गियरबॉक्स GB-WM-40-1:20",
+      "गिअरबॉक्स GB-WM-40-1:20",
+      "gbox GB-WM-40-1:20"
+    ],
+    "spec": {
+      "ratio": 20,
+      "frame_mm": 40
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-161",
+    "canonical_name": "Worm gear reducer 1:30 frame 40",
+    "category": "gearbox",
+    "part_number": "GB-WM-40-1:30",
+    "aliases": [
+      "gearbox GB-WM-40-1:30",
+      "gb wm 40 1:30",
+      "गियरबॉक्स GB-WM-40-1:30",
+      "गिअरबॉक्स GB-WM-40-1:30",
+      "gbox GB-WM-40-1:30"
+    ],
+    "spec": {
+      "ratio": 30,
+      "frame_mm": 40
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-162",
+    "canonical_name": "Worm gear reducer 1:40 frame 40",
+    "category": "gearbox",
+    "part_number": "GB-WM-40-1:40",
+    "aliases": [
+      "gearbox GB-WM-40-1:40",
+      "gb wm 40 1:40",
+      "गियरबॉक्स GB-WM-40-1:40",
+      "गिअरबॉक्स GB-WM-40-1:40",
+      "gbox GB-WM-40-1:40"
+    ],
+    "spec": {
+      "ratio": 40,
+      "frame_mm": 40
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-163",
+    "canonical_name": "Worm gear reducer 1:60 frame 40",
+    "category": "gearbox",
+    "part_number": "GB-WM-40-1:60",
+    "aliases": [
+      "gearbox GB-WM-40-1:60",
+      "gb wm 40 1:60",
+      "गियरबॉक्स GB-WM-40-1:60",
+      "गिअरबॉक्स GB-WM-40-1:60",
+      "gbox GB-WM-40-1:60"
+    ],
+    "spec": {
+      "ratio": 60,
+      "frame_mm": 40
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-164",
+    "canonical_name": "Planetary gearbox 1:5",
+    "category": "gearbox",
+    "part_number": "GB-PL-1:5",
+    "aliases": [
+      "gearbox GB-PL-1:5",
+      "gb pl 1:5",
+      "गियरबॉक्स GB-PL-1:5",
+      "गिअरबॉक्स GB-PL-1:5",
+      "gbox GB-PL-1:5"
+    ],
+    "spec": {
+      "ratio": 5
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-165",
+    "canonical_name": "Planetary gearbox 1:10",
+    "category": "gearbox",
+    "part_number": "GB-PL-1:10",
+    "aliases": [
+      "gearbox GB-PL-1:10",
+      "gb pl 1:10",
+      "गियरबॉक्स GB-PL-1:10",
+      "गिअरबॉक्स GB-PL-1:10",
+      "gbox GB-PL-1:10"
+    ],
+    "spec": {
+      "ratio": 10
+    },
+    "unit": "nos",
+    "en_name": "gearbox"
+  },
+  {
+    "id": "P-166",
+    "canonical_name": "Oil seal TC 20 x 35 x 7",
+    "category": "seal",
+    "part_number": "TC-20X35X7",
+    "aliases": [
+      "oil seal TC-20X35X7",
+      "tc 20x35x7",
+      "सील TC-20X35X7",
+      "sl TC-20X35X7"
+    ],
+    "spec": {
+      "shaft_mm": 20,
+      "bore_mm": 35,
+      "width_mm": 7
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-167",
+    "canonical_name": "Oil seal TC 25 x 40 x 7",
+    "category": "seal",
+    "part_number": "TC-25X40X7",
+    "aliases": [
+      "oil seal TC-25X40X7",
+      "tc 25x40x7",
+      "सील TC-25X40X7",
+      "sl TC-25X40X7"
+    ],
+    "spec": {
+      "shaft_mm": 25,
+      "bore_mm": 40,
+      "width_mm": 7
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-168",
+    "canonical_name": "Oil seal TC 25 x 47 x 7",
+    "category": "seal",
+    "part_number": "TC-25X47X7",
+    "aliases": [
+      "oil seal TC-25X47X7",
+      "tc 25x47x7",
+      "सील TC-25X47X7",
+      "sl TC-25X47X7"
+    ],
+    "spec": {
+      "shaft_mm": 25,
+      "bore_mm": 47,
+      "width_mm": 7
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-169",
+    "canonical_name": "Oil seal TC 30 x 47 x 7",
+    "category": "seal",
+    "part_number": "TC-30X47X7",
+    "aliases": [
+      "oil seal TC-30X47X7",
+      "tc 30x47x7",
+      "सील TC-30X47X7",
+      "sl TC-30X47X7"
+    ],
+    "spec": {
+      "shaft_mm": 30,
+      "bore_mm": 47,
+      "width_mm": 7
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-170",
+    "canonical_name": "Oil seal TC 30 x 52 x 7",
+    "category": "seal",
+    "part_number": "TC-30X52X7",
+    "aliases": [
+      "oil seal TC-30X52X7",
+      "tc 30x52x7",
+      "सील TC-30X52X7",
+      "sl TC-30X52X7"
+    ],
+    "spec": {
+      "shaft_mm": 30,
+      "bore_mm": 52,
+      "width_mm": 7
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-171",
+    "canonical_name": "Oil seal TC 35 x 52 x 7",
+    "category": "seal",
+    "part_number": "TC-35X52X7",
+    "aliases": [
+      "oil seal TC-35X52X7",
+      "tc 35x52x7",
+      "सील TC-35X52X7",
+      "sl TC-35X52X7"
+    ],
+    "spec": {
+      "shaft_mm": 35,
+      "bore_mm": 52,
+      "width_mm": 7
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-172",
+    "canonical_name": "Oil seal TC 35 x 62 x 8",
+    "category": "seal",
+    "part_number": "TC-35X62X8",
+    "aliases": [
+      "oil seal TC-35X62X8",
+      "tc 35x62x8",
+      "सील TC-35X62X8",
+      "sl TC-35X62X8"
+    ],
+    "spec": {
+      "shaft_mm": 35,
+      "bore_mm": 62,
+      "width_mm": 8
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-173",
+    "canonical_name": "Oil seal TC 40 x 62 x 8",
+    "category": "seal",
+    "part_number": "TC-40X62X8",
+    "aliases": [
+      "oil seal TC-40X62X8",
+      "tc 40x62x8",
+      "सील TC-40X62X8",
+      "sl TC-40X62X8"
+    ],
+    "spec": {
+      "shaft_mm": 40,
+      "bore_mm": 62,
+      "width_mm": 8
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-174",
+    "canonical_name": "Oil seal TC 40 x 68 x 8",
+    "category": "seal",
+    "part_number": "TC-40X68X8",
+    "aliases": [
+      "oil seal TC-40X68X8",
+      "tc 40x68x8",
+      "सील TC-40X68X8",
+      "sl TC-40X68X8"
+    ],
+    "spec": {
+      "shaft_mm": 40,
+      "bore_mm": 68,
+      "width_mm": 8
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-175",
+    "canonical_name": "Oil seal TC 50 x 72 x 8",
+    "category": "seal",
+    "part_number": "TC-50X72X8",
+    "aliases": [
+      "oil seal TC-50X72X8",
+      "tc 50x72x8",
+      "सील TC-50X72X8",
+      "sl TC-50X72X8"
+    ],
+    "spec": {
+      "shaft_mm": 50,
+      "bore_mm": 72,
+      "width_mm": 8
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-176",
+    "canonical_name": "Oil seal TC 50 x 80 x 10",
+    "category": "seal",
+    "part_number": "TC-50X80X10",
+    "aliases": [
+      "oil seal TC-50X80X10",
+      "tc 50x80x10",
+      "सील TC-50X80X10",
+      "sl TC-50X80X10"
+    ],
+    "spec": {
+      "shaft_mm": 50,
+      "bore_mm": 80,
+      "width_mm": 10
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-177",
+    "canonical_name": "Oil seal TC 60 x 85 x 10",
+    "category": "seal",
+    "part_number": "TC-60X85X10",
+    "aliases": [
+      "oil seal TC-60X85X10",
+      "tc 60x85x10",
+      "सील TC-60X85X10",
+      "sl TC-60X85X10"
+    ],
+    "spec": {
+      "shaft_mm": 60,
+      "bore_mm": 85,
+      "width_mm": 10
+    },
+    "unit": "pcs",
+    "en_name": "oil seal"
+  },
+  {
+    "id": "P-178",
+    "canonical_name": "O-ring 25 x 2.5",
+    "category": "seal",
+    "part_number": "OR-25X2.5",
+    "aliases": [
+      "o-ring OR-25X2.5",
+      "or 25x2.5",
+      "सील OR-25X2.5",
+      "sl OR-25X2.5"
+    ],
+    "spec": {
+      "id_mm": 25,
+      "cs_mm": 2.5
+    },
+    "unit": "pcs",
+    "en_name": "o-ring"
+  },
+  {
+    "id": "P-179",
+    "canonical_name": "O-ring 30 x 3",
+    "category": "seal",
+    "part_number": "OR-30X3",
+    "aliases": [
+      "o-ring OR-30X3",
+      "or 30x3",
+      "सील OR-30X3",
+      "sl OR-30X3"
+    ],
+    "spec": {
+      "id_mm": 30,
+      "cs_mm": 3.0
+    },
+    "unit": "pcs",
+    "en_name": "o-ring"
+  },
+  {
+    "id": "P-180",
+    "canonical_name": "O-ring 40 x 3",
+    "category": "seal",
+    "part_number": "OR-40X3",
+    "aliases": [
+      "o-ring OR-40X3",
+      "or 40x3",
+      "सील OR-40X3",
+      "sl OR-40X3"
+    ],
+    "spec": {
+      "id_mm": 40,
+      "cs_mm": 3.0
+    },
+    "unit": "pcs",
+    "en_name": "o-ring"
+  },
+  {
+    "id": "P-181",
+    "canonical_name": "O-ring 50 x 3.5",
+    "category": "seal",
+    "part_number": "OR-50X3.5",
+    "aliases": [
+      "o-ring OR-50X3.5",
+      "or 50x3.5",
+      "सील OR-50X3.5",
+      "sl OR-50X3.5"
+    ],
+    "spec": {
+      "id_mm": 50,
+      "cs_mm": 3.5
+    },
+    "unit": "pcs",
+    "en_name": "o-ring"
+  },
+  {
+    "id": "P-182",
+    "canonical_name": "O-ring 60 x 4",
+    "category": "seal",
+    "part_number": "OR-60X4",
+    "aliases": [
+      "o-ring OR-60X4",
+      "or 60x4",
+      "सील OR-60X4",
+      "sl OR-60X4"
+    ],
+    "spec": {
+      "id_mm": 60,
+      "cs_mm": 4.0
+    },
+    "unit": "pcs",
+    "en_name": "o-ring"
+  },
+  {
+    "id": "P-183",
+    "canonical_name": "O-ring 80 x 5",
+    "category": "seal",
+    "part_number": "OR-80X5",
+    "aliases": [
+      "o-ring OR-80X5",
+      "or 80x5",
+      "सील OR-80X5",
+      "sl OR-80X5"
+    ],
+    "spec": {
+      "id_mm": 80,
+      "cs_mm": 5.0
+    },
+    "unit": "pcs",
+    "en_name": "o-ring"
+  },
+  {
+    "id": "P-184",
+    "canonical_name": "O-ring 100 x 5",
+    "category": "seal",
+    "part_number": "OR-100X5",
+    "aliases": [
+      "o-ring OR-100X5",
+      "or 100x5",
+      "सील OR-100X5",
+      "sl OR-100X5"
+    ],
+    "spec": {
+      "id_mm": 100,
+      "cs_mm": 5.0
+    },
+    "unit": "pcs",
+    "en_name": "o-ring"
+  },
+  {
+    "id": "P-185",
+    "canonical_name": "O-ring 20 x 2",
+    "category": "seal",
+    "part_number": "OR-20X2",
+    "aliases": [
+      "o-ring OR-20X2",
+      "or 20x2",
+      "सील OR-20X2",
+      "sl OR-20X2"
+    ],
+    "spec": {
+      "id_mm": 20,
+      "cs_mm": 2.0
+    },
+    "unit": "pcs",
+    "en_name": "o-ring"
+  },
+  {
+    "id": "P-186",
+    "canonical_name": "Mechanical seal 25 mm",
+    "category": "seal",
+    "part_number": "MS-25",
+    "aliases": [
+      "mechanical seal MS-25",
+      "ms 25",
+      "सील MS-25",
+      "sl MS-25"
+    ],
+    "spec": {
+      "shaft_mm": 25
+    },
+    "unit": "pcs",
+    "en_name": "mechanical seal"
+  },
+  {
+    "id": "P-187",
+    "canonical_name": "Mechanical seal 32 mm",
+    "category": "seal",
+    "part_number": "MS-32",
+    "aliases": [
+      "mechanical seal MS-32",
+      "ms 32",
+      "सील MS-32",
+      "sl MS-32"
+    ],
+    "spec": {
+      "shaft_mm": 32
+    },
+    "unit": "pcs",
+    "en_name": "mechanical seal"
+  },
+  {
+    "id": "P-188",
+    "canonical_name": "Mechanical seal 40 mm",
+    "category": "seal",
+    "part_number": "MS-40",
+    "aliases": [
+      "mechanical seal MS-40",
+      "ms 40",
+      "सील MS-40",
+      "sl MS-40"
+    ],
+    "spec": {
+      "shaft_mm": 40
+    },
+    "unit": "pcs",
+    "en_name": "mechanical seal"
+  },
+  {
+    "id": "P-189",
+    "canonical_name": "Mechanical seal 50 mm",
+    "category": "seal",
+    "part_number": "MS-50",
+    "aliases": [
+      "mechanical seal MS-50",
+      "ms 50",
+      "सील MS-50",
+      "sl MS-50"
+    ],
+    "spec": {
+      "shaft_mm": 50
+    },
+    "unit": "pcs",
+    "en_name": "mechanical seal"
+  },
+  {
+    "id": "P-190",
+    "canonical_name": "Lip seal kit 40 mm",
+    "category": "seal",
+    "part_number": "LSK-40",
+    "aliases": [
+      "lip seal kit LSK-40",
+      "lsk 40",
+      "सील LSK-40",
+      "sl LSK-40"
+    ],
+    "spec": {
+      "shaft_mm": 40
+    },
+    "unit": "pcs",
+    "en_name": "lip seal kit"
+  },
+  {
+    "id": "P-191",
+    "canonical_name": "Flexible coupling aluminium 25 mm",
+    "category": "other",
+    "part_number": "CPL-ALU-25",
+    "aliases": [
+      "flexible coupling CPL-ALU-25",
+      "cpl alu 25",
+      "स्पेयर CPL-ALU-25",
+      "स्पेअर CPL-ALU-25"
+    ],
+    "spec": {
+      "bore_mm": 25
+    },
+    "unit": "pcs",
+    "en_name": "flexible coupling"
+  },
+  {
+    "id": "P-192",
+    "canonical_name": "Jaw coupling 30 mm",
+    "category": "other",
+    "part_number": "CPL-JAW-30",
+    "aliases": [
+      "jaw coupling CPL-JAW-30",
+      "cpl jaw 30",
+      "स्पेयर CPL-JAW-30",
+      "स्पेअर CPL-JAW-30"
+    ],
+    "spec": {
+      "bore_mm": 30
+    },
+    "unit": "pcs",
+    "en_name": "jaw coupling"
+  },
+  {
+    "id": "P-193",
+    "canonical_name": "Fuse 10 A gG",
+    "category": "other",
+    "part_number": "FUSE-10A-GG",
+    "aliases": [
+      "fuse FUSE-10A-GG",
+      "fuse 10a gg",
+      "स्पेयर FUSE-10A-GG",
+      "स्पेअर FUSE-10A-GG"
+    ],
+    "spec": {
+      "rating_a": 10
+    },
+    "unit": "pcs",
+    "en_name": "fuse"
+  },
+  {
+    "id": "P-194",
+    "canonical_name": "Contactor 9 A 24 VDC coil",
+    "category": "other",
+    "part_number": "CONT-9A-24DC",
+    "aliases": [
+      "contactor CONT-9A-24DC",
+      "cont 9a 24dc",
+      "स्पेयर CONT-9A-24DC",
+      "स्पेअर CONT-9A-24DC"
+    ],
+    "spec": {
+      "rating_a": 9,
+      "coil_v": 24
+    },
+    "unit": "pcs",
+    "en_name": "contactor"
+  },
+  {
+    "id": "P-195",
+    "canonical_name": "Pressure gauge 0 to 10 bar",
+    "category": "other",
+    "part_number": "GAUGE-0-10BAR",
+    "aliases": [
+      "pressure gauge GAUGE-0-10BAR",
+      "gauge 0 10bar",
+      "स्पेयर GAUGE-0-10BAR",
+      "स्पेअर GAUGE-0-10BAR"
+    ],
+    "spec": {
+      "range_bar": 10
+    },
+    "unit": "pcs",
+    "en_name": "pressure gauge"
+  },
+  {
+    "id": "P-196",
+    "canonical_name": "Timer relay 24 VDC",
+    "category": "other",
+    "part_number": "TMR-RLY-24DC",
+    "aliases": [
+      "timer relay TMR-RLY-24DC",
+      "tmr rly 24dc",
+      "स्पेयर TMR-RLY-24DC",
+      "स्पेअर TMR-RLY-24DC"
+    ],
+    "spec": {
+      "coil_v": 24
+    },
+    "unit": "pcs",
+    "en_name": "timer relay"
+  },
+  {
+    "id": "P-197",
+    "canonical_name": "FRL unit G1/4",
+    "category": "other",
+    "part_number": "FRL-G1/4",
+    "aliases": [
+      "FRL unit FRL-G1/4",
+      "frl g1/4",
+      "स्पेयर FRL-G1/4",
+      "स्पेअर FRL-G1/4"
+    ],
+    "spec": {
+      "port": "G1/4"
+    },
+    "unit": "pcs",
+    "en_name": "FRL unit"
+  },
+  {
+    "id": "P-198",
+    "canonical_name": "Timing pulley HTD 8M 30 teeth",
+    "category": "other",
+    "part_number": "PULLEY-HTD-8M-30T",
+    "aliases": [
+      "timing pulley PULLEY-HTD-8M-30T",
+      "pulley htd 8m 30t",
+      "स्पेयर PULLEY-HTD-8M-30T",
+      "स्पेअर PULLEY-HTD-8M-30T"
+    ],
+    "spec": {
+      "teeth": 30
+    },
+    "unit": "pcs",
+    "en_name": "timing pulley"
+  },
+  {
+    "id": "P-199",
+    "canonical_name": "Roller chain 08B 1 m",
+    "category": "other",
+    "part_number": "CHAIN-08B-1M",
+    "aliases": [
+      "roller chain CHAIN-08B-1M",
+      "chain 08b 1m",
+      "स्पेयर CHAIN-08B-1M",
+      "स्पेअर CHAIN-08B-1M"
+    ],
+    "spec": {
+      "pitch": "08B",
+      "length_m": 1
+    },
+    "unit": "pcs",
+    "en_name": "roller chain"
+  },
+  {
+    "id": "P-200",
+    "canonical_name": "Thermal overload relay 4 A",
+    "category": "other",
+    "part_number": "OLR-4A",
+    "aliases": [
+      "overload relay OLR-4A",
+      "olr 4a",
+      "स्पेयर OLR-4A",
+      "स्पेअर OLR-4A"
+    ],
+    "spec": {
+      "range_a": 4
+    },
+    "unit": "pcs",
+    "en_name": "overload relay"
+  }
+]

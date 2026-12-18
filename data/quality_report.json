@@ -1,0 +1,83 @@
+{
+  "generated_by": "scripts/validate_data.py",
+  "inputs": {
+    "synthetic": [
+      "data/synthetic/edge_cases.json",
+      "data/synthetic/offers.json",
+      "data/synthetic/requests.json",
+      "data/synthetic/stock.json",
+      "data/synthetic/stock_truth.json",
+      "data/synthetic/telemetry.json",
+      "data/synthetic/world.json"
+    ],
+    "web": [
+      "web/data/clusters.json",
+      "web/data/factories.json",
+      "web/data/offers.json",
+      "web/data/parts.json",
+      "web/data/requests.json",
+      "web/data/suppliers.json"
+    ],
+    "models": "backend/src/models.py",
+    "offers_files_found": [
+      "data/synthetic/offers.json",
+      "web/data/offers.json"
+    ]
+  },
+  "summary": {
+    "checks_run": 7,
+    "hard_violations": 0,
+    "total_violations": 0,
+    "listed_violations": 0,
+    "violation_list_capped_at": 50,
+    "status": "pass"
+  },
+  "checks": {
+    "date_parse": {
+      "checked": 11368,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    },
+    "edge_case_expected": {
+      "checked": 90,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    },
+    "enum_values": {
+      "checked": 14532,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    },
+    "id_prefix": {
+      "checked": 4236,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    },
+    "id_uniqueness": {
+      "checked": 5738,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    },
+    "phone_masking": {
+      "checked": 65,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    },
+    "referential_integrity": {
+      "checked": 14054,
+      "violations": 0,
+      "hard": true,
+      "passed": true
+    }
+  },
+  "notes": [
+    "No offers file exists in data/synthetic or web/data; offer checks ran on 0 records."
+  ],
+  "violations": []
+}

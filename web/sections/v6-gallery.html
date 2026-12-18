@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu: v6-gallery section</title>
+</head>
+<body>
+<main>
+<!-- SpareSetu: spare-parts horizontal gallery (section v6).
+     Owner: visual agent. Include in a page with:
+       <link rel="stylesheet" href="v6-gallery.css">
+       <script type="module" src="v6-gallery.js"></script>
+     Vertical scroll drives a horizontal track (sticky, no timers). Below 720px or with
+     reduced motion the track becomes a plain horizontal scroller with scroll-snap. -->
+<link rel="stylesheet" href="v6-gallery.css">
+
+<!-- Shared SVG gradients and filters for the clay look. Off-screen, referenced by id. -->
+<svg class="vgal-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="vg-g-green" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#c4ffdf"/>
+      <stop offset="0.45" stop-color="#3ddc84"/>
+      <stop offset="1" stop-color="#11613a"/>
+    </radialGradient>
+    <radialGradient id="vg-g-steel" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#f2f6f9"/>
+      <stop offset="0.5" stop-color="#8d9bab"/>
+      <stop offset="1" stop-color="#354150"/>
+    </radialGradient>
+    <radialGradient id="vg-g-slate" cx="35%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#e4ebf1"/>
+      <stop offset="0.55" stop-color="#7f8e9e"/>
+      <stop offset="1" stop-color="#2b3642"/>
+    </radialGradient>
+    <radialGradient id="vg-g-amber" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#ffeabb"/>
+      <stop offset="0.5" stop-color="#ffb020"/>
+      <stop offset="1" stop-color="#8a5300"/>
+    </radialGradient>
+    <radialGradient id="vg-g-rubber" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#7a8089"/>
+      <stop offset="0.5" stop-color="#272b31"/>
+      <stop offset="1" stop-color="#050607"/>
+    </radialGradient>
+    <filter id="vg-f-soft" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+</svg>
+
+<section class="vgal" aria-labelledby="vgal-title" data-vgal>
+  <div class="vgal-scroller" data-vgal-scroller>
+    <div class="vgal-sticky" data-vgal-sticky>
+
+      <header class="vgal-head">
+        <p class="vgal-eyebrow">Spare parts catalogue</p>
+        <h2 class="vgal-title" id="vgal-title">The small parts that stop a line</h2>
+        <p class="vgal-lead">Scroll to browse. Each part is a category your team can source nearby.</p>
+      </header>
+
+      <div class="vgal-viewport" data-vgal-viewport>
+        <ol class="vgal-track" data-vgal-track>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n1">
+              <span class="vgal-index">01 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s1" focusable="false">
+                  <title id="vgal-s1">Bearing: clay drawing of a ball bearing</title>
+                  <ellipse cx="100" cy="178" rx="64" ry="9" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <circle cx="100" cy="100" r="72" fill="url(#vg-g-steel)"/>
+                    <circle cx="100" cy="100" r="60" fill="#161c23"/>
+                    <circle cx="100" cy="50" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="150" cy="100" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="100" cy="150" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="50" cy="100" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="135.4" cy="64.6" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="135.4" cy="135.4" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="64.6" cy="135.4" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="64.6" cy="64.6" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="100" cy="100" r="38" fill="url(#vg-g-steel)"/>
+                    <circle cx="100" cy="100" r="19" fill="#0b0f13"/>
+                  </g>
+                  <path d="M42 82 A 62 62 0 0 1 96 38" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Rotating</p>
+                <h3 class="vgal-name" id="vgal-n1">Bearing</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> conveyor rollers, motor shafts and gearbox input shafts. Example: 6205, 25 x 52 x 15 mm.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n2">
+              <span class="vgal-index">02 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s2" focusable="false">
+                  <title id="vgal-s2">Belt: clay drawing of a V-belt around two pulleys</title>
+                  <ellipse cx="100" cy="178" rx="70" ry="9" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <circle cx="58" cy="100" r="42" fill="url(#vg-g-steel)"/>
+                    <circle cx="142" cy="100" r="42" fill="url(#vg-g-steel)"/>
+                    <path d="M58 60 H142 A40 40 0 0 1 142 140 H58 A40 40 0 0 1 58 60 Z" fill="none" stroke="#14171b" stroke-width="22" stroke-linejoin="round"/>
+                    <path d="M58 60 H142 A40 40 0 0 1 142 140 H58 A40 40 0 0 1 58 60 Z" fill="none" stroke="#3a424c" stroke-width="3" stroke-dasharray="4 7"/>
+                    <circle cx="58" cy="100" r="11" fill="#161c23"/>
+                    <circle cx="142" cy="100" r="11" fill="#161c23"/>
+                  </g>
+                  <path d="M72 46 H128" stroke="#fff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Drive</p>
+                <h3 class="vgal-name" id="vgal-n2">Belt</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> fans, compressors and pumps. Check tension and cracks every shift.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n3">
+              <span class="vgal-index">03 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s3" focusable="false">
+                  <title id="vgal-s3">Sensor: clay drawing of an inductive proximity sensor</title>
+                  <ellipse cx="100" cy="178" rx="60" ry="9" fill="#000" opacity="0.5"/>
+                  <path d="M100 128 C100 162 126 160 150 170" fill="none" stroke="#14171b" stroke-width="9" stroke-linecap="round"/>
+                  <g filter="url(#vg-f-soft)">
+                    <rect x="78" y="26" width="44" height="42" rx="8" fill="url(#vg-g-steel)"/>
+                    <ellipse cx="100" cy="26" rx="22" ry="8" fill="#161c23"/>
+                    <rect x="52" y="60" width="96" height="72" rx="16" fill="url(#vg-g-slate)"/>
+                    <circle cx="66" cy="74" r="3.5" fill="#aab6c2"/>
+                    <circle cx="134" cy="74" r="3.5" fill="#aab6c2"/>
+                    <circle cx="66" cy="118" r="3.5" fill="#aab6c2"/>
+                    <circle cx="134" cy="118" r="3.5" fill="#aab6c2"/>
+                  </g>
+                  <circle cx="100" cy="96" r="11" fill="#3ddc84" opacity="0.35"/>
+                  <circle cx="100" cy="96" r="7" fill="url(#vg-g-green)"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Detection</p>
+                <h3 class="vgal-name" id="vgal-n3">Sensor</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> inductive proximity sensors on presses, CNC and conveyor end stops.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n4">
+              <span class="vgal-index">04 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s4" focusable="false">
+                  <title id="vgal-s4">Valve: clay drawing of a 1/2 inch ball valve</title>
+                  <ellipse cx="100" cy="178" rx="82" ry="9" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <rect x="18" y="92" width="164" height="18" rx="7" fill="url(#vg-g-steel)"/>
+                    <rect x="14" y="84" width="12" height="34" rx="4" fill="url(#vg-g-steel)"/>
+                    <rect x="174" y="84" width="12" height="34" rx="4" fill="url(#vg-g-steel)"/>
+                    <rect x="70" y="76" width="60" height="52" rx="14" fill="url(#vg-g-amber)"/>
+                    <rect x="93" y="42" width="14" height="40" rx="4" fill="url(#vg-g-steel)"/>
+                    <rect x="62" y="30" width="76" height="16" rx="8" fill="url(#vg-g-green)"/>
+                  </g>
+                  <path d="M78 36 H118" stroke="#fff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M80 112 H120" stroke="#fff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Flow control</p>
+                <h3 class="vgal-name" id="vgal-n4">Valve</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> isolating compressed air, water and steam lines during repairs.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n5">
+              <span class="vgal-index">05 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s5" focusable="false">
+                  <title id="vgal-s5">Motor: clay drawing of a three-phase induction motor</title>
+                  <ellipse cx="100" cy="178" rx="78" ry="9" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <rect x="26" y="70" width="118" height="62" rx="14" fill="url(#vg-g-slate)"/>
+                    <rect x="144" y="90" width="26" height="22" rx="4" fill="url(#vg-g-steel)"/>
+                    <rect x="168" y="78" width="9" height="46" rx="3" fill="url(#vg-g-steel)"/>
+                    <rect x="66" y="40" width="48" height="32" rx="7" fill="url(#vg-g-steel)"/>
+                    <rect x="44" y="132" width="16" height="12" rx="3" fill="#14171b"/>
+                    <rect x="114" y="132" width="16" height="12" rx="3" fill="#14171b"/>
+                  </g>
+                  <g fill="#2b3642" opacity="0.8">
+                    <rect x="42" y="78" width="5" height="46" rx="2"/>
+                    <rect x="56" y="78" width="5" height="46" rx="2"/>
+                    <rect x="70" y="78" width="5" height="46" rx="2"/>
+                    <rect x="84" y="78" width="5" height="46" rx="2"/>
+                    <rect x="98" y="78" width="5" height="46" rx="2"/>
+                    <rect x="112" y="78" width="5" height="46" rx="2"/>
+                  </g>
+                  <circle cx="78" cy="56" r="3" fill="#aab6c2"/>
+                  <circle cx="98" cy="56" r="3" fill="#aab6c2"/>
+                  <path d="M36 80 H128" stroke="#fff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Power</p>
+                <h3 class="vgal-name" id="vgal-n5">Motor</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> pumps, blowers, mixers and conveyors. Common ratings 0.75 to 22 kW.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n6">
+              <span class="vgal-index">06 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s6" focusable="false">
+                  <title id="vgal-s6">Gearbox: clay drawing of two meshing gears in a housing</title>
+                  <ellipse cx="100" cy="178" rx="82" ry="9" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <rect x="16" y="54" width="168" height="92" rx="20" fill="url(#vg-g-slate)"/>
+                    <circle cx="74" cy="100" r="34" fill="none" stroke="url(#vg-g-steel)" stroke-width="14" stroke-dasharray="7 7"/>
+                    <circle cx="74" cy="100" r="28" fill="url(#vg-g-steel)"/>
+                    <circle cx="74" cy="100" r="8" fill="#14171b"/>
+                    <circle cx="128" cy="100" r="28" fill="none" stroke="url(#vg-g-amber)" stroke-width="13" stroke-dasharray="6 6"/>
+                    <circle cx="128" cy="100" r="22" fill="url(#vg-g-amber)"/>
+                    <circle cx="128" cy="100" r="7" fill="#14171b"/>
+                  </g>
+                  <path d="M30 70 H90" stroke="#fff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Transmission</p>
+                <h3 class="vgal-name" id="vgal-n6">Gearbox</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> mixers, extruders and hoists. Steps speed down and raises torque.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n7">
+              <span class="vgal-index">07 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s7" focusable="false">
+                  <title id="vgal-s7">O-ring: clay drawing of a rubber O-ring</title>
+                  <ellipse cx="100" cy="178" rx="58" ry="8" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <circle cx="100" cy="100" r="52" fill="none" stroke="url(#vg-g-rubber)" stroke-width="32"/>
+                  </g>
+                  <path d="M68 68 A 50 50 0 0 1 100 50" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="100" cy="100" r="52" fill="none" stroke="#000" stroke-opacity="0.25" stroke-width="2"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Sealing</p>
+                <h3 class="vgal-name" id="vgal-n7">O-ring</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> sealing hydraulic cylinders, pumps and flanges. Replace on every teardown.</p>
+              </div>
+            </article>
+          </li>
+
+        </ol>
+      </div>
+
+      <nav class="vgal-controls" aria-label="Gallery navigation">
+        <button type="button" class="vgal-btn" data-vgal-prev aria-label="Previous part">&larr; Prev</button>
+        <div class="vgal-bar" role="progressbar" aria-label="Gallery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-vgal-bar>
+          <span class="vgal-bar-fill" data-vgal-fill></span>
+        </div>
+        <button type="button" class="vgal-btn" data-vgal-next aria-label="Next part">Next &rarr;</button>
+      </nav>
+
+    </div>
+  </div>
+</section>
+
+<script type="module" src="v6-gallery.js"></script>
+</main>
+</body>
+</html>

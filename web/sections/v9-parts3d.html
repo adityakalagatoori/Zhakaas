@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu: v9-parts3d section</title>
+</head>
+<body>
+<main>
+<!-- v9-parts3d: pinned, scroll-scrubbed 360-degree clay model of one spare part at a time.
+     Markup only. The host page loads the stylesheet and the module:
+       <link rel="stylesheet" href="sections/v9-parts3d.css">
+       <script type="module" src="sections/v9-parts3d.js"></script>
+     (paths are relative to web/, where the pages live). Data is synthetic demo data. -->
+<section class="v9-parts3d" id="v9-parts3d" aria-labelledby="v9-parts3d-title">
+  <header class="v9-parts3d__head">
+    <p class="v9-parts3d__eyebrow">Spare parts, shown physically</p>
+    <h2 class="v9-parts3d__title" id="v9-parts3d-title">Turn each part in your hand</h2>
+    <p class="v9-parts3d__lede">Scroll to turn one part through a full 360&deg;. Pick a part from the list to jump to it. Each card lists its bore, width and typical use.</p>
+  </header>
+
+  <div class="v9-parts3d__track" data-role="track">
+    <div class="v9-parts3d__sticky">
+      <nav class="v9-parts3d__list" data-role="list" aria-label="Spare parts">
+        <ul data-role="items"></ul>
+      </nav>
+
+      <div class="v9-parts3d__stage">
+        <div class="v9-parts3d__canvas" data-role="canvas"></div>
+        <div class="v9-parts3d__hud" data-role="turn-wrap">
+          <label class="v9-parts3d__hint" for="v9-parts3d-turn">Turn</label>
+          <input class="v9-parts3d__turn" id="v9-parts3d-turn" data-role="turn" type="range" min="0" max="360" step="1" value="0" aria-label="Part rotation in degrees">
+          <output class="v9-parts3d__angle" data-role="angle" for="v9-parts3d-turn">0&deg;</output>
+        </div>
+      </div>
+
+      <aside class="v9-parts3d__card" data-role="card" aria-live="polite"></aside>
+    </div>
+  </div>
+
+  <div class="v9-parts3d__select-wrap" data-role="select-wrap" hidden>
+    <label class="v9-parts3d__select-label" for="v9-parts3d-select">Choose a part</label>
+    <select class="v9-parts3d__select" id="v9-parts3d-select" data-role="select"></select>
+  </div>
+</section>
+</main>
+</body>
+</html>

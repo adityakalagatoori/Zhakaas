@@ -1,0 +1,126 @@
+/* Fast Reverse Auction panel. Uses theme tokens from web/theme.css with fallbacks. */
+
+.auction-root {
+  --au-bg: var(--surface, #0f150f);
+  --au-border: var(--border, #24352a);
+  --au-text: var(--text, #f1f5f1);
+  --au-muted: var(--muted, #a9b8a9);
+  --au-accent: var(--accent, #3ddc84);
+  --au-warn: var(--warn, #ffb020);
+  --au-danger: var(--danger, #ff7a7a);
+  color: var(--au-text);
+  background: var(--au-bg);
+  border: 1px solid var(--au-border);
+  border-radius: 14px;
+  padding: 16px;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.auction-root * { box-sizing: border-box; }
+
+.auction-head h3 { margin: 0 0 4px; font-size: 1.15rem; color: var(--au-accent); }
+.auction-sub, .auction-note, .auction-meta { color: var(--au-muted); margin: 0; font-size: 0.88rem; }
+.auction-note { margin: 10px 0; }
+
+.auction-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.auction-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--au-muted); }
+.auction-fields input {
+  background: #0a0f0a;
+  color: var(--au-text);
+  border: 1px solid var(--au-border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font: inherit;
+  min-width: 0;
+}
+.auction-fields input:focus-visible,
+.auction-btn:focus-visible {
+  outline: 2px solid var(--au-accent);
+  outline-offset: 2px;
+}
+
+.auction-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.auction-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--au-accent);
+  color: #04110a;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.auction-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(61, 220, 132, 0.25); }
+.auction-btn-ghost { background: transparent; color: var(--au-accent); border: 1px solid var(--au-accent); }
+
+.auction-status { min-height: 1.4em; margin: 10px 0 4px; font-weight: 500; }
+.auction-status[data-kind="ok"] { color: var(--au-accent); }
+.auction-status[data-kind="error"] { color: var(--au-danger); }
+
+.auction-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.auction-bid {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  grid-template-areas: "rank main score" "badge badge badge";
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px;
+  border: 1px solid var(--au-border);
+  border-radius: 12px;
+  background: #0b120b;
+  animation: au-rise 0.35s ease both;
+}
+.auction-bid.is-winner { border-color: var(--au-accent); box-shadow: 0 0 0 1px var(--au-accent) inset; }
+.auction-rank { grid-area: rank; font-weight: 700; color: var(--au-muted); }
+.auction-bid-main { grid-area: main; display: grid; gap: 4px; }
+.auction-score { grid-area: score; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--au-accent); }
+.auction-badge {
+  grid-area: badge;
+  justify-self: start;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(61, 220, 132, 0.15);
+  color: var(--au-accent);
+}
+.auction-bar { height: 6px; border-radius: 6px; background: #17241a; overflow: hidden; }
+.auction-bar-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--au-accent), #9cf5c6);
+  transition: width 0.6s ease;
+}
+.auction-empty { color: var(--au-muted); padding: 12px; border: 1px dashed var(--au-border); border-radius: 12px; }
+.auction-result {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 176, 32, 0.08);
+  color: var(--au-warn);
+}
+.auction-result[hidden] { display: none; }
+
+@keyframes au-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 420px) {
+  .auction-bid { grid-template-columns: 36px 1fr; grid-template-areas: "rank main" "score score" "badge badge"; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auction-root *, .auction-root *::before, .auction-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

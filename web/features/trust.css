@@ -1,0 +1,230 @@
+/* Supplier Trust Score widget. Scoped under .trust-root so it does not leak into the rest of the app. */
+
+.trust-root {
+  --trust-ink: #1d2a24;
+  --trust-muted: #5d6b64;
+  --trust-surface: #ffffff;
+  --trust-line: #e3e9e5;
+  --trust-low: #c2410c;
+  --trust-medium: #b45309;
+  --trust-high: #15803d;
+  --trust-accent: #0f766e;
+  font-family: inherit;
+  color: var(--trust-ink);
+}
+
+.trust-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.trust-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--trust-line);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--trust-surface);
+}
+
+.trust-input:focus-visible,
+.trust-submit:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--trust-accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.trust-submit {
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--trust-accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trust-submit:hover {
+  filter: brightness(1.08);
+}
+
+.trust-card {
+  background: var(--trust-surface);
+  border: 1px solid var(--trust-line);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 30px -18px rgba(15, 118, 110, 0.35);
+  animation: trust-rise 360ms ease-out both;
+}
+
+.trust-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.trust-ring {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex: 0 0 auto;
+}
+
+.trust-ring-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.trust-ring-track {
+  fill: none;
+  stroke: var(--trust-line);
+}
+
+.trust-ring-arc {
+  fill: none;
+  stroke: var(--trust-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trust-ring-score {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trust-meta {
+  min-width: 0;
+}
+
+.trust-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.trust-id {
+  margin: 0.15rem 0 0.5rem;
+  color: var(--trust-muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.trust-band {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.trust-band-level {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.trust-band-low { color: var(--trust-low); }
+.trust-band-medium { color: var(--trust-medium); }
+.trust-band-high { color: var(--trust-high); }
+.trust-band-range,
+.trust-band-samples {
+  color: var(--trust-muted);
+}
+
+.trust-reasons {
+  margin: 1rem 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.trust-reason {
+  color: var(--trust-ink);
+  line-height: 1.45;
+}
+
+.trust-bars {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.trust-bar-row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr 3rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.trust-bar-label {
+  color: var(--trust-muted);
+}
+
+.trust-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--trust-line);
+  overflow: hidden;
+}
+
+.trust-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--trust-accent), #34d399);
+  transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trust-bar-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.trust-foot {
+  margin: 1rem 0 0;
+  color: var(--trust-muted);
+  font-size: 0.78rem;
+}
+
+.trust-message {
+  margin: 0.5rem 0;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: var(--trust-surface);
+  border: 1px dashed var(--trust-line);
+  color: var(--trust-muted);
+}
+
+.trust-message-warn { color: var(--trust-medium); }
+.trust-message-error { color: var(--trust-low); }
+
+@keyframes trust-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-card,
+  .trust-ring-arc,
+  .trust-bar-fill {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .trust-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .trust-bar-row {
+    grid-template-columns: 7rem 1fr 2.6rem;
+  }
+}

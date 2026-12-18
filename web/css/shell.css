@@ -1,0 +1,313 @@
+/* SpareSetu app shell: header, navigation, offline banner, route region, toasts.
+   Tokens match CONTRACT.md section 8 and theme.css. Prefixed --ss- to avoid clashes. */
+
+:root {
+  --ss-bg: #000000;
+  --ss-surface: #0f150f;
+  --ss-border: #24352a;
+  --ss-text: #f1f5f1;
+  --ss-muted: #a9b8a9;
+  --ss-accent: #3ddc84;
+  --ss-warn: #ffb020;
+  --ss-danger: #ff7a7a;
+  --ss-gutter: 16px;
+  --ss-header-h: 64px;
+  --ss-bottom-h: 68px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--ss-bg);
+  color: var(--ss-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keyboard: skip link appears on first Tab */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--ss-accent);
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ss-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--ss-header-h);
+  padding: 0 var(--ss-gutter);
+  background: rgba(0, 0, 0, 0.92);
+  border-bottom: 1px solid var(--ss-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ss-text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  border-radius: 8px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: var(--ss-accent);
+}
+
+.brand-word span {
+  color: var(--ss-accent);
+}
+
+/* ---------- Navigation (top bar on desktop, bottom bar on phones) ---------- */
+
+.primary-nav ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.primary-nav a {
+  display: block;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ss-muted);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.primary-nav a:hover {
+  color: var(--ss-text);
+  border-color: var(--ss-border);
+}
+
+.primary-nav a.is-active,
+.primary-nav a[aria-current="page"] {
+  color: #000;
+  background: var(--ss-accent);
+  border-color: var(--ss-accent);
+}
+
+/* ---------- Offline banner ---------- */
+
+.offline-banner {
+  padding: 8px var(--ss-gutter);
+  background: #2a1f05;
+  border-bottom: 1px solid #5a4210;
+  color: var(--ss-warn);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Route region ---------- */
+
+.route-view {
+  max-width: 1200px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 24px var(--ss-gutter) 48px;
+}
+
+.route-view:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.route-loading {
+  color: var(--ss-muted);
+  padding: 32px 0;
+}
+
+.route-error {
+  max-width: 560px;
+  margin: 48px auto;
+  padding: 24px;
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 14px;
+}
+
+.route-error h1 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+.route-error p {
+  margin: 0;
+  color: var(--ss-muted);
+}
+
+.route-error a {
+  color: var(--ss-accent);
+}
+
+/* ---------- Toasts ---------- */
+
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(420px, calc(100% - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--ss-surface);
+  color: var(--ss-text);
+  border: 1px solid var(--ss-border);
+  border-left: 4px solid var(--toast-color, var(--ss-accent));
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.toast--success { --toast-color: var(--ss-accent); }
+.toast--info { --toast-color: var(--ss-muted); }
+.toast--warn { --toast-color: var(--ss-warn); }
+.toast--error { --toast-color: var(--ss-danger); }
+
+.toast-message {
+  flex: 1;
+  font-size: 0.95rem;
+}
+
+.toast-close {
+  flex: none;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--ss-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toast-close:hover {
+  color: var(--ss-text);
+}
+
+/* ---------- Phones (under 640px): nav becomes a fixed bottom bar ---------- */
+
+@media (max-width: 639px) {
+  .site-header {
+    justify-content: center;
+  }
+
+  .primary-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: rgba(0, 0, 0, 0.96);
+    border-top: 1px solid var(--ss-border);
+  }
+
+  .primary-nav ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .primary-nav a {
+    padding: 8px 2px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .route-view {
+    padding-bottom: calc(var(--ss-bottom-h) + 24px);
+  }
+
+  .toast-region {
+    bottom: calc(var(--ss-bottom-h) + 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .primary-nav a {
+    transition: none;
+  }
+}

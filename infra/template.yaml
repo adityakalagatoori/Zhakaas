@@ -1,0 +1,621 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  SpareSetu. Finds spare parts held by nearby factories, dealers and repair shops
+  to cut production-line downtime. Serverless: HTTP API, one Lambda running the
+  FastAPI app through Mangum, DynamoDB single table, SQS stock-import queue with a
+  dead-letter queue, Step Functions hold window, Cognito logins, static S3 front end.
+
+# BUILD NOTE: scripts/deploy.sh runs `sam build` from this template. backend/requirements.txt
+# must include mangum. The Lambda package root is backend/, so handlers are src.<module>.<fn>.
+#
+# SECURITY: no account IDs, emails or secrets in this file. AlertEmail is supplied at deploy
+# time (scripts/deploy.sh reads it from the ALERT_EMAIL environment variable).
+#
+# FRONT END: the site bucket is private (all public access blocked). It is CloudFront-ready:
+# use an origin access control (OAC) policy when a distribution is added. No CloudFront
+# resource is created here.
+#
+# API AUTH: the HTTP API is public for read endpoints. Write routes (see ProtectedRoutes)
+# require a Cognito access token. Group checks (factory, supplier, ops) happen in the app
+# using the cognito:groups claim.
+
+Parameters:
+  Stage:
+    Type: String
+    Default: dev
+    AllowedPattern: "^[a-z0-9-]{1,16}$"
+    ConstraintDescription: lowercase letters, digits and hyphens, 1 to 16 characters
+    Description: Deployment stage name. Used in resource names and tags.
+
+  AlertEmail:
+    Type: String
+    AllowedPattern: "^[^@\\s]+@[^@\\s]+$"
+    ConstraintDescription: must be an email address
+    Description: >
+      Address for alarm notifications and AWS Budgets alerts. Required at deploy time.
+      Never hardcode an address in this template.
+
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 5
+    MinValue: 1
+    MaxValue: 1000
+    Description: Monthly cost budget in USD. Budgets sends alerts only; it does not stop spending.
+
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: "http://localhost:8000,http://127.0.0.1:8000"
+    Description: >
+      Browser origins allowed to call the API (CORS), comma-separated, no trailing slash.
+      Add the web front-end origin after it is known.
+
+  HoldMaxSeconds:
+    Type: Number
+    Default: 7200
+    MinValue: 60
+    MaxValue: 86400
+    Description: Longest hold window a supplier can reserve a part for (seconds). Enforced by the Step Functions timeout.
+
+Resources:
+  # ---------------------------------------------------------------------------
+  # Data: single DynamoDB table. Keys: PK, SK, pattern "{collection}#{id}".
+  # ---------------------------------------------------------------------------
+  SpareSetuTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub "sparesetu-${Stage}"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+      Tags:
+        - Key: app
+          Value: sparesetu
+        - Key: stage
+          Value: !Ref Stage
+
+  # ---------------------------------------------------------------------------
+  # Stock import intake: a message per import batch. Failed messages retry 5 times,
+  # then move to the dead-letter queue, where the DLQ alarm fires.
+  # ---------------------------------------------------------------------------
+  StockImportDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "sparesetu-stock-import-dlq-${Stage}"
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+      Tags:
+        - Key: app
+          Value: sparesetu
+        - Key: stage
+          Value: !Ref Stage
+
+  StockImportQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "sparesetu-stock-import-${Stage}"
+      # Must be at least the consumer's timeout (60 s) so a slow batch is not redelivered early.
+      VisibilityTimeout: 120
+      MessageRetentionPeriod: 345600
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt StockImportDeadLetterQueue.Arn
+        maxReceiveCount: 5
+      Tags:
+        - Key: app
+          Value: sparesetu
+        - Key: stage
+          Value: !Ref Stage
+
+  # ---------------------------------------------------------------------------
+  # Hold window: a request held for a supplier waits in Step Functions (Wait state with
+  # SecondsPath, no polling loop). The execution timeout caps the total wait.
+  # ---------------------------------------------------------------------------
+  HoldStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: !Sub "sparesetu-hold-${Stage}"
+      Type: STANDARD
+      Tracing:
+        Enabled: true
+      Definition:
+        Comment: Hold a part for a supplier for hold_seconds, then mark the hold expired.
+        StartAt: HoldWindow
+        TimeoutSeconds: 86400
+        States:
+          HoldWindow:
+            Type: Wait
+            SecondsPath: "$.hold_seconds"
+            Next: ReleaseHold
+          ReleaseHold:
+            Type: Pass
+            Parameters:
+              request_id.$: "$.request_id"
+              hold_status: expired
+            End: true
+
+  # ---------------------------------------------------------------------------
+  # HTTP API (API Gateway v2). CORS allows only the listed origins.
+  # ---------------------------------------------------------------------------
+  SpareSetuApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      # Default ($default) stage, no stage prefix in paths: Mangum then sees /api/v1/... as-is.
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 20
+        ThrottlingBurstLimit: 40
+      Auth:
+        Authorizers:
+          CognitoJwt:
+            IdentitySource: "$request.header.Authorization"
+            JwtConfiguration:
+              issuer: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}"
+              audience:
+                - !Ref UserPoolClient
+      CorsConfiguration:
+        AllowOrigins: !Ref AllowedOrigins
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+          - Idempotency-Key
+        MaxAge: 300
+
+  # ---------------------------------------------------------------------------
+  # API Lambda: FastAPI app (src/api.py) behind Mangum (src/lambda_handler.py: handler).
+  # Public routes are handled by a catch-all. Write routes use the Cognito authorizer.
+  # Route precedence: the more specific protected routes win over the catch-all.
+  # ---------------------------------------------------------------------------
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "sparesetu-api-${Stage}"
+      CodeUri: ../backend
+      Handler: src.lambda_handler.handler
+      Runtime: python3.12
+      MemorySize: 512
+      Timeout: 15
+      Tracing: Active
+      Environment:
+        Variables:
+          STAGE: !Ref Stage
+          STORE_BACKEND: dynamo
+          DYNAMO_TABLE: !Ref SpareSetuTable
+          STOCK_IMPORT_QUEUE_URL: !Ref StockImportQueue
+          HOLD_STATE_MACHINE_ARN: !Ref HoldStateMachine
+          HOLD_MAX_SECONDS: !Ref HoldMaxSeconds
+          USER_POOL_ID: !Ref UserPool
+          ALERT_TOPIC_ARN: !Ref AlertTopic
+          LOG_LEVEL: INFO
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SpareSetuTable
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt StockImportQueue.QueueName
+        - Statement:
+            - Effect: Allow
+              Action:
+                - states:StartExecution
+              Resource: !Ref HoldStateMachine
+      Events:
+        PublicApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SpareSetuApi
+            Method: GET
+            Path: /api/v1/{proxy+}
+        PublicApiPost:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SpareSetuApi
+            Method: POST
+            Path: /api/v1/parts/match
+        CreateRequest:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SpareSetuApi
+            Method: POST
+            Path: /api/v1/requests
+            Auth:
+              Authorizer: CognitoJwt
+        TransitionRequest:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SpareSetuApi
+            Method: POST
+            Path: /api/v1/requests/{id}/transition
+            Auth:
+              Authorizer: CognitoJwt
+        AddStock:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SpareSetuApi
+            Method: POST
+            Path: /api/v1/stock
+            Auth:
+              Authorizer: CognitoJwt
+        ImportStock:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SpareSetuApi
+            Method: POST
+            Path: /api/v1/stock/import
+            Auth:
+              Authorizer: CognitoJwt
+
+  # ---------------------------------------------------------------------------
+  # Stock import consumer: reads the intake queue, reports per-message failures.
+  # ---------------------------------------------------------------------------
+  StockImportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "sparesetu-stock-import-${Stage}"
+      CodeUri: ../backend
+      Handler: src.lambda_handler.stock_import_handler
+      Runtime: python3.12
+      MemorySize: 512
+      Timeout: 60
+      Tracing: Active
+      Environment:
+        Variables:
+          STAGE: !Ref Stage
+          STORE_BACKEND: dynamo
+          DYNAMO_TABLE: !Ref SpareSetuTable
+          LOG_LEVEL: INFO
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SpareSetuTable
+        - SQSPollerPolicy:
+            QueueName: !GetAtt StockImportQueue.QueueName
+      Events:
+        StockImport:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt StockImportQueue.Arn
+            BatchSize: 10
+            FunctionResponseTypes:
+              - ReportBatchItemFailures
+
+  # ---------------------------------------------------------------------------
+  # Static front end: private S3 bucket, all public access blocked, CloudFront-ready (OAC).
+  # ---------------------------------------------------------------------------
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      VersioningConfiguration:
+        Status: Enabled
+      Tags:
+        - Key: app
+          Value: sparesetu
+        - Key: stage
+          Value: !Ref Stage
+
+  # ---------------------------------------------------------------------------
+  # Cognito: factory, supplier and ops logins. Groups are assigned by ops.
+  # ---------------------------------------------------------------------------
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub "sparesetu-${Stage}"
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: false
+      DeletionProtection: ACTIVE
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 10
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+          RequireUppercase: true
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      UserPoolTags:
+        app: sparesetu
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: sparesetu-web
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+      AccessTokenValidity: 1
+      IdTokenValidity: 1
+      RefreshTokenValidity: 7
+      TokenValidityUnits:
+        AccessToken: hours
+        IdToken: hours
+        RefreshToken: days
+
+  FactoryGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref UserPool
+      GroupName: factory
+      Description: Factory maintenance and procurement users (buyers)
+      Precedence: 3
+
+  SupplierGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref UserPool
+      GroupName: supplier
+      Description: Suppliers, dealers and repair shops (sellers)
+      Precedence: 2
+
+  OpsGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      UserPoolId: !Ref UserPool
+      GroupName: ops
+      Description: SpareSetu operations team
+      Precedence: 1
+
+  # ---------------------------------------------------------------------------
+  # Alerts: one SNS topic for alarms and budgets. The subscriber confirms the email AWS sends.
+  # ---------------------------------------------------------------------------
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: SpareSetu alerts
+      Tags:
+        - Key: app
+          Value: sparesetu
+        - Key: stage
+          Value: !Ref Stage
+
+  AlertEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref AlertTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+
+  # 1. API 5xx rate: more than 5% of requests fail with a 5xx, for 2 of 3 periods.
+  #    Ignored below 20 requests per period, so a quiet service does not page anyone.
+  Api5xxRateAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "sparesetu-${Stage}-api-5xx-rate"
+      AlarmDescription: More than 5% of API requests returned 5xx.
+      EvaluationPeriods: 3
+      DatapointsToAlarm: 2
+      ComparisonOperator: GreaterThanThreshold
+      Threshold: 0.05
+      TreatMissingData: notBreaching
+      Metrics:
+        - Id: errors
+          MetricStat:
+            Metric:
+              Namespace: AWS/ApiGateway
+              MetricName: 5xx
+              Dimensions:
+                - Name: ApiId
+                  Value: !Ref SpareSetuApi
+            Period: 300
+            Stat: Sum
+          ReturnData: false
+        - Id: requests
+          MetricStat:
+            Metric:
+              Namespace: AWS/ApiGateway
+              MetricName: Count
+              Dimensions:
+                - Name: ApiId
+                  Value: !Ref SpareSetuApi
+            Period: 300
+            Stat: Sum
+          ReturnData: false
+        - Id: rate
+          Expression: "IF(requests >= 20, errors / requests, 0)"
+          Label: API 5xx rate
+          ReturnData: true
+      AlarmActions:
+        - !Ref AlertTopic
+
+  # 2. Lambda errors: any error in the API or stock-import function within 5 minutes.
+  LambdaErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "sparesetu-${Stage}-lambda-errors"
+      AlarmDescription: The API or stock-import Lambda raised an error.
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      Metrics:
+        - Id: apiErrors
+          MetricStat:
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Errors
+              Dimensions:
+                - Name: FunctionName
+                  Value: !Ref ApiFunction
+            Period: 300
+            Stat: Sum
+          ReturnData: false
+        - Id: importErrors
+          MetricStat:
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Errors
+              Dimensions:
+                - Name: FunctionName
+                  Value: !Ref StockImportFunction
+            Period: 300
+            Stat: Sum
+          ReturnData: false
+        - Id: errors
+          Expression: "apiErrors + importErrors"
+          Label: Lambda errors
+          ReturnData: true
+      AlarmActions:
+        - !Ref AlertTopic
+
+  # 3. Dead-letter queue depth: any stock import message that failed all retries.
+  DeadLetterDepthAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "sparesetu-${Stage}-stock-dlq-depth"
+      AlarmDescription: A stock import message failed all retries and is in the dead-letter queue.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt StockImportDeadLetterQueue.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertTopic
+
+  # ---------------------------------------------------------------------------
+  # Dashboard: API traffic and errors, Lambda health, stock import queue, hold workflow.
+  # ---------------------------------------------------------------------------
+  Dashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub "sparesetu-${Stage}"
+      DashboardBody: !Sub |
+        {"widgets": [
+          {"type": "metric", "x": 0, "y": 0, "width": 12, "height": 6, "properties": {
+            "title": "API requests and errors", "region": "${AWS::Region}", "stat": "Sum", "period": 300,
+            "metrics": [["AWS/ApiGateway", "Count", "ApiId", "${SpareSetuApi}", {"label": "requests"}],
+                        ["AWS/ApiGateway", "4xx", "ApiId", "${SpareSetuApi}", {"label": "4xx"}],
+                        ["AWS/ApiGateway", "5xx", "ApiId", "${SpareSetuApi}", {"label": "5xx"}]]}},
+          {"type": "metric", "x": 12, "y": 0, "width": 12, "height": 6, "properties": {
+            "title": "API latency (ms)", "region": "${AWS::Region}", "period": 300,
+            "metrics": [["AWS/ApiGateway", "Latency", "ApiId", "${SpareSetuApi}", {"stat": "p50", "label": "p50"}],
+                        ["AWS/ApiGateway", "Latency", "ApiId", "${SpareSetuApi}", {"stat": "p95", "label": "p95"}]]}},
+          {"type": "metric", "x": 0, "y": 6, "width": 12, "height": 6, "properties": {
+            "title": "Lambda invocations and errors", "region": "${AWS::Region}", "stat": "Sum", "period": 300,
+            "metrics": [["AWS/Lambda", "Invocations", "FunctionName", "${ApiFunction}", {"label": "api invocations"}],
+                        ["AWS/Lambda", "Errors", "FunctionName", "${ApiFunction}", {"label": "api errors"}],
+                        ["AWS/Lambda", "Invocations", "FunctionName", "${StockImportFunction}", {"label": "import invocations"}],
+                        ["AWS/Lambda", "Errors", "FunctionName", "${StockImportFunction}", {"label": "import errors"}]]}},
+          {"type": "metric", "x": 12, "y": 6, "width": 12, "height": 6, "properties": {
+            "title": "API Lambda duration (ms)", "region": "${AWS::Region}", "period": 300,
+            "metrics": [["AWS/Lambda", "Duration", "FunctionName", "${ApiFunction}", {"stat": "p50", "label": "p50"}],
+                        ["AWS/Lambda", "Duration", "FunctionName", "${ApiFunction}", {"stat": "p95", "label": "p95"}]]}},
+          {"type": "metric", "x": 0, "y": 12, "width": 12, "height": 6, "properties": {
+            "title": "Stock import queue depth", "region": "${AWS::Region}", "stat": "Maximum", "period": 300,
+            "metrics": [["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "${StockImportQueue.QueueName}", {"label": "queued"}],
+                        ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "${StockImportDeadLetterQueue.QueueName}", {"label": "dead letters"}]]}},
+          {"type": "metric", "x": 12, "y": 12, "width": 12, "height": 6, "properties": {
+            "title": "Hold workflow executions", "region": "${AWS::Region}", "stat": "Sum", "period": 300,
+            "metrics": [["AWS/States", "ExecutionsStarted", "StateMachineArn", "${HoldStateMachine.Arn}", {"label": "started"}],
+                        ["AWS/States", "ExecutionsSucceeded", "StateMachineArn", "${HoldStateMachine.Arn}", {"label": "succeeded"}],
+                        ["AWS/States", "ExecutionsFailed", "StateMachineArn", "${HoldStateMachine.Arn}", {"label": "failed"}]]}}
+        ]}
+
+  # ---------------------------------------------------------------------------
+  # Cost guard: monthly budget with email alerts at 80% actual and 100% forecast.
+  # Budgets sends alerts only; it does not stop spending.
+  # ---------------------------------------------------------------------------
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub "sparesetu-${Stage}-monthly"
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref MonthlyBudgetUsd
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+        - Notification:
+            NotificationType: FORECASTED
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/sparesetu-api-${Stage}"
+      RetentionInDays: 30
+
+  StockImportLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/sparesetu-stock-import-${Stage}"
+      RetentionInDays: 30
+
+Outputs:
+  ApiUrl:
+    Description: Base URL of the HTTP API (no trailing slash). Routes start with /api/v1.
+    Value: !Sub "https://${SpareSetuApi}.execute-api.${AWS::Region}.amazonaws.com"
+  UserPoolId:
+    Description: Cognito user pool for factory, supplier and ops logins
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Description: Cognito app client for the web front end (no secret)
+    Value: !Ref UserPoolClient
+  SiteBucketName:
+    Description: Private S3 bucket for the static front end
+    Value: !Ref SiteBucket
+  TableName:
+    Description: DynamoDB single table
+    Value: !Ref SpareSetuTable
+  StockImportQueueUrl:
+    Description: SQS queue for stock imports
+    Value: !Ref StockImportQueue
+  HoldStateMachineArn:
+    Description: Step Functions hold-window state machine
+    Value: !Ref HoldStateMachine
+  DashboardName:
+    Description: CloudWatch dashboard
+    Value: !Ref Dashboard

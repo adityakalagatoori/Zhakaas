@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu · Factory</title>
+</head>
+<body>
+<!-- View fragment for #/factory, taken from web/factory.html. Styles from index.html shell (theme.css) are already loaded. -->
+<main id="factory-root">
+  <style>
+    #factory-root { max-width: 960px; margin: 0 auto; padding: 16px; box-sizing: border-box; }
+    #factory-root [hidden] { display: none !important; }
+    #factory-root #factory-header h1 { margin: 0 0 4px; }
+    #factory-root #factory-header p { margin: 0; }
+    #factory-root #factory-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    #factory-root #request-form { display: grid; gap: 16px; }
+    #factory-root #request-form > div,
+    #factory-root #request-form > fieldset { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+    #factory-root label, #factory-root legend { font-weight: 600; }
+    #factory-root input, #factory-root select { width: 100%; box-sizing: border-box; min-height: 44px; }
+    #factory-root #urgency-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    #factory-root #urgency-group [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+    #factory-root #part-suggestions { list-style: none; margin: 0; padding: 0; border: 1px solid #24352a; border-radius: 8px; max-height: 280px; overflow-y: auto; }
+    #factory-root #part-suggestions li { padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; }
+    #factory-root #part-suggestions li[aria-selected="true"] { background: #16241a; }
+    #factory-root #downtime-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    #factory-root #history-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
+    #factory-root #history-controls > div { display: grid; gap: 4px; min-width: 160px; }
+    #factory-root #lookup-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 12px; }
+    #factory-root #lookup-form > div { display: grid; gap: 4px; flex: 1 1 200px; }
+    #factory-root #stepper { margin: 16px 0; }
+    #factory-root #tracker-status { margin: 8px 0; }
+    #factory-root #tracker-body > * + * { margin-top: 12px; }
+    #factory-root #tracker-body .table-wrap { margin-top: 8px; }
+    #factory-root #cancel-btn { margin-top: 16px; }
+    #factory-root .muted-note { color: #a9b8a9; font-size: 0.9em; }
+  </style>
+
+  <header id="factory-header">
+    <h1>Factory portal <span lang="hi">[फैक्ट्री पोर्टल]</span></h1>
+    <p>Find a missing spare part nearby and cut line downtime. <span lang="hi">[पास में पार्ट खोजें और बंद लाइन चालू करें]</span></p>
+  </header>
+
+  <p id="offline-banner" class="alert alert-warning" role="status" data-tone="warn" hidden></p>
+
+  <section id="factory-picker" class="card" aria-labelledby="factory-picker-title">
+    <h2 id="factory-picker-title">Your factory <span lang="hi">[आपकी फैक्ट्री]</span></h2>
+    <div>
+      <label for="factory-select">Factory [फैक्ट्री]</label>
+      <select id="factory-select"></select>
+    </div>
+    <p id="factory-meta" class="muted-note"></p>
+    <p id="factory-error" class="alert alert-warning" role="alert" hidden></p>
+  </section>
+
+  <nav id="factory-tabs" aria-label="Factory portal sections">
+    <button type="button" class="btn" data-tab="request" aria-pressed="true" aria-controls="panel-request">New request [नया अनुरोध]</button>
+    <button type="button" class="btn" data-tab="tracker" aria-pressed="false" aria-controls="panel-tracker">Track request [अनुरोध देखें]</button>
+    <button type="button" class="btn" data-tab="history" aria-pressed="false" aria-controls="panel-history">History [इतिहास]</button>
+  </nav>
+
+  <!-- Screen 1: line-down request form -->
+  <section id="panel-request" class="card" aria-labelledby="request-title">
+    <h2 id="request-title">Line-down request <span lang="hi">[लाइन बंद होने का अनुरोध]</span></h2>
+    <p>Tell us the part and how many you need. Nearby stock is ranked by distance, time and score. <span lang="hi">[पास का स्टॉक दूरी, समय और स्कोर से क्रम में दिखेगा]</span></p>
+
+    <form id="request-form" novalidate>
+      <div>
+        <label for="part-search">Part name or number <span lang="hi">[पार्ट का नाम या नंबर]</span></label>
+        <input id="part-search" type="text" role="combobox" autocomplete="off" spellcheck="false"
+               aria-autocomplete="list" aria-expanded="false" aria-controls="part-suggestions"
+               aria-describedby="part-help part-error" placeholder="e.g. bearing 6205, बेयरिंग, belt">
+        <small id="part-help" class="muted-note">Type at least 2 letters and pick a match. Hindi, Marathi and English names all work. <span lang="hi">[कम से कम 2 अक्षर लिखें]</span></small>
+        <ul id="part-suggestions" role="listbox" aria-label="Part suggestions [पार्ट सुझाव]" hidden></ul>
+        <p id="part-selected" aria-live="polite"><small class="muted-note">No part chosen yet. [अभी कोई पार्ट नहीं चुना गया]</small></p>
+        <p id="part-error" class="alert alert-danger" role="alert" hidden></p>
+      </div>
+
+      <div>
+        <label for="qty">Quantity needed <span lang="hi">[कितने चाहिए]</span></label>
+        <input id="qty" type="number" inputmode="numeric" min="1" max="10000" step="1" aria-describedby="qty-error">
+        <p id="qty-error" class="alert alert-danger" role="alert" hidden></p>
+      </div>
+
+      <fieldset>
+        <legend>Urgency <span lang="hi">[कितनी जल्दी]</span></legend>
+        <div id="urgency-group" role="group" aria-describedby="urgency-error">
+          <button type="button" class="btn" data-urgency="line_down" aria-pressed="true">Line down [लाइन बंद]</button>
+          <button type="button" class="btn" data-urgency="critical" aria-pressed="false">Critical [गंभीर]</button>
+          <button type="button" class="btn" data-urgency="planned" aria-pressed="false">Planned [योजनाबद्ध]</button>
+        </div>
+        <p id="urgency-error" class="alert alert-danger" role="alert" hidden></p>
+      </fieldset>
+
+      <div>
+        <label for="stopped-at">Line stopped at <span lang="hi">[लाइन कब बंद हुई]</span></label>
+        <input id="stopped-at" type="datetime-local" aria-describedby="stopped-error">
+        <p id="stopped-error" class="alert alert-danger" role="alert" hidden></p>
+      </div>
+
+      <div id="downtime-kpis" aria-live="off">
+        <div class="kpi">
+          <span class="kpi-label">Time down [बंद रहने का समय]</span>
+          <strong id="kpi-elapsed" class="kpi-value">—</strong>
+        </div>
+        <div class="kpi kpi-danger">
+          <span class="kpi-label">Cost so far [अब तक नुकसान]</span>
+          <strong id="kpi-cost" class="kpi-value">—</strong>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Cost per hour [प्रति घंटा नुकसान]</span>
+          <strong id="kpi-rate" class="kpi-value">—</strong>
+        </div>
+      </div>
+      <p class="muted-note">Cost is an estimate from your factory's downtime rate. <span lang="hi">[यह अनुमान है, फैक्ट्री की दर से]</span></p>
+
+      <p id="submit-alert" class="alert alert-danger" role="status" hidden></p>
+      <div>
+        <button id="submit-btn" type="submit" class="btn btn-primary">Raise request [अनुरोध भेजें]</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Screen 2: live request tracker -->
+  <section id="panel-tracker" class="card" aria-labelledby="tracker-title" hidden>
+    <h2 id="tracker-title">Live tracker <span lang="hi">[लाइव ट्रैकर]</span></h2>
+
+    <form id="lookup-form" novalidate>
+      <div>
+        <label for="lookup-id">Request ID <span lang="hi">[अनुरोध नंबर]</span></label>
+        <input id="lookup-id" type="text" autocomplete="off" placeholder="R-000123">
+      </div>
+      <button type="submit" class="btn">Load [खोलें]</button>
+    </form>
+
+    <p id="tracker-alert" class="alert alert-danger" role="status" hidden></p>
+    <div id="tracker-skeleton" class="skeleton skeleton-card" aria-hidden="true" hidden></div>
+
+    <div id="tracker-empty" class="empty-state">
+      <p id="tracker-empty-text" class="empty-state-text">No request selected yet. Raise one or open one from History. <span lang="hi">[कोई अनुरोध नहीं चुना गया]</span></p>
+    </div>
+
+    <div id="tracker-body" hidden>
+      <p id="tracker-meta"></p>
+      <p id="tracker-status" aria-live="polite"></p>
+      <p id="tracker-note" class="alert" role="status" hidden></p>
+      <p id="hold-timer" class="alert alert-warning" role="status" hidden></p>
+
+      <ol id="stepper" class="stepper" aria-label="Request progress [अनुरोध की प्रगति]"></ol>
+
+      <h3>Ranked offers <span lang="hi">[रैंक वाले प्रस्ताव]</span></h3>
+      <div id="offers-empty" class="empty-state" hidden></div>
+      <div id="offers-wrap" class="table-wrap">
+        <table id="offers-table" class="table">
+          <thead>
+            <tr>
+              <th scope="col">Rank [रैंक]</th>
+              <th scope="col">Supplier [आपूर्तिकर्ता]</th>
+              <th scope="col">Distance [दूरी]</th>
+              <th scope="col">ETA [समय]</th>
+              <th scope="col">Qty [मात्रा]</th>
+              <th scope="col">Price [कीमत]</th>
+              <th scope="col">Score [स्कोर]</th>
+              <th scope="col">State [स्थिति]</th>
+            </tr>
+          </thead>
+          <tbody id="offers-body"></tbody>
+        </table>
+      </div>
+
+      <button id="cancel-btn" type="button" class="btn btn-danger">Cancel request [अनुरोध रद्द करें]</button>
+    </div>
+  </section>
+
+  <!-- Screen 3: history -->
+  <section id="panel-history" class="card" aria-labelledby="history-title" hidden>
+    <h2 id="history-title">Request history <span lang="hi">[अनुरोधों का इतिहास]</span></h2>
+
+    <div id="history-controls">
+      <div>
+        <label for="status-filter">Status [स्थिति]</label>
+        <select id="status-filter"><option value="all">All [सभी]</option></select>
+      </div>
+      <div>
+        <label for="sort-order">Sort by time [समय के अनुसार]</label>
+        <select id="sort-order">
+          <option value="newest">Newest first [नया पहले]</option>
+          <option value="oldest">Oldest first [पुराना पहले]</option>
+        </select>
+      </div>
+    </div>
+
+    <p id="history-alert" class="alert alert-warning" role="status" hidden></p>
+    <div id="history-skeleton" class="skeleton skeleton-card" aria-hidden="true" hidden></div>
+
+    <div id="history-empty" class="empty-state" hidden>
+      <p id="history-empty-text" class="empty-state-text"></p>
+      <button id="history-clear" type="button" class="btn" hidden>Clear filter [फ़िल्टर हटाएं]</button>
+    </div>
+
+    <div id="history-wrap" class="table-wrap" hidden>
+      <table id="history-table" class="table">
+        <thead>
+          <tr>
+            <th scope="col">Request [अनुरोध]</th>
+            <th scope="col">Part [पार्ट]</th>
+            <th scope="col">Qty [मात्रा]</th>
+            <th scope="col">Urgency [तात्कालिकता]</th>
+            <th scope="col">Status [स्थिति]</th>
+            <th scope="col">Created [बनाया]</th>
+            <th scope="col">Updated [बदला]</th>
+            <th scope="col">Action [कार्रवाई]</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

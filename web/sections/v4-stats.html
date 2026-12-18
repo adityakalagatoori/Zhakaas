@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu: v4-stats section</title>
+</head>
+<body>
+<main>
+<!--
+  SpareSetu v4 stats band. Owner: visual agent (v4-stats).
+  Fragment, not a full page. Include with:
+    <link rel="stylesheet" href="sections/v4-stats.css">
+    <script src="sections/v4-stats.js" defer></script>
+  Numbers come from web/data/requests.json, factories.json, suppliers.json, clusters.json.
+  The text inside each counter is the fixed fallback shown until data loads or if JS is off.
+  Counting uses scroll.js (data-count-to, data-suffix, Indian grouping).
+-->
+<section class="v4-stats" aria-labelledby="v4-stats-title" data-v4-stats>
+  <header class="v4-stats__head" data-reveal="up">
+    <p class="v4-stats__eyebrow">Live from the SpareSetu network</p>
+    <h2 class="v4-stats__title" id="v4-stats-title">Every hour a line stays down costs real money. Here is what we moved.</h2>
+  </header>
+
+  <div class="v4-stats__grid" data-reveal-stagger>
+    <article class="v4-stats__tile" data-stat="factories">
+      <span class="v4-stats__label">Factories served</span>
+      <span class="v4-stats__num" data-count-target="factories"
+            data-fallback="1240" data-suffix="+">1,240+</span>
+      <span class="v4-stats__note">Plants that sent at least one request</span>
+    </article>
+
+    <article class="v4-stats__tile" data-stat="parts">
+      <span class="v4-stats__label">Parts matched</span>
+      <span class="v4-stats__num" data-count-target="parts"
+            data-fallback="18450" data-suffix="+">18,450+</span>
+      <span class="v4-stats__note">Requests matched to a verified part</span>
+    </article>
+
+    <article class="v4-stats__tile" data-stat="hours">
+      <span class="v4-stats__label">Avg hours to delivery</span>
+      <span class="v4-stats__num" data-count-target="hours"
+            data-fallback="14.2" data-decimals="1" data-suffix=" hrs">14.2 hrs</span>
+      <span class="v4-stats__note">From request to delivered</span>
+    </article>
+
+    <article class="v4-stats__tile" data-stat="downtime">
+      <span class="v4-stats__label">Downtime hours avoided</span>
+      <span class="v4-stats__num" data-count-target="downtime"
+            data-fallback="62400" data-suffix=" hrs">62,400 hrs</span>
+      <span class="v4-stats__note">Line-down hours saved by fast sourcing</span>
+    </article>
+
+    <article class="v4-stats__tile" data-stat="suppliers">
+      <span class="v4-stats__label">Suppliers onboarded</span>
+      <span class="v4-stats__num" data-count-target="suppliers"
+            data-fallback="380" data-suffix="+">380+</span>
+      <span class="v4-stats__note">Verified spares and dispatch partners</span>
+    </article>
+
+    <article class="v4-stats__tile" data-stat="districts">
+      <span class="v4-stats__label">Districts covered</span>
+      <span class="v4-stats__num" data-count-target="districts"
+            data-fallback="27" data-suffix="">27</span>
+      <span class="v4-stats__note">Industrial clusters on the network</span>
+    </article>
+  </div>
+</section>
+</main>
+</body>
+</html>

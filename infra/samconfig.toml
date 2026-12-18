@@ -1,0 +1,43 @@
+version = 0.1
+
+# Run from the repo root:
+#   ALERT_EMAIL=you@example.com scripts/deploy.sh [dev|prod]
+# Each environment section is complete: SAM does not inherit values from [default] into [dev] or [prod].
+# No account IDs, emails or secrets here. Stage and AlertEmail are passed at deploy time by scripts/deploy.sh.
+# Region: Mumbai (ap-south-1), closest to the factory clusters.
+
+[default.build.parameters]
+cached = true
+parallel = true
+
+[default.validate.parameters]
+lint = true
+
+[dev.build.parameters]
+cached = true
+parallel = true
+
+[dev.deploy.parameters]
+stack_name = "sparesetu-dev"
+template_file = "infra/template.yaml"
+region = "ap-south-1"
+resolve_s3 = true
+capabilities = "CAPABILITY_IAM"
+fail_on_empty_changeset = false
+disable_rollback = false
+tags = "app=sparesetu stage=dev"
+
+[prod.build.parameters]
+cached = true
+parallel = true
+
+[prod.deploy.parameters]
+stack_name = "sparesetu-prod"
+template_file = "infra/template.yaml"
+region = "ap-south-1"
+resolve_s3 = true
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true
+fail_on_empty_changeset = false
+disable_rollback = false
+tags = "app=sparesetu stage=prod"

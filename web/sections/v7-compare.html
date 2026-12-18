@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu: v7-compare section</title>
+</head>
+<body>
+<main>
+<!--
+  SpareSetu v7 section: Before and After comparison (owner: visual agent V7).
+  Drop-in fragment. Include in any page:
+    <link rel="stylesheet" href="sections/v7-compare.css">
+    <script src="sections/v7-compare.js" defer></script>
+  Mount point: any element with data-v7-compare. The JS auto-initialises it.
+  Dynamically inserted? Call window.SpareSetuV7Compare.init(element).
+-->
+<section class="v7c" data-v7-compare aria-labelledby="v7c-title">
+  <header class="v7c-head">
+    <p class="v7c-kicker">Before and after (पहले और बाद में)</p>
+    <h2 id="v7c-title" class="v7c-title">One small part, two very different days (एक छोटे पुर्ज़े से दो अलग दिन)</h2>
+    <p class="v7c-sub">Drag the divider to see the same breakdown handled the old way and the SpareSetu way. (डिवाइडर खींचकर देखें कि पुराना तरीका और SpareSetu तरीका कैसे अलग है।)</p>
+  </header>
+
+  <div class="v7c-stage" data-v7c-stage>
+
+    <!-- BEFORE panel (full width, sits underneath) -->
+    <div class="v7c-panel v7c-before" data-v7c-panel="before">
+      <span class="v7c-tag v7c-tag-before">Before (पहले)</span>
+      <svg class="v7c-art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="v7c-b-belt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b3a897"/>
+            <stop offset="1" stop-color="#6f6559"/>
+          </linearGradient>
+          <linearGradient id="v7c-b-body" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b9ad9c"/>
+            <stop offset="1" stop-color="#7a6f62"/>
+          </linearGradient>
+          <radialGradient id="v7c-b-stop" cx="0.35" cy="0.3" r="0.8">
+            <stop offset="0" stop-color="#ffb3ae"/>
+            <stop offset="0.5" stop-color="#e0605a"/>
+            <stop offset="1" stop-color="#8e2d29"/>
+          </radialGradient>
+          <linearGradient id="v7c-b-paper" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbf7ee"/>
+            <stop offset="1" stop-color="#e4dccb"/>
+          </linearGradient>
+          <filter id="v7c-b-soft" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+          </filter>
+        </defs>
+        <!-- backdrop clay tile -->
+        <rect x="8" y="8" width="384" height="244" rx="34" fill="#15191a"/>
+        <!-- stopped conveyor -->
+        <rect x="30" y="178" width="340" height="36" rx="18" fill="url(#v7c-b-belt)" filter="url(#v7c-b-soft)"/>
+        <circle cx="52" cy="196" r="9" fill="#554d43"/>
+        <circle cx="348" cy="196" r="9" fill="#554d43"/>
+        <path d="M70 186h260M70 206h260" stroke="#8d8273" stroke-width="3" stroke-dasharray="10 8" opacity="0.6"/>
+        <!-- machine body -->
+        <rect x="150" y="84" width="122" height="96" rx="26" fill="url(#v7c-b-body)" filter="url(#v7c-b-soft)"/>
+        <rect x="162" y="96" width="98" height="18" rx="9" fill="#ffffff" opacity="0.14"/>
+        <!-- red stop lamp -->
+        <circle cx="211" cy="66" r="15" fill="url(#v7c-b-stop)" filter="url(#v7c-b-soft)"/>
+        <ellipse cx="205" cy="60" rx="5" ry="3" fill="#fff" opacity="0.7"/>
+        <!-- stuck gear -->
+        <circle cx="94" cy="132" r="28" fill="#877b6c" filter="url(#v7c-b-soft)"/>
+        <circle cx="94" cy="132" r="28" fill="none" stroke="#5d5349" stroke-width="7" stroke-dasharray="6 7"/>
+        <circle cx="94" cy="132" r="11" fill="#4c4339"/>
+        <!-- X on the bearing -->
+        <path d="M84 122l20 20M104 122l-20 20" stroke="#e0605a" stroke-width="5" stroke-linecap="round"/>
+        <!-- paper ledger -->
+        <rect x="282" y="34" width="92" height="124" rx="12" fill="url(#v7c-b-paper)" filter="url(#v7c-b-soft)" transform="rotate(-4 328 96)"/>
+        <path d="M296 62h64M296 78h64M296 94h50M296 110h58M296 126h40" stroke="#b7ab98" stroke-width="3" stroke-linecap="round" transform="rotate(-4 328 96)"/>
+        <rect x="292" y="40" width="72" height="10" rx="5" fill="#c9bea9" transform="rotate(-4 328 96)"/>
+        <!-- red "3 DAYS" stamp -->
+        <g transform="rotate(-14 326 118)">
+          <rect x="290" y="106" width="76" height="26" rx="6" fill="none" stroke="#e0605a" stroke-width="3"/>
+          <text x="328" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="800" fill="#e0605a">3 DAYS</text>
+        </g>
+        <!-- phone with ringing waves -->
+        <rect x="40" y="46" width="52" height="84" rx="14" fill="#8a7e6f" filter="url(#v7c-b-soft)"/>
+        <rect x="48" y="58" width="36" height="52" rx="6" fill="#2b2a26"/>
+        <path d="M30 70q-8 12 0 24M18 62q-14 20 0 40" fill="none" stroke="#e0605a" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+      </svg>
+      <ul class="v7c-facts">
+        <li><span class="v7c-dot v7c-dot-bad" aria-hidden="true"></span>Line stopped 3 days (3 दिन तक लाइन बंद)</li>
+        <li><span class="v7c-dot v7c-dot-bad" aria-hidden="true"></span>Paper ledger, searched by hand (कागज़ के रजिस्टर से हाथ से खोज)</li>
+        <li><span class="v7c-dot v7c-dot-bad" aria-hidden="true"></span>Phone calls to many dealers (कई डीलरों को फ़ोन कॉल)</li>
+      </ul>
+    </div>
+
+    <!-- AFTER panel (clipped by --v7c-pos from the left edge) -->
+    <div class="v7c-panel v7c-after" data-v7c-panel="after">
+      <span class="v7c-tag v7c-tag-after">After (बाद में)</span>
+      <svg class="v7c-art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="v7c-a-belt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5ff0a6"/>
+            <stop offset="1" stop-color="#1c9a5b"/>
+          </linearGradient>
+          <linearGradient id="v7c-a-body" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7ff5b8"/>
+            <stop offset="1" stop-color="#1f8f57"/>
+          </linearGradient>
+          <radialGradient id="v7c-a-lamp" cx="0.35" cy="0.3" r="0.8">
+            <stop offset="0" stop-color="#e9fff3"/>
+            <stop offset="0.5" stop-color="#3ddc84"/>
+            <stop offset="1" stop-color="#17703f"/>
+          </radialGradient>
+          <linearGradient id="v7c-a-van" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fbfff9"/>
+            <stop offset="1" stop-color="#cfe9d8"/>
+          </linearGradient>
+          <radialGradient id="v7c-a-bearing" cx="0.4" cy="0.35" r="0.8">
+            <stop offset="0" stop-color="#e8f7ff"/>
+            <stop offset="1" stop-color="#7d93a6"/>
+          </radialGradient>
+          <filter id="v7c-a-soft" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+          </filter>
+        </defs>
+        <!-- backdrop clay tile -->
+        <rect x="8" y="8" width="384" height="244" rx="34" fill="#0b1a10"/>
+        <!-- running conveyor with direction chevrons -->
+        <rect x="30" y="178" width="340" height="36" rx="18" fill="url(#v7c-a-belt)" filter="url(#v7c-a-soft)"/>
+        <circle cx="52" cy="196" r="9" fill="#11532f"/>
+        <circle cx="348" cy="196" r="9" fill="#11532f"/>
+        <path d="M120 196l10-8v16zM200 196l10-8v16zM280 196l10-8v16z" fill="#e9fff3" opacity="0.8"/>
+        <!-- machine with green lamp -->
+        <rect x="150" y="84" width="122" height="96" rx="26" fill="url(#v7c-a-body)" filter="url(#v7c-a-soft)"/>
+        <rect x="162" y="96" width="98" height="18" rx="9" fill="#ffffff" opacity="0.18"/>
+        <circle cx="211" cy="66" r="15" fill="url(#v7c-a-lamp)" filter="url(#v7c-a-soft)"/>
+        <ellipse cx="205" cy="60" rx="5" ry="3" fill="#fff" opacity="0.8"/>
+        <!-- new bearing (clay donut) -->
+        <circle cx="94" cy="128" r="26" fill="url(#v7c-a-bearing)" filter="url(#v7c-a-soft)"/>
+        <circle cx="94" cy="128" r="10" fill="#0b1a10"/>
+        <circle cx="94" cy="128" r="16" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3"/>
+        <!-- phone with digital request card -->
+        <rect x="40" y="46" width="52" height="84" rx="14" fill="#3ddc84" filter="url(#v7c-a-soft)"/>
+        <rect x="48" y="58" width="36" height="52" rx="6" fill="#0d2416"/>
+        <rect x="53" y="66" width="26" height="6" rx="3" fill="#3ddc84"/>
+        <rect x="53" y="78" width="26" height="6" rx="3" fill="#2a6e48"/>
+        <circle cx="66" cy="98" r="8" fill="#3ddc84"/>
+        <path d="M62 98l3 3 5-6" fill="none" stroke="#052a14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- delivery van -->
+        <g filter="url(#v7c-a-soft)">
+          <rect x="284" y="112" width="84" height="46" rx="12" fill="url(#v7c-a-van)"/>
+          <path d="M368 124h14q8 0 10 8v18h-24z" fill="#dff5e8"/>
+          <rect x="374" y="128" width="12" height="10" rx="3" fill="#2b7a4f"/>
+          <rect x="292" y="122" width="48" height="14" rx="6" fill="#3ddc84"/>
+          <circle cx="302" cy="162" r="10" fill="#0d2416"/>
+          <circle cx="362" cy="162" r="10" fill="#0d2416"/>
+          <circle cx="302" cy="162" r="4" fill="#9fb8a8"/>
+          <circle cx="362" cy="162" r="4" fill="#9fb8a8"/>
+        </g>
+        <!-- 40 min badge -->
+        <g transform="translate(286 44)">
+          <rect width="86" height="40" rx="20" fill="#ffb020" filter="url(#v7c-a-soft)"/>
+          <text x="43" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#2a1d00">40 min</text>
+        </g>
+      </svg>
+      <ul class="v7c-facts">
+        <li><span class="v7c-dot v7c-dot-good" aria-hidden="true"></span>Matched in 40 minutes (40 मिनट में मिला)</li>
+        <li><span class="v7c-dot v7c-dot-good" aria-hidden="true"></span>Digital request in one tap (एक टैप में डिजिटल अनुरोध)</li>
+        <li><span class="v7c-dot v7c-dot-good" aria-hidden="true"></span>Delivered same day (उसी दिन डिलीवरी)</li>
+      </ul>
+    </div>
+
+    <!-- Divider: role slider, pointer and keyboard -->
+    <div class="v7c-divider" data-v7c-divider role="slider" tabindex="0"
+         aria-label="Compare before and after (पहले और बाद की तुलना करें)"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+         aria-valuetext="50% after shown">
+      <span class="v7c-knob" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+          <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <p class="v7c-hint">Drag, tap, or focus the handle and use the arrow keys, Home and End. (खींचें, टैप करें, या हैंडल पर फ़ोकस करके ← → दबाएँ।)</p>
+</section>
+</main>
+</body>
+</html>

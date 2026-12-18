@@ -1,0 +1,238 @@
+/* ==========================================================================
+   SpareSetu scroll motion layer. Owner: D9. Pairs with web/js/scroll.js.
+   Uses theme tokens from web/theme.css only. Mobile first, no horizontal scroll.
+
+   COMPONENT INDEX
+     1. Safety          no horizontal scroll, html.js-scroll gate
+     2. Progress bar    .scroll-progress
+     3. Reveal          [data-reveal], stagger via JS
+     4. Parallax        .parallax (transform only)
+     5. Pin story       .pin-story, .pin-stage, .pin-step
+     6. Counters        [data-count-to]
+     7. Tilt            .tilt
+     8. Tablet and up   wider pin stage and reveal distance
+     9. Reduced motion  everything static, content fully visible
+
+   Hiding rules only apply when JS has added html.js-scroll, so content stays
+   visible if the script fails.
+   Note: reveal and pin use the individual `translate` and `scale` properties so
+   they compose with `transform`, which parallax and tilt use.
+   ========================================================================== */
+
+/* ---------- 1. Safety ---------- */
+@supports (overflow: clip) {
+  body { overflow-x: clip; }
+}
+
+/* ---------- 2. Progress bar ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  max-width: 100vw;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(61, 220, 132, 0.6);
+  z-index: var(--z-toast);
+  pointer-events: none;
+}
+
+/* ---------- 3. Reveal ---------- */
+[data-reveal] {
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    translate var(--dur-slow) var(--ease),
+    scale var(--dur-slow) var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-scroll [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  translate: 0 20px;
+  scale: 1;
+}
+.js-scroll [data-reveal="left"]:not(.is-revealed) {
+  translate: -20px 0;
+}
+.js-scroll [data-reveal="right"]:not(.is-revealed) {
+  translate: 20px 0;
+}
+.js-scroll [data-reveal="scale"]:not(.is-revealed) {
+  translate: 0 0;
+  scale: 0.94;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  translate: none;
+  scale: none;
+}
+
+/* ---------- 4. Parallax ---------- */
+.parallax {
+  will-change: transform;
+}
+
+/* ---------- 5. Pin story ---------- */
+.pin-story {
+  position: relative;
+}
+
+.pin-story .pin-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.pin-story .pin-step {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  margin-block: var(--space-5);
+}
+
+/* Pinned layout is applied by JS only when motion is allowed. */
+.pin-story[data-pin-ready] {
+  height: calc(var(--pin-steps, 3) * 100vh);
+  height: calc(var(--pin-steps, 3) * 100dvh);
+}
+
+.pin-story[data-pin-ready] .pin-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--gutter);
+}
+
+.pin-story[data-pin-ready] .pin-step {
+  grid-area: 1 / 1;
+  width: 100%;
+  margin-block: 0;
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    translate var(--dur-slow) var(--ease);
+  pointer-events: none;
+}
+
+.pin-story[data-pin-ready] .pin-step.is-active {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.pin-story[data-pin-ready] .pin-step.is-past {
+  translate: 0 -24px;
+}
+
+/* Progress rail, optional: <span class="pin-rail"> inside .pin-stage. */
+.pin-rail {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  translate: 0 -50%;
+  width: 3px;
+  height: 120px;
+  background: var(--line);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.pin-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(var(--pin-progress, 0));
+}
+
+/* ---------- 6. Counters ---------- */
+[data-count-to] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 7. Tilt ---------- */
+.tilt {
+  transition: transform var(--dur-base) var(--ease);
+  transform-style: flat;
+}
+
+.tilt.is-tilting {
+  transition: transform 60ms linear;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .tilt,
+  .tilt.is-tilting {
+    transform: none !important;
+  }
+}
+
+/* ---------- 8. Tablet and up ---------- */
+@media (min-width: 720px) {
+  .js-scroll [data-reveal]:not(.is-revealed) {
+    translate: 0 32px;
+  }
+  .js-scroll [data-reveal="left"]:not(.is-revealed) {
+    translate: -32px 0;
+  }
+  .js-scroll [data-reveal="right"]:not(.is-revealed) {
+    translate: 32px 0;
+  }
+
+  .pin-story .pin-step {
+    max-width: 720px;
+  }
+  .pin-story[data-pin-ready] .pin-stage {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* ---------- 9. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    transition: none;
+  }
+
+  [data-reveal],
+  .js-scroll [data-reveal]:not(.is-revealed) {
+    transition: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  .parallax {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .pin-story[data-pin-ready] {
+    height: auto;
+  }
+  .pin-story[data-pin-ready] .pin-stage {
+    position: static;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .pin-story[data-pin-ready] .pin-step {
+    grid-area: auto;
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+
+  .tilt,
+  .tilt.is-tilting {
+    transition: none !important;
+    transform: none !important;
+  }
+}

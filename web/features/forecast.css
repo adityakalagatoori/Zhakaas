@@ -1,0 +1,191 @@
+/* Demand Forecast and Reorder Advisor styles. Uses theme tokens from web/theme.css. */
+
+.fc-root {
+  color: var(--text);
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.fc-head h2 { margin: 0; font-size: 1.25rem; color: var(--text); }
+.fc-sub { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.fc-factory-form,
+.fc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.fc-factory-form input,
+.fc-controls input,
+.fc-controls select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  min-width: 0;
+}
+
+.fc-factory-form input { flex: 1 1 180px; }
+.fc-controls input[type='number'] { width: 110px; }
+
+.fc-controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.fc-root .btn {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fc-root .btn:hover { background: var(--accent-hover); }
+
+.fc-root input:focus-visible,
+.fc-root select:focus-visible,
+.fc-root button:focus-visible,
+.fc-part:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fc-status { margin: 0; color: var(--muted); font-size: 0.85rem; min-height: 1.2em; }
+.fc-status.is-error { color: var(--danger); }
+
+.fc-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.fc-kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.fc-kpi:hover { transform: translateY(-2px); border-color: var(--accent); }
+.fc-kpi-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.fc-kpi-value { font-size: 1.4rem; color: var(--accent); }
+.fc-kpi-warn .fc-kpi-value { color: var(--warn); }
+.fc-kpi-danger .fc-kpi-value { color: var(--danger); }
+
+.fc-grid-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.fc-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+.fc-part {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.fc-part:hover { background: var(--surface-hover); }
+.fc-part.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.fc-part-name { font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc-part-meta { grid-column: 1; color: var(--muted); font-size: 0.8rem; }
+.fc-tag {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  white-space: nowrap;
+}
+.fc-tag-ok { background: var(--accent-soft); color: var(--accent); }
+
+.fc-detail {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.fc-detail h3 { margin: 0; color: var(--text); }
+.fc-advice {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  color: var(--text-2);
+}
+.fc-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+.fc-dl dt { color: var(--muted); }
+.fc-dl dd { margin: 0; color: var(--text); }
+
+.fc-chart { width: 100%; height: auto; display: block; }
+.fc-grid { stroke: var(--line); stroke-width: 1; }
+.fc-axis { fill: var(--muted); font-size: 11px; }
+.fc-band { fill: var(--accent); fill-opacity: 0.12; }
+.fc-line {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: fc-draw 1.2s ease forwards;
+}
+.fc-dot { fill: var(--accent-hover); stroke: var(--bg); stroke-width: 1; }
+.fc-empty { color: var(--muted); margin: 0; }
+
+@keyframes fc-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-line { animation: none; stroke-dashoffset: 0; }
+  .fc-kpi { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .fc-root { padding: 12px; }
+  .fc-grid-layout { grid-template-columns: 1fr; }
+  .fc-parts { max-height: 240px; }
+  .fc-controls input[type='number'] { width: 90px; }
+}

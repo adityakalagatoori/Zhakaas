@@ -1,0 +1,123 @@
+/* Counterfeit and anomaly check widget. Uses theme tokens from web/theme.css with fallbacks. */
+
+.anomaly {
+  --an-bg: var(--bg-elev, #0f150f);
+  --an-line: var(--line, #24352a);
+  --an-text: var(--text, #f1f5f1);
+  --an-muted: var(--muted, #a9b8a9);
+  --an-accent: var(--accent, #3ddc84);
+  --an-warn: #ffb020;
+  --an-danger: #ff7a7a;
+  color: var(--an-text);
+  background: var(--an-bg);
+  border: 1px solid var(--an-line);
+  border-radius: var(--radius-md, 10px);
+  padding: 20px;
+  font-family: var(--font-ui, system-ui, sans-serif);
+  max-width: 720px;
+}
+
+.anomaly-title { margin: 0 0 4px; font-size: 1.25rem; }
+.anomaly-lede, .anomaly-note, .anomaly-clear { color: var(--an-muted); margin: 8px 0; }
+
+.anomaly-samples { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+
+.anomaly-sample,
+.anomaly-submit {
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--an-line);
+  background: transparent;
+  color: var(--an-text);
+  cursor: pointer;
+  transition: border-color var(--dur-fast, 150ms) var(--ease, ease), background var(--dur-fast, 150ms) var(--ease, ease);
+}
+
+.anomaly-sample:hover,
+.anomaly-submit:hover { border-color: var(--an-accent); }
+
+.anomaly-submit {
+  background: var(--an-accent);
+  color: #0a0f0a;
+  border-color: var(--an-accent);
+  font-weight: 600;
+}
+
+.anomaly-submit:disabled { opacity: 0.6; cursor: progress; }
+
+.anomaly-sample:focus-visible,
+.anomaly-submit:focus-visible,
+.anomaly input:focus-visible,
+.anomaly select:focus-visible {
+  outline: 2px solid var(--focus, var(--an-accent));
+  outline-offset: 2px;
+}
+
+.anomaly-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 16px;
+}
+
+.anomaly-field { display: flex; flex-direction: column; gap: 4px; }
+.anomaly-field label { font-size: 0.8rem; color: var(--an-muted); }
+
+.anomaly input,
+.anomaly select {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--an-line);
+  background: #0b110b;
+  color: var(--an-text);
+  min-width: 0;
+}
+
+.anomaly-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+
+.anomaly-result { margin-top: 18px; min-height: 40px; }
+
+.anomaly-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.anomaly-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill, 999px);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid currentColor;
+}
+
+.anomaly-show { color: var(--an-accent); }
+.anomaly-show_with_warning { color: var(--an-warn); }
+.anomaly-hide_pending_review { color: var(--an-danger); }
+
+.anomaly-score { color: var(--an-muted); font-variant-numeric: tabular-nums; }
+
+.anomaly-meter {
+  margin-top: 10px;
+  height: 8px;
+  border-radius: 4px;
+  background: #16201a;
+  overflow: hidden;
+}
+
+.anomaly-meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--an-accent);
+  transition: width var(--dur-slow, 400ms) var(--ease, ease);
+}
+
+.anomaly-reasons { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.anomaly-reasons li { color: var(--an-text); }
+.anomaly-reasons strong { color: var(--an-warn); }
+
+@media (prefers-reduced-motion: reduce) {
+  .anomaly-meter-fill, .anomaly-sample, .anomaly-submit { transition: none; }
+}
+
+@media (max-width: 380px) {
+  .anomaly { padding: 14px; }
+}

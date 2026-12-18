@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu | Supplier portal</title>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main id="supplier-root" class="page">
+
+  <header class="page-head">
+    <div>
+      <p class="muted">Supplier and dealer portal</p>
+      <h1 id="supplier-name">Set up your supplier ID</h1>
+      <p id="supplier-meta" class="muted" hidden></p>
+    </div>
+    <div class="row" id="supplier-badges">
+      <span id="verified-badge" class="badge badge-ok" hidden>Verified</span>
+      <span id="phone-mask" class="muted" hidden></span>
+    </div>
+  </header>
+
+  <div id="global-banner" class="alert alert-warn" role="status" hidden></div>
+  <div id="live-message" class="alert" role="status" aria-live="polite" hidden></div>
+
+  <section id="setup" class="card" hidden aria-labelledby="setup-title">
+    <h2 id="setup-title">Supplier ID</h2>
+    <form id="setup-form" class="stack" novalidate>
+      <label class="field">
+        <span>Your supplier ID</span>
+        <input class="input" name="supplier_id" required maxlength="32" pattern="S-[A-Za-z0-9-]+" placeholder="S-001" autocomplete="off">
+        <small class="field-error" data-error-for="supplier_id"></small>
+      </label>
+      <button type="submit" class="btn btn-primary">Open portal</button>
+    </form>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Supplier screens" id="supplier-tabs" hidden>
+    <button type="button" role="tab" class="tab" id="tab-stock" aria-controls="screen-stock" aria-selected="true" data-tab="stock">Stock entry</button>
+    <button type="button" role="tab" class="tab" id="tab-requests" aria-controls="screen-requests" aria-selected="false" tabindex="-1" data-tab="requests">Incoming requests <span class="badge badge-muted" id="requests-count">0</span></button>
+    <button type="button" role="tab" class="tab" id="tab-health" aria-controls="screen-health" aria-selected="false" tabindex="-1" data-tab="health">Listing health <span class="badge badge-warn" id="health-count">0</span></button>
+  </nav>
+
+  <!-- Screen 1: stock entry -->
+  <section id="screen-stock" role="tabpanel" aria-labelledby="tab-stock" class="grid-2" hidden>
+    <article class="card">
+      <h2>Quick add</h2>
+      <form id="stock-form" class="stack" novalidate>
+        <label class="field">
+          <span>Part name</span>
+          <input class="input" name="raw_name" required maxlength="120" placeholder="e.g. Bearing 6205 2RS, belt B-52">
+          <small class="field-error" data-error-for="raw_name"></small>
+        </label>
+        <label class="field">
+          <span>Part number (optional)</span>
+          <input class="input" name="part_number_raw" maxlength="60" autocomplete="off">
+        </label>
+        <div class="row">
+          <label class="field">
+            <span>Quantity</span>
+            <input class="input" name="qty" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="Blank if unknown">
+            <small class="field-error" data-error-for="qty"></small>
+          </label>
+          <label class="field">
+            <span>Unit</span>
+            <select class="select" name="unit_raw">
+              <option value="nos">nos</option>
+              <option value="pcs">pcs</option>
+              <option value="pair">pair</option>
+              <option value="set">set</option>
+              <option value="m">m</option>
+              <option value="kg">kg</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Expiry date</span>
+          <input class="input" name="expires_at" type="date" required>
+          <small class="field-error" data-error-for="expires_at"></small>
+        </label>
+        <button type="submit" class="btn btn-primary">Add stock</button>
+      </form>
+    </article>
+
+    <article class="card">
+      <h2>Bulk paste</h2>
+      <p class="muted">Paste rows from a sheet (tab or comma separated) or SMS text, one item per line.</p>
+      <form id="import-form" class="stack" novalidate>
+        <label class="field">
+          <span>Source</span>
+          <select class="select" name="source">
+            <option value="sheet">Sheet / ledger</option>
+            <option value="sms">SMS text</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Rows</span>
+          <textarea class="textarea" name="text" rows="8" maxlength="60000" required placeholder="6205 2RS bearing, 4-6, pcs&#10;B52 belt x2 nos&#10;sensor PR30 -"></textarea>
+          <small class="field-error" data-error-for="text"></small>
+        </label>
+        <button type="submit" class="btn btn-primary">Import</button>
+      </form>
+
+      <div id="import-report" class="stack" hidden aria-live="polite">
+        <h3>Ingest report</h3>
+        <dl class="stat-grid">
+          <div><dt>Accepted</dt><dd id="rep-accepted">0</dd></div>
+          <div><dt>Rejected</dt><dd id="rep-rejected">0</dd></div>
+          <div><dt>Duplicates merged</dt><dd id="rep-duplicates">0</dd></div>
+          <div><dt>Ranges resolved</dt><dd id="rep-ranges">0</dd></div>
+        </dl>
+        <table class="table" id="rep-rejected-table" hidden>
+          <caption>Rejected rows</caption>
+          <thead><tr><th scope="col">Row</th><th scope="col">Text</th><th scope="col">Reason</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- Screen 2: incoming requests -->
+  <section id="screen-requests" role="tabpanel" aria-labelledby="tab-requests" hidden>
+    <div class="row">
+      <h2>Nearby open requests</h2>
+      <button type="button" class="btn btn-ghost btn-sm" id="requests-refresh">Refresh</button>
+    </div>
+    <p class="muted">Holds expire automatically. When a hold runs out, the request moves to the next supplier.</p>
+    <div id="requests-list" class="card-grid" aria-live="polite"></div>
+    <p id="requests-empty" class="empty" hidden>No open requests match your stock right now.</p>
+  </section>
+
+  <!-- Screen 3: listing health -->
+  <section id="screen-health" role="tabpanel" aria-labelledby="tab-health" hidden>
+    <div class="row">
+      <h2>Your listings</h2>
+      <button type="button" class="btn btn-ghost btn-sm" id="health-refresh">Refresh</button>
+    </div>
+    <p class="muted">Stale means not confirmed in 7 days or already past expiry. Unmatched means the part is not yet linked to the catalogue.</p>
+    <ul class="filters row" role="group" aria-label="Filter listings">
+      <li><button type="button" class="btn btn-ghost btn-sm" data-filter="all" aria-pressed="true">All</button></li>
+      <li><button type="button" class="btn btn-ghost btn-sm" data-filter="stale" aria-pressed="false">Stale</button></li>
+      <li><button type="button" class="btn btn-ghost btn-sm" data-filter="unmatched" aria-pressed="false">Unmatched</button></li>
+    </ul>
+    <table class="table" id="health-table">
+      <caption class="sr-only">Stock listings with health status</caption>
+      <thead>
+        <tr>
+          <th scope="col">Part</th>
+          <th scope="col">Qty</th>
+          <th scope="col">Expires</th>
+          <th scope="col">Last confirmed</th>
+          <th scope="col">Status</th>
+          <th scope="col"><span class="sr-only">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody id="health-body"></tbody>
+    </table>
+    <p id="health-empty" class="empty" hidden>No listings yet. Add stock to start.</p>
+  </section>
+
+</main>
+<script type="module" src="js/supplier.js"></script>
+</body>
+</html>

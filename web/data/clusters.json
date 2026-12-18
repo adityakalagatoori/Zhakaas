@@ -1,0 +1,23 @@
+[
+  {
+    "id": "C-001",
+    "name": "MIDC Chakan",
+    "city": "Pune",
+    "lat": 18.76,
+    "lng": 73.86
+  },
+  {
+    "id": "C-002",
+    "name": "MIDC Bhosari",
+    "city": "Pune",
+    "lat": 18.64,
+    "lng": 73.84
+  },
+  {
+    "id": "C-003",
+    "name": "MIHAN Nagpur",
+    "city": "Nagpur",
+    "lat": 21.06,
+    "lng": 79.06
+  }
+]

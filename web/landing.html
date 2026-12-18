@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu · Find the missing spare part</title>
+  <meta name="description" content="SpareSetu finds the spare part your factory line needs from nearby factories, dealers and repair shops, so downtime is cut.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%233ddc84' stroke-width='6'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%233ddc84'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="css/scroll.css">
+  <link rel="stylesheet" href="css/scene3d.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="sections/v1-hero.css">
+  <link rel="stylesheet" href="sections/v2-story.css">
+  <link rel="stylesheet" href="sections/v3-flow.css">
+  <link rel="stylesheet" href="sections/v4-stats.css">
+  <link rel="stylesheet" href="sections/v5-process.css">
+  <link rel="stylesheet" href="sections/v6-gallery.css">
+  <link rel="stylesheet" href="sections/v7-compare.css">
+  <link rel="stylesheet" href="sections/v8-factory3d.css">
+  <link rel="stylesheet" href="sections/v9-parts3d.css">
+  <link rel="stylesheet" href="sections/v10-footer.css">
+  <link rel="modulepreload" href="vendor/three/three.module.min.js">
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="sections/v2-story.js" defer></script>
+  <script src="sections/v3-flow.js" defer></script>
+  <script src="sections/v4-stats.js" defer></script>
+  <script src="sections/v5-process.js" defer></script>
+  <script src="sections/v7-compare.js" defer></script>
+  <script type="module" src="sections/v1-hero.js" defer></script>
+  <script type="module" src="sections/v6-gallery.js" defer></script>
+  <script type="module" src="sections/v8-factory3d.js" defer></script>
+  <script type="module" src="sections/v9-parts3d.js" defer></script>
+  <script type="module" src="sections/v10-footer.js" defer></script>
+  <script type="module" src="js/map.js" defer></script>
+  <script type="module" src="js/landing.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <header class="site-top">
+    <a class="brand" href="landing.html">SpareSetu</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="landing.html" aria-current="page">Home</a></li>
+        <li><a href="factory.html">Factory</a></li>
+        <li><a href="supplier.html">Supplier</a></li>
+        <li><a href="ops.html">Ops</a></li>
+        <li><a href="#map-root">Map</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="view" class="landing" tabindex="-1">
+  <!-- v1-hero -->
+<!-- SpareSetu v1 hero section. Fragment only: no /<head>. Styles: v1-hero.css. Behaviour: v1-hero.js. -->
+<section class="v1-hero" id="v1-hero" data-v1-hero aria-labelledby="v1-hero-title">
+  <div class="v1-hero__bg" aria-hidden="true">
+    <div class="v1-hero__glow v1-hero__glow--a"></div>
+    <div class="v1-hero__glow v1-hero__glow--b"></div>
+    <div class="v1-hero__grid"></div>
+  </div>
+
+  <div class="v1-hero__inner">
+    <div class="v1-hero__copy">
+      <p class="v1-hero__eyebrow" data-reveal="up">
+        <span class="v1-hero__pulse" aria-hidden="true"></span>
+        Spare parts, live across the district
+      </p>
+
+      <h1 id="v1-hero-title" class="v1-hero__title" data-reveal="up" data-delay="80">
+        Spare parts reach a stopped factory line in <span class="v1-hero__accent">minutes</span>, not days.
+      </h1>
+
+      <p class="v1-hero__lede" data-reveal="up" data-delay="160">
+        SpareSetu matches a breakdown to the nearest supplier with the part in stock,
+        so the line restarts before the shift ends.
+      </p>
+
+      <div class="v1-hero__ctas" data-reveal="up" data-delay="240">
+        <a class="v1-hero__btn v1-hero__btn--primary" href="ops.html" data-route="ops">
+          Raise a request
+        </a>
+        <a class="v1-hero__btn v1-hero__btn--ghost" href="supplier.html" data-route="supplier">
+          List your stock
+        </a>
+      </div>
+
+      <ul class="v1-hero__stats" data-reveal="up" data-delay="320" aria-label="Key figures">
+        <li><strong>minutes</strong><span>to find a matching part</span></li>
+        <li><strong>1 tap</strong><span>to raise a request</span></li>
+        <li><strong>0</strong><span>paper forms needed</span></li>
+      </ul>
+    </div>
+
+    <div class="v1-hero__visual" data-reveal="scale" data-delay="120">
+      <div class="v1-hero__stage" data-v1-stage>
+        <div class="v1-hero__ring" aria-hidden="true"></div>
+        <div class="v1-hero__bearing" data-v1-bearing role="img" aria-label="Clay-style 3D bearing that rotates as you scroll">
+          <div class="v1-hero__bearing-outer"></div>
+          <div class="v1-hero__bearing-race"></div>
+          <div class="v1-hero__bearing-ball b1"></div>
+          <div class="v1-hero__bearing-ball b2"></div>
+          <div class="v1-hero__bearing-ball b3"></div>
+          <div class="v1-hero__bearing-ball b4"></div>
+          <div class="v1-hero__bearing-ball b5"></div>
+          <div class="v1-hero__bearing-ball b6"></div>
+          <div class="v1-hero__bearing-ball b7"></div>
+          <div class="v1-hero__bearing-ball b8"></div>
+          <div class="v1-hero__bearing-hub"></div>
+        </div>
+        <div class="v1-hero__tag v1-hero__tag--a">Bearing 6205 · In stock 14</div>
+        <div class="v1-hero__tag v1-hero__tag--b">Nearest supplier · 4.2 km</div>
+      </div>
+    </div>
+  </div>
+
+  <a class="v1-hero__scroll" href="#v2-story" aria-label="Scroll to next section">
+    <span></span>
+  </a>
+</section>
+  <!-- v2-story -->
+<!-- Pinned scroll story: "Why a stopped line hurts". Owner: visual agent (v2-story).
+     Load web/sections/v2-story.css and web/sections/v2-story.js. scroll.js drives the pin
+     (data-pin-story + data-pin-steps="4") and dispatches 'scrollstory' on this section. -->
+<section class="v2-story" id="v2-story" data-pin-story data-pin-steps="4" aria-label="Why a stopped line hurts">
+  <div class="pin-stage v2s-stage">
+
+    <nav class="v2s-dots" aria-label="Story chapters">
+      <span class="v2s-dot" aria-hidden="true"></span>
+      <span class="v2s-dot" aria-hidden="true"></span>
+      <span class="v2s-dot" aria-hidden="true"></span>
+      <span class="v2s-dot" aria-hidden="true"></span>
+    </nav>
+
+    <!-- Chapter 1: the line stops -->
+    <article class="pin-step v2s-chap" data-chap="0">
+      <div class="v2s-copy">
+        <p class="v2s-kicker">01 &middot; The line stops</p>
+        <h2 class="v2s-title">One missing part, and the whole line stops.</h2>
+        <p class="v2s-body">A single sensor fault or a late part halts the belt. Every station waits, and nothing ships.</p>
+      </div>
+      <div class="v2s-art v2s-art-stop" aria-hidden="true">
+        <div class="clay v2s-belt">
+          <span class="clay v2s-part v2s-part-a"></span>
+          <span class="clay v2s-part v2s-part-b"></span>
+          <span class="clay v2s-part v2s-part-c"></span>
+          <span class="clay v2s-stopbar"><b>STOP</b></span>
+        </div>
+        <div class="clay v2s-pedestal"></div>
+      </div>
+    </article>
+
+    <!-- Chapter 2: every hour costs money -->
+    <article class="pin-step v2s-chap" data-chap="1">
+      <div class="v2s-copy">
+        <p class="v2s-kicker">02 &middot; Every hour costs money</p>
+        <h2 class="v2s-title">Each idle hour leaks money from the plant.</h2>
+        <p class="v2s-body">Lost output, idle crews and rework add up fast. Keep scrolling and watch the loss count up.</p>
+      </div>
+      <div class="v2s-art v2s-art-cost" aria-hidden="true">
+        <div class="clay v2s-clock">
+          <span class="v2s-hand v2s-hand-h"></span>
+          <span class="v2s-hand v2s-hand-m"></span>
+          <span class="v2s-hub"></span>
+        </div>
+        <div class="v2s-coins">
+          <span class="clay v2s-coin"></span>
+          <span class="clay v2s-coin"></span>
+          <span class="clay v2s-coin"></span>
+          <span class="clay v2s-coin"></span>
+        </div>
+        <div class="clay v2s-counter" role="status" aria-live="polite">
+          <span class="v2s-counter-label">Loss this stoppage</span>
+          <span class="v2s-counter-value" data-v2s-counter>&#8377; 0</span>
+          <span class="v2s-counter-note">&#8377;1,20,000 per hour &middot; illustrative</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Chapter 3: the part is 4 km away -->
+    <article class="pin-step v2s-chap" data-chap="2">
+      <div class="v2s-copy">
+        <p class="v2s-kicker">03 &middot; The part sits 4 km away</p>
+        <h2 class="v2s-title">The spare you need is 4 km away.</h2>
+        <p class="v2s-body">Finding it, booking transport and fitting it takes hours. SpareSetu points you to the nearest supplier first.</p>
+      </div>
+      <div class="v2s-art v2s-art-far" aria-hidden="true">
+        <div class="clay v2s-factory">
+          <span class="v2s-chimney v2s-chimney-a"></span>
+          <span class="v2s-chimney v2s-chimney-b"></span>
+          <span class="v2s-windows"></span>
+        </div>
+        <div class="v2s-road">
+          <span class="v2s-road-dash"></span>
+          <span class="clay v2s-truck">
+            <span class="v2s-wheel v2s-wheel-a"></span>
+            <span class="v2s-wheel v2s-wheel-b"></span>
+          </span>
+          <span class="v2s-km">4 km</span>
+        </div>
+        <div class="clay v2s-depot">
+          <span class="v2s-crate"></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Chapter 4: the line restarts -->
+    <article class="pin-step v2s-chap" data-chap="3">
+      <div class="v2s-copy">
+        <p class="v2s-kicker">04 &middot; The line restarts</p>
+        <h2 class="v2s-title">Part in, switch on, line running again.</h2>
+        <p class="v2s-body">The moment the spare arrives, production restarts and the loss counter stops.</p>
+      </div>
+      <div class="v2s-art v2s-art-restart" aria-hidden="true">
+        <div class="clay v2s-belt v2s-belt-run">
+          <span class="v2s-stripes"></span>
+          <span class="clay v2s-part v2s-part-run v2s-run-1"></span>
+          <span class="clay v2s-part v2s-part-run v2s-run-2"></span>
+          <span class="clay v2s-part v2s-part-run v2s-run-3"></span>
+        </div>
+        <div class="clay v2s-switch">
+          <span class="clay v2s-knob"></span>
+        </div>
+        <span class="v2s-live"><i></i> Line running</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+  <!-- v3-flow -->
+  <!-- Section fragment. Owner: visual agent (v3). Include this <section> into a host page;
+       the CSS and JS are referenced relative to this file. -->
+  <section class="v3-flow" id="v3-flow" aria-labelledby="v3-flow-title" data-v3-flow>
+    <div class="v3-flow__stage">
+      <header class="v3-flow__head">
+        <p class="v3-flow__eyebrow">Supply flow</p>
+        <h2 class="v3-flow__title" id="v3-flow-title">From supplier to the field, one spare at a time</h2>
+        <p class="v3-flow__lede">Parts leave the supplier, are built at the factory, then reach dealers and repair shops. The lines draw as you scroll.</p>
+      </header>
+
+      <div class="v3-flow__meter" aria-hidden="true"><span class="v3-flow__meter-fill"></span></div>
+
+      <div class="v3-flow__diagram" data-flow-diagram>
+        <svg class="v3-flow__svg" aria-hidden="true" focusable="false" data-flow-svg>
+          <defs>
+            <filter id="v3-flow-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Track lines (always visible). Paths are generated by v3-flow.js. -->
+          <path class="v3-flow__track" data-flow-track="supplier-factory"></path>
+          <path class="v3-flow__track" data-flow-track="factory-dealer"></path>
+          <path class="v3-flow__track" data-flow-track="factory-repair"></path>
+          <!-- Animated lines, stroke-dashoffset driven by scroll progress. -->
+          <path class="v3-flow__line" pathLength="1" data-flow-line="supplier-factory"></path>
+          <path class="v3-flow__line" pathLength="1" data-flow-line="factory-dealer"></path>
+          <path class="v3-flow__line" pathLength="1" data-flow-line="factory-repair"></path>
+          <circle class="v3-flow__dot" r="6" data-flow-dot="supplier-factory"></circle>
+          <circle class="v3-flow__dot" r="6" data-flow-dot="factory-dealer"></circle>
+          <circle class="v3-flow__dot" r="6" data-flow-dot="factory-repair"></circle>
+        </svg>
+
+        <!-- Supplier -->
+        <article class="v3-flow__node v3-flow__node--supplier" data-flow-node="supplier">
+          <div class="v3-flow__clay" aria-hidden="true">
+            <svg viewBox="0 0 48 48" class="v3-flow__icon" focusable="false">
+              <path d="M24 6 40 14v20l-16 8-16-8V14z"/>
+              <path d="M8 14l16 8 16-8M24 22v20"/>
+            </svg>
+          </div>
+          <div class="v3-flow__body">
+            <h3 class="v3-flow__name">Supplier</h3>
+            <p class="v3-flow__desc">Castings, seals and electronics</p>
+            <span class="v3-flow__chip">Lead time 6 days</span>
+          </div>
+        </article>
+
+        <!-- Factory -->
+        <article class="v3-flow__node v3-flow__node--factory" data-flow-node="factory">
+          <div class="v3-flow__clay" aria-hidden="true">
+            <svg viewBox="0 0 48 48" class="v3-flow__icon" focusable="false">
+              <path d="M6 42V22l12 8v-8l12 8V12h12v30z"/>
+              <path d="M6 42h36"/>
+              <path d="M12 36h4M22 36h4M32 36h4"/>
+            </svg>
+          </div>
+          <div class="v3-flow__body">
+            <h3 class="v3-flow__name">Factory</h3>
+            <p class="v3-flow__desc">Assembles and tests each spare</p>
+            <span class="v3-flow__chip">Batch 2,480 units</span>
+          </div>
+        </article>
+
+        <!-- Dealer -->
+        <article class="v3-flow__node v3-flow__node--dealer" data-flow-node="dealer">
+          <div class="v3-flow__clay" aria-hidden="true">
+            <svg viewBox="0 0 48 48" class="v3-flow__icon" focusable="false">
+              <path d="M6 18 10 8h28l4 10z"/>
+              <path d="M9 18v22h30V18"/>
+              <path d="M20 40V28h8v12"/>
+            </svg>
+          </div>
+          <div class="v3-flow__body">
+            <h3 class="v3-flow__name">Dealer</h3>
+            <p class="v3-flow__desc">Holds regional stock</p>
+            <span class="v3-flow__chip">Stock 92%</span>
+          </div>
+        </article>
+
+        <!-- Repair shop -->
+        <article class="v3-flow__node v3-flow__node--repair" data-flow-node="repair">
+          <div class="v3-flow__clay" aria-hidden="true">
+            <svg viewBox="0 0 48 48" class="v3-flow__icon" focusable="false">
+              <path d="M31 6a9 9 0 0 0-8.4 12.2L8.6 33.2a4 4 0 0 0 5.6 5.6l15-14.1A9 9 0 0 0 42 17l-5 5-5-1-1-5 5-5a9 9 0 0 0-5-5z"/>
+            </svg>
+          </div>
+          <div class="v3-flow__body">
+            <h3 class="v3-flow__name">Repair shop</h3>
+            <p class="v3-flow__desc">Fits the part on the vehicle</p>
+            <span class="v3-flow__chip">Fitted today: 38</span>
+          </div>
+        </article>
+      </div>
+
+      <noscript>
+        <p class="v3-flow__lede">Scripts are off, so the full diagram is shown.</p>
+      </noscript>
+    </div>
+  </section>
+
+  
+  <!-- v4-stats -->
+<!--
+  SpareSetu v4 stats band. Owner: visual agent (v4-stats).
+  Fragment, not a full page. Include with:
+    
+    
+  Numbers come from web/data/requests.json, factories.json, suppliers.json, clusters.json.
+  The text inside each counter is the fixed fallback shown until data loads or if JS is off.
+  Counting uses scroll.js (data-count-to, data-suffix, Indian grouping).
+-->
+<section class="v4-stats" aria-labelledby="v4-stats-title" data-v4-stats>
+  <header class="v4-stats__head" data-reveal="up">
+    <p class="v4-stats__eyebrow">Live from the SpareSetu network</p>
+    <h2 class="v4-stats__title" id="v4-stats-title">Every hour a line stays down costs real money. Here is what we moved.</h2>
+  </header>
+
+  <div class="v4-stats__grid" data-reveal-stagger>
+    <article class="v4-stats__tile" data-stat="factories">
+      <span class="v4-stats__label">Factories served</span>
+      <span class="v4-stats__num" data-count-target="factories"
+            data-fallback="1240" data-suffix="+">1,240+</span>
+      <span class="v4-stats__note">Plants that sent at least one request</span>
+    </article>
+
+    <article class="v4-stats__tile" data-stat="parts">
+      <span class="v4-stats__label">Parts matched</span>
+      <span class="v4-stats__num" data-count-target="parts"
+            data-fallback="18450" data-suffix="+">18,450+</span>
+      <span class="v4-stats__note">Requests matched to a verified part</span>
+    </article>
+
+    <article class="v4-stats__tile" data-stat="hours">
+      <span class="v4-stats__label">Avg hours to delivery</span>
+      <span class="v4-stats__num" data-count-target="hours"
+            data-fallback="14.2" data-decimals="1" data-suffix=" hrs">14.2 hrs</span>
+      <span class="v4-stats__note">From request to delivered</span>
+    </article>
+
+    <article class="v4-stats__tile" data-stat="downtime">
+      <span class="v4-stats__label">Downtime hours avoided</span>
+      <span class="v4-stats__num" data-count-target="downtime"
+            data-fallback="62400" data-suffix=" hrs">62,400 hrs</span>
+      <span class="v4-stats__note">Line-down hours saved by fast sourcing</span>
+    </article>
+
+    <article class="v4-stats__tile" data-stat="suppliers">
+      <span class="v4-stats__label">Suppliers onboarded</span>
+      <span class="v4-stats__num" data-count-target="suppliers"
+            data-fallback="380" data-suffix="+">380+</span>
+      <span class="v4-stats__note">Verified spares and dispatch partners</span>
+    </article>
+
+    <article class="v4-stats__tile" data-stat="districts">
+      <span class="v4-stats__label">Districts covered</span>
+      <span class="v4-stats__num" data-count-target="districts"
+            data-fallback="27" data-suffix="">27</span>
+      <span class="v4-stats__note">Industrial clusters on the network</span>
+    </article>
+  </div>
+</section>
+  <!-- v5-process -->
+<!--
+  v5-process: sticky three-step process section (fragment, not a full page).
+  Owner: visual agent v5.
+
+  Include in a page, in this order:
+    theme.css, css/scroll.css, js/scroll.js (hooks + 'scrollstory' event),
+    sections/v5-process.css, sections/v5-process.js.
+
+  Hooks used: [data-pin-story][data-pin-steps="3"] .pin-stage .pin-step
+  Steps switch on the 'scrollstory' event. Reduced motion or slow network:
+  scroll.js never sets data-pin-ready, so all steps and scenes stack.
+-->
+<section class="v5p-process pin-story" id="v5-process" data-pin-story data-pin-steps="3" aria-labelledby="v5p-title">
+  <!-- Shared clay gradients and filters. Zero-size, not display:none (gradients must stay live). -->
+  <svg class="v5p-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <radialGradient id="v5p-g-green" cx="35%" cy="28%" r="80%">
+        <stop offset="0" stop-color="#a6ffd0"/>
+        <stop offset=".45" stop-color="#3ddc84"/>
+        <stop offset="1" stop-color="#14794a"/>
+      </radialGradient>
+      <radialGradient id="v5p-g-amber" cx="35%" cy="28%" r="80%">
+        <stop offset="0" stop-color="#ffe6ae"/>
+        <stop offset=".5" stop-color="#ffb020"/>
+        <stop offset="1" stop-color="#9a5f00"/>
+      </radialGradient>
+      <radialGradient id="v5p-g-surface" cx="30%" cy="22%" r="85%">
+        <stop offset="0" stop-color="#2d3e2f"/>
+        <stop offset=".6" stop-color="#161f17"/>
+        <stop offset="1" stop-color="#0b100b"/>
+      </radialGradient>
+      <radialGradient id="v5p-g-base" cx="50%" cy="30%" r="75%">
+        <stop offset="0" stop-color="#1d2b1f"/>
+        <stop offset="1" stop-color="#050805"/>
+      </radialGradient>
+      <radialGradient id="v5p-g-shine" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="v5p-f-clay" x="-30%" y="-30%" width="160%" height="170%">
+        <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity=".6"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="v5p-inner">
+    <header class="v5p-head" data-reveal="up">
+      <p class="v5p-kicker">How it works</p>
+      <h2 class="v5p-title" id="v5p-title">From breakdown to back in service</h2>
+      <p class="v5p-lede">One request, matched to stock nearby, delivered and closed. Three steps, each one visible as you scroll.</p>
+    </header>
+
+    <div class="pin-stage v5p-stage">
+      <!-- Left: sticky clay illustration. Scenes swap on each step. -->
+      <div class="v5p-visual">
+        <div class="v5p-canvas">
+
+          <figure class="v5p-scene is-on" data-scene="1">
+            <svg class="v5p-art" viewBox="0 0 480 420" role="img" aria-labelledby="v5p-s1-t">
+              <title id="v5p-s1-t">Clay clipboard with a request form and an amber machine part</title>
+              <ellipse class="v5p-shadow" cx="240" cy="372" rx="170" ry="20"/>
+              <g class="v5p-float">
+                <rect x="140" y="70" width="200" height="262" rx="34" fill="url(#v5p-g-surface)" stroke="#24352a" stroke-width="2" filter="url(#v5p-f-clay)"/>
+                <ellipse cx="236" cy="104" rx="70" ry="12" fill="url(#v5p-g-shine)"/>
+                <rect x="200" y="50" width="80" height="40" rx="18" fill="url(#v5p-g-green)" filter="url(#v5p-f-clay)"/>
+                <circle cx="240" cy="70" r="7" fill="#0b100b"/>
+                <rect x="172" y="132" width="136" height="16" rx="8" fill="#3ddc84" opacity=".9"/>
+                <rect x="172" y="166" width="112" height="13" rx="6.5" fill="#a9b8a9" opacity=".5"/>
+                <rect x="172" y="194" width="136" height="13" rx="6.5" fill="#a9b8a9" opacity=".35"/>
+                <rect x="172" y="222" width="86" height="13" rx="6.5" fill="#a9b8a9" opacity=".35"/>
+                <rect x="172" y="262" width="136" height="36" rx="14" fill="#0d2416" stroke="#3ddc84" stroke-opacity=".5"/>
+                <text x="240" y="285" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#3ddc84">REQUEST</text>
+              </g>
+              <circle class="v5p-ring" cx="352" cy="118" r="54" fill="none" stroke="#ffb020" stroke-opacity=".45" stroke-width="3"/>
+              <g class="v5p-float">
+                <circle cx="352" cy="118" r="44" fill="url(#v5p-g-amber)" filter="url(#v5p-f-clay)"/>
+                <polygon points="374,118 363,137 341,137 330,118 341,99 363,99" fill="#8a5500"/>
+                <circle cx="352" cy="118" r="10" fill="#0b100b"/>
+              </g>
+              <g class="v5p-float">
+                <circle cx="112" cy="262" r="30" fill="url(#v5p-g-green)" filter="url(#v5p-f-clay)"/>
+                <rect x="97" y="258" width="30" height="8" rx="4" fill="#000"/>
+                <rect x="108" y="248" width="8" height="28" rx="4" fill="#000"/>
+              </g>
+            </svg>
+            <figcaption class="v5p-caption"><span>1</span> Raise request</figcaption>
+          </figure>
+
+          <figure class="v5p-scene" data-scene="2">
+            <svg class="v5p-art" viewBox="0 0 480 420" role="img" aria-labelledby="v5p-s2-t">
+              <title id="v5p-s2-t">Clay map with three warehouses and a matched green location pin</title>
+              <ellipse cx="240" cy="356" rx="200" ry="40" fill="url(#v5p-g-base)" stroke="#24352a" stroke-width="2"/>
+              <path class="v5p-dash" d="M240 262 L118 266"/>
+              <path class="v5p-dash" d="M240 262 L372 262"/>
+              <path class="v5p-dash" d="M240 262 L333 176"/>
+              <ellipse class="v5p-ring" cx="240" cy="262" rx="64" ry="15" fill="none" stroke="#3ddc84" stroke-width="3"/>
+              <g filter="url(#v5p-f-clay)">
+                <rect x="70" y="236" width="96" height="70" rx="16" fill="url(#v5p-g-surface)"/>
+                <rect x="62" y="220" width="112" height="24" rx="12" fill="url(#v5p-g-amber)"/>
+                <rect x="98" y="266" width="40" height="40" rx="8" fill="#0b100b"/>
+              </g>
+              <g filter="url(#v5p-f-clay)">
+                <rect x="322" y="214" width="100" height="92" rx="18" fill="url(#v5p-g-surface)"/>
+                <rect x="314" y="198" width="116" height="24" rx="12" fill="url(#v5p-g-green)"/>
+                <rect x="364" y="258" width="36" height="48" rx="8" fill="#0b100b"/>
+              </g>
+              <g filter="url(#v5p-f-clay)">
+                <rect x="296" y="112" width="74" height="66" rx="16" fill="url(#v5p-g-surface)"/>
+                <rect x="290" y="96" width="86" height="22" rx="11" fill="url(#v5p-g-amber)"/>
+              </g>
+              <path d="M240 150 C212 150 194 170 194 196 C194 226 240 262 240 262 C240 262 286 226 286 196 C286 170 268 150 240 150 Z" fill="url(#v5p-g-green)" filter="url(#v5p-f-clay)"/>
+              <circle cx="240" cy="196" r="13" fill="#0b100b"/>
+              <text x="118" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#a9b8a9">2.1 km</text>
+              <text x="372" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#a9b8a9">0.8 km</text>
+              <g class="v5p-pop" filter="url(#v5p-f-clay)">
+                <circle cx="420" cy="150" r="30" fill="url(#v5p-g-green)"/>
+                <path d="M406 150 l10 10 l18 -20" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            <figcaption class="v5p-caption"><span>2</span> Nearby stock matched</figcaption>
+          </figure>
+
+          <figure class="v5p-scene" data-scene="3">
+            <svg class="v5p-art" viewBox="0 0 480 420" role="img" aria-labelledby="v5p-s3-t">
+              <title id="v5p-s3-t">Clay delivery van carrying a parcel, with a completed check badge</title>
+              <ellipse class="v5p-shadow" cx="240" cy="362" rx="200" ry="22"/>
+              <path class="v5p-dash" d="M46 190 H100 M40 226 H104 M60 262 H98" stroke-width="8" opacity=".45"/>
+              <g class="v5p-float">
+                <rect x="118" y="176" width="204" height="134" rx="30" fill="url(#v5p-g-surface)" stroke="#24352a" stroke-width="2" filter="url(#v5p-f-clay)"/>
+                <rect x="326" y="214" width="72" height="96" rx="26" fill="url(#v5p-g-surface)" stroke="#24352a" stroke-width="2" filter="url(#v5p-f-clay)"/>
+                <rect x="342" y="228" width="40" height="30" rx="10" fill="#3ddc84" opacity=".35"/>
+                <rect x="118" y="280" width="204" height="10" rx="5" fill="#3ddc84" opacity=".5"/>
+                <circle cx="176" cy="316" r="30" fill="#0b100b" stroke="#3ddc84" stroke-width="6"/>
+                <circle cx="360" cy="316" r="30" fill="#0b100b" stroke="#3ddc84" stroke-width="6"/>
+              </g>
+              <g class="v5p-float">
+                <rect x="146" y="112" width="128" height="90" rx="16" fill="url(#v5p-g-amber)" filter="url(#v5p-f-clay)"/>
+                <rect x="204" y="112" width="16" height="90" fill="#ffe6ae" opacity=".85"/>
+              </g>
+              <g class="v5p-pop" filter="url(#v5p-f-clay)">
+                <circle cx="404" cy="96" r="40" fill="url(#v5p-g-green)"/>
+                <path d="M386 96 l13 13 l24 -28" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            <figcaption class="v5p-caption"><span>3</span> Part delivered</figcaption>
+          </figure>
+
+        </div>
+
+        <!-- Progress rail: numbered dots, jump to each step. -->
+        <nav class="v5p-rail" aria-label="Process progress">
+          <div class="v5p-rail-track" aria-hidden="true"><span class="v5p-rail-fill"></span></div>
+          <ol class="v5p-dots">
+            <li><button type="button" class="v5p-dot" data-go="0" aria-label="Step 1: Raise request" aria-current="step">1</button><span class="v5p-dot-label">Raise request</span></li>
+            <li><button type="button" class="v5p-dot" data-go="1" aria-label="Step 2: Nearby stock matched">2</button><span class="v5p-dot-label">Nearby stock matched</span></li>
+            <li><button type="button" class="v5p-dot" data-go="2" aria-label="Step 3: Part delivered">3</button><span class="v5p-dot-label">Part delivered</span></li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- Right: steps. The active one is highlighted; scroll.js toggles is-active and is-past. -->
+      <div class="v5p-steps">
+        <article class="pin-step v5p-step" id="v5p-step-1">
+          <p class="v5p-num">Step 1 of 3</p>
+          <h3>Raise request</h3>
+          <p>Tell us which part you need. Add the machine make, the model number and a photo or serial. Set how urgent it is, and the search starts straight away.</p>
+          <ul class="v5p-points">
+            <li>Photo, model number or serial</li>
+            <li>Urgency: today, this week or planned</li>
+            <li>Delivery location pinned on the map</li>
+          </ul>
+        </article>
+
+        <article class="pin-step v5p-step" id="v5p-step-2">
+          <p class="v5p-num">Step 2 of 3</p>
+          <h3>Nearby stock matched</h3>
+          <p>SpareSetu checks stock at workshops, suppliers and recyclers within your radius. Each match shows condition, price and distance, so you choose what fits.</p>
+          <ul class="v5p-points">
+            <li>Ranked by distance and condition</li>
+            <li>Compatible alternatives when the exact part is out</li>
+            <li>Nothing is reserved until the supplier confirms</li>
+          </ul>
+        </article>
+
+        <article class="pin-step v5p-step" id="v5p-step-3">
+          <p class="v5p-num">Step 3 of 3</p>
+          <h3>Part delivered</h3>
+          <p>The supplier packs and dispatches the part. Track it to your door, confirm receipt with a photo, and the request closes with a clear record for your team.</p>
+          <ul class="v5p-points">
+            <li>Live tracking from dispatch to door</li>
+            <li>Proof of delivery with a photo</li>
+            <li>Full history kept for audits</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- v6-gallery -->
+<!-- SpareSetu: spare-parts horizontal gallery (section v6).
+     Owner: visual agent. Include in a page with:
+       
+       
+     Vertical scroll drives a horizontal track (sticky, no timers). Below 720px or with
+     reduced motion the track becomes a plain horizontal scroller with scroll-snap. -->
+
+
+<!-- Shared SVG gradients and filters for the clay look. Off-screen, referenced by id. -->
+<svg class="vgal-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="vg-g-green" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#c4ffdf"/>
+      <stop offset="0.45" stop-color="#3ddc84"/>
+      <stop offset="1" stop-color="#11613a"/>
+    </radialGradient>
+    <radialGradient id="vg-g-steel" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#f2f6f9"/>
+      <stop offset="0.5" stop-color="#8d9bab"/>
+      <stop offset="1" stop-color="#354150"/>
+    </radialGradient>
+    <radialGradient id="vg-g-slate" cx="35%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#e4ebf1"/>
+      <stop offset="0.55" stop-color="#7f8e9e"/>
+      <stop offset="1" stop-color="#2b3642"/>
+    </radialGradient>
+    <radialGradient id="vg-g-amber" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#ffeabb"/>
+      <stop offset="0.5" stop-color="#ffb020"/>
+      <stop offset="1" stop-color="#8a5300"/>
+    </radialGradient>
+    <radialGradient id="vg-g-rubber" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#7a8089"/>
+      <stop offset="0.5" stop-color="#272b31"/>
+      <stop offset="1" stop-color="#050607"/>
+    </radialGradient>
+    <filter id="vg-f-soft" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+</svg>
+
+<section class="vgal" aria-labelledby="vgal-title" data-vgal>
+  <div class="vgal-scroller" data-vgal-scroller>
+    <div class="vgal-sticky" data-vgal-sticky>
+
+      <header class="vgal-head">
+        <p class="vgal-eyebrow">Spare parts catalogue</p>
+        <h2 class="vgal-title" id="vgal-title">The small parts that stop a line</h2>
+        <p class="vgal-lead">Scroll to browse. Each part is a category your team can source nearby.</p>
+      </header>
+
+      <div class="vgal-viewport" data-vgal-viewport>
+        <ol class="vgal-track" data-vgal-track>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n1">
+              <span class="vgal-index">01 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s1" focusable="false">
+                  <title id="vgal-s1">Bearing: clay drawing of a ball bearing</title>
+                  <ellipse cx="100" cy="178" rx="64" ry="9" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <circle cx="100" cy="100" r="72" fill="url(#vg-g-steel)"/>
+                    <circle cx="100" cy="100" r="60" fill="#161c23"/>
+                    <circle cx="100" cy="50" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="150" cy="100" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="100" cy="150" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="50" cy="100" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="135.4" cy="64.6" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="135.4" cy="135.4" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="64.6" cy="135.4" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="64.6" cy="64.6" r="11" fill="url(#vg-g-steel)"/>
+                    <circle cx="100" cy="100" r="38" fill="url(#vg-g-steel)"/>
+                    <circle cx="100" cy="100" r="19" fill="#0b0f13"/>
+                  </g>
+                  <path d="M42 82 A 62 62 0 0 1 96 38" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Rotating</p>
+                <h3 class="vgal-name" id="vgal-n1">Bearing</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> conveyor rollers, motor shafts and gearbox input shafts. Example: 6205, 25 x 52 x 15 mm.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n2">
+              <span class="vgal-index">02 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s2" focusable="false">
+                  <title id="vgal-s2">Belt: clay drawing of a V-belt around two pulleys</title>
+                  <ellipse cx="100" cy="178" rx="70" ry="9" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <circle cx="58" cy="100" r="42" fill="url(#vg-g-steel)"/>
+                    <circle cx="142" cy="100" r="42" fill="url(#vg-g-steel)"/>
+                    <path d="M58 60 H142 A40 40 0 0 1 142 140 H58 A40 40 0 0 1 58 60 Z" fill="none" stroke="#14171b" stroke-width="22" stroke-linejoin="round"/>
+                    <path d="M58 60 H142 A40 40 0 0 1 142 140 H58 A40 40 0 0 1 58 60 Z" fill="none" stroke="#3a424c" stroke-width="3" stroke-dasharray="4 7"/>
+                    <circle cx="58" cy="100" r="11" fill="#161c23"/>
+                    <circle cx="142" cy="100" r="11" fill="#161c23"/>
+                  </g>
+                  <path d="M72 46 H128" stroke="#fff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Drive</p>
+                <h3 class="vgal-name" id="vgal-n2">Belt</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> fans, compressors and pumps. Check tension and cracks every shift.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n3">
+              <span class="vgal-index">03 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s3" focusable="false">
+                  <title id="vgal-s3">Sensor: clay drawing of an inductive proximity sensor</title>
+                  <ellipse cx="100" cy="178" rx="60" ry="9" fill="#000" opacity="0.5"/>
+                  <path d="M100 128 C100 162 126 160 150 170" fill="none" stroke="#14171b" stroke-width="9" stroke-linecap="round"/>
+                  <g filter="url(#vg-f-soft)">
+                    <rect x="78" y="26" width="44" height="42" rx="8" fill="url(#vg-g-steel)"/>
+                    <ellipse cx="100" cy="26" rx="22" ry="8" fill="#161c23"/>
+                    <rect x="52" y="60" width="96" height="72" rx="16" fill="url(#vg-g-slate)"/>
+                    <circle cx="66" cy="74" r="3.5" fill="#aab6c2"/>
+                    <circle cx="134" cy="74" r="3.5" fill="#aab6c2"/>
+                    <circle cx="66" cy="118" r="3.5" fill="#aab6c2"/>
+                    <circle cx="134" cy="118" r="3.5" fill="#aab6c2"/>
+                  </g>
+                  <circle cx="100" cy="96" r="11" fill="#3ddc84" opacity="0.35"/>
+                  <circle cx="100" cy="96" r="7" fill="url(#vg-g-green)"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Detection</p>
+                <h3 class="vgal-name" id="vgal-n3">Sensor</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> inductive proximity sensors on presses, CNC and conveyor end stops.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n4">
+              <span class="vgal-index">04 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s4" focusable="false">
+                  <title id="vgal-s4">Valve: clay drawing of a 1/2 inch ball valve</title>
+                  <ellipse cx="100" cy="178" rx="82" ry="9" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <rect x="18" y="92" width="164" height="18" rx="7" fill="url(#vg-g-steel)"/>
+                    <rect x="14" y="84" width="12" height="34" rx="4" fill="url(#vg-g-steel)"/>
+                    <rect x="174" y="84" width="12" height="34" rx="4" fill="url(#vg-g-steel)"/>
+                    <rect x="70" y="76" width="60" height="52" rx="14" fill="url(#vg-g-amber)"/>
+                    <rect x="93" y="42" width="14" height="40" rx="4" fill="url(#vg-g-steel)"/>
+                    <rect x="62" y="30" width="76" height="16" rx="8" fill="url(#vg-g-green)"/>
+                  </g>
+                  <path d="M78 36 H118" stroke="#fff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M80 112 H120" stroke="#fff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Flow control</p>
+                <h3 class="vgal-name" id="vgal-n4">Valve</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> isolating compressed air, water and steam lines during repairs.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n5">
+              <span class="vgal-index">05 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s5" focusable="false">
+                  <title id="vgal-s5">Motor: clay drawing of a three-phase induction motor</title>
+                  <ellipse cx="100" cy="178" rx="78" ry="9" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <rect x="26" y="70" width="118" height="62" rx="14" fill="url(#vg-g-slate)"/>
+                    <rect x="144" y="90" width="26" height="22" rx="4" fill="url(#vg-g-steel)"/>
+                    <rect x="168" y="78" width="9" height="46" rx="3" fill="url(#vg-g-steel)"/>
+                    <rect x="66" y="40" width="48" height="32" rx="7" fill="url(#vg-g-steel)"/>
+                    <rect x="44" y="132" width="16" height="12" rx="3" fill="#14171b"/>
+                    <rect x="114" y="132" width="16" height="12" rx="3" fill="#14171b"/>
+                  </g>
+                  <g fill="#2b3642" opacity="0.8">
+                    <rect x="42" y="78" width="5" height="46" rx="2"/>
+                    <rect x="56" y="78" width="5" height="46" rx="2"/>
+                    <rect x="70" y="78" width="5" height="46" rx="2"/>
+                    <rect x="84" y="78" width="5" height="46" rx="2"/>
+                    <rect x="98" y="78" width="5" height="46" rx="2"/>
+                    <rect x="112" y="78" width="5" height="46" rx="2"/>
+                  </g>
+                  <circle cx="78" cy="56" r="3" fill="#aab6c2"/>
+                  <circle cx="98" cy="56" r="3" fill="#aab6c2"/>
+                  <path d="M36 80 H128" stroke="#fff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Power</p>
+                <h3 class="vgal-name" id="vgal-n5">Motor</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> pumps, blowers, mixers and conveyors. Common ratings 0.75 to 22 kW.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n6">
+              <span class="vgal-index">06 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s6" focusable="false">
+                  <title id="vgal-s6">Gearbox: clay drawing of two meshing gears in a housing</title>
+                  <ellipse cx="100" cy="178" rx="82" ry="9" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <rect x="16" y="54" width="168" height="92" rx="20" fill="url(#vg-g-slate)"/>
+                    <circle cx="74" cy="100" r="34" fill="none" stroke="url(#vg-g-steel)" stroke-width="14" stroke-dasharray="7 7"/>
+                    <circle cx="74" cy="100" r="28" fill="url(#vg-g-steel)"/>
+                    <circle cx="74" cy="100" r="8" fill="#14171b"/>
+                    <circle cx="128" cy="100" r="28" fill="none" stroke="url(#vg-g-amber)" stroke-width="13" stroke-dasharray="6 6"/>
+                    <circle cx="128" cy="100" r="22" fill="url(#vg-g-amber)"/>
+                    <circle cx="128" cy="100" r="7" fill="#14171b"/>
+                  </g>
+                  <path d="M30 70 H90" stroke="#fff" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Transmission</p>
+                <h3 class="vgal-name" id="vgal-n6">Gearbox</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> mixers, extruders and hoists. Steps speed down and raises torque.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="vgal-item">
+            <article class="vgal-card" tabindex="0" data-vgal-card aria-labelledby="vgal-n7">
+              <span class="vgal-index">07 / 07</span>
+              <figure class="vgal-art">
+                <svg viewBox="0 0 200 200" role="img" aria-labelledby="vgal-s7" focusable="false">
+                  <title id="vgal-s7">O-ring: clay drawing of a rubber O-ring</title>
+                  <ellipse cx="100" cy="178" rx="58" ry="8" fill="#000" opacity="0.5"/>
+                  <g filter="url(#vg-f-soft)">
+                    <circle cx="100" cy="100" r="52" fill="none" stroke="url(#vg-g-rubber)" stroke-width="32"/>
+                  </g>
+                  <path d="M68 68 A 50 50 0 0 1 100 50" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="100" cy="100" r="52" fill="none" stroke="#000" stroke-opacity="0.25" stroke-width="2"/>
+                </svg>
+              </figure>
+              <div class="vgal-body">
+                <p class="vgal-cat">Sealing</p>
+                <h3 class="vgal-name" id="vgal-n7">O-ring</h3>
+                <p class="vgal-use"><strong>Typical use:</strong> sealing hydraulic cylinders, pumps and flanges. Replace on every teardown.</p>
+              </div>
+            </article>
+          </li>
+
+        </ol>
+      </div>
+
+      <nav class="vgal-controls" aria-label="Gallery navigation">
+        <button type="button" class="vgal-btn" data-vgal-prev aria-label="Previous part">&larr; Prev</button>
+        <div class="vgal-bar" role="progressbar" aria-label="Gallery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-vgal-bar>
+          <span class="vgal-bar-fill" data-vgal-fill></span>
+        </div>
+        <button type="button" class="vgal-btn" data-vgal-next aria-label="Next part">Next &rarr;</button>
+      </nav>
+
+    </div>
+  </div>
+</section>
+  <!-- v7-compare -->
+<!--
+  SpareSetu v7 section: Before and After comparison (owner: visual agent V7).
+  Drop-in fragment. Include in any page:
+    
+    
+  Mount point: any element with data-v7-compare. The JS auto-initialises it.
+  Dynamically inserted? Call window.SpareSetuV7Compare.init(element).
+-->
+<section class="v7c" data-v7-compare aria-labelledby="v7c-title">
+  <header class="v7c-head">
+    <p class="v7c-kicker">Before and after (पहले और बाद में)</p>
+    <h2 id="v7c-title" class="v7c-title">One small part, two very different days (एक छोटे पुर्ज़े से दो अलग दिन)</h2>
+    <p class="v7c-sub">Drag the divider to see the same breakdown handled the old way and the SpareSetu way. (डिवाइडर खींचकर देखें कि पुराना तरीका और SpareSetu तरीका कैसे अलग है।)</p>
+  </header>
+
+  <div class="v7c-stage" data-v7c-stage>
+
+    <!-- BEFORE panel (full width, sits underneath) -->
+    <div class="v7c-panel v7c-before" data-v7c-panel="before">
+      <span class="v7c-tag v7c-tag-before">Before (पहले)</span>
+      <svg class="v7c-art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="v7c-b-belt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b3a897"/>
+            <stop offset="1" stop-color="#6f6559"/>
+          </linearGradient>
+          <linearGradient id="v7c-b-body" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b9ad9c"/>
+            <stop offset="1" stop-color="#7a6f62"/>
+          </linearGradient>
+          <radialGradient id="v7c-b-stop" cx="0.35" cy="0.3" r="0.8">
+            <stop offset="0" stop-color="#ffb3ae"/>
+            <stop offset="0.5" stop-color="#e0605a"/>
+            <stop offset="1" stop-color="#8e2d29"/>
+          </radialGradient>
+          <linearGradient id="v7c-b-paper" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbf7ee"/>
+            <stop offset="1" stop-color="#e4dccb"/>
+          </linearGradient>
+          <filter id="v7c-b-soft" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+          </filter>
+        </defs>
+        <!-- backdrop clay tile -->
+        <rect x="8" y="8" width="384" height="244" rx="34" fill="#15191a"/>
+        <!-- stopped conveyor -->
+        <rect x="30" y="178" width="340" height="36" rx="18" fill="url(#v7c-b-belt)" filter="url(#v7c-b-soft)"/>
+        <circle cx="52" cy="196" r="9" fill="#554d43"/>
+        <circle cx="348" cy="196" r="9" fill="#554d43"/>
+        <path d="M70 186h260M70 206h260" stroke="#8d8273" stroke-width="3" stroke-dasharray="10 8" opacity="0.6"/>
+        <!-- machine body -->
+        <rect x="150" y="84" width="122" height="96" rx="26" fill="url(#v7c-b-body)" filter="url(#v7c-b-soft)"/>
+        <rect x="162" y="96" width="98" height="18" rx="9" fill="#ffffff" opacity="0.14"/>
+        <!-- red stop lamp -->
+        <circle cx="211" cy="66" r="15" fill="url(#v7c-b-stop)" filter="url(#v7c-b-soft)"/>
+        <ellipse cx="205" cy="60" rx="5" ry="3" fill="#fff" opacity="0.7"/>
+        <!-- stuck gear -->
+        <circle cx="94" cy="132" r="28" fill="#877b6c" filter="url(#v7c-b-soft)"/>
+        <circle cx="94" cy="132" r="28" fill="none" stroke="#5d5349" stroke-width="7" stroke-dasharray="6 7"/>
+        <circle cx="94" cy="132" r="11" fill="#4c4339"/>
+        <!-- X on the bearing -->
+        <path d="M84 122l20 20M104 122l-20 20" stroke="#e0605a" stroke-width="5" stroke-linecap="round"/>
+        <!-- paper ledger -->
+        <rect x="282" y="34" width="92" height="124" rx="12" fill="url(#v7c-b-paper)" filter="url(#v7c-b-soft)" transform="rotate(-4 328 96)"/>
+        <path d="M296 62h64M296 78h64M296 94h50M296 110h58M296 126h40" stroke="#b7ab98" stroke-width="3" stroke-linecap="round" transform="rotate(-4 328 96)"/>
+        <rect x="292" y="40" width="72" height="10" rx="5" fill="#c9bea9" transform="rotate(-4 328 96)"/>
+        <!-- red "3 DAYS" stamp -->
+        <g transform="rotate(-14 326 118)">
+          <rect x="290" y="106" width="76" height="26" rx="6" fill="none" stroke="#e0605a" stroke-width="3"/>
+          <text x="328" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="800" fill="#e0605a">3 DAYS</text>
+        </g>
+        <!-- phone with ringing waves -->
+        <rect x="40" y="46" width="52" height="84" rx="14" fill="#8a7e6f" filter="url(#v7c-b-soft)"/>
+        <rect x="48" y="58" width="36" height="52" rx="6" fill="#2b2a26"/>
+        <path d="M30 70q-8 12 0 24M18 62q-14 20 0 40" fill="none" stroke="#e0605a" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+      </svg>
+      <ul class="v7c-facts">
+        <li><span class="v7c-dot v7c-dot-bad" aria-hidden="true"></span>Line stopped 3 days (3 दिन तक लाइन बंद)</li>
+        <li><span class="v7c-dot v7c-dot-bad" aria-hidden="true"></span>Paper ledger, searched by hand (कागज़ के रजिस्टर से हाथ से खोज)</li>
+        <li><span class="v7c-dot v7c-dot-bad" aria-hidden="true"></span>Phone calls to many dealers (कई डीलरों को फ़ोन कॉल)</li>
+      </ul>
+    </div>
+
+    <!-- AFTER panel (clipped by --v7c-pos from the left edge) -->
+    <div class="v7c-panel v7c-after" data-v7c-panel="after">
+      <span class="v7c-tag v7c-tag-after">After (बाद में)</span>
+      <svg class="v7c-art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="v7c-a-belt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5ff0a6"/>
+            <stop offset="1" stop-color="#1c9a5b"/>
+          </linearGradient>
+          <linearGradient id="v7c-a-body" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7ff5b8"/>
+            <stop offset="1" stop-color="#1f8f57"/>
+          </linearGradient>
+          <radialGradient id="v7c-a-lamp" cx="0.35" cy="0.3" r="0.8">
+            <stop offset="0" stop-color="#e9fff3"/>
+            <stop offset="0.5" stop-color="#3ddc84"/>
+            <stop offset="1" stop-color="#17703f"/>
+          </radialGradient>
+          <linearGradient id="v7c-a-van" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fbfff9"/>
+            <stop offset="1" stop-color="#cfe9d8"/>
+          </linearGradient>
+          <radialGradient id="v7c-a-bearing" cx="0.4" cy="0.35" r="0.8">
+            <stop offset="0" stop-color="#e8f7ff"/>
+            <stop offset="1" stop-color="#7d93a6"/>
+          </radialGradient>
+          <filter id="v7c-a-soft" x="-20%" y="-20%" width="140%" height="150%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+          </filter>
+        </defs>
+        <!-- backdrop clay tile -->
+        <rect x="8" y="8" width="384" height="244" rx="34" fill="#0b1a10"/>
+        <!-- running conveyor with direction chevrons -->
+        <rect x="30" y="178" width="340" height="36" rx="18" fill="url(#v7c-a-belt)" filter="url(#v7c-a-soft)"/>
+        <circle cx="52" cy="196" r="9" fill="#11532f"/>
+        <circle cx="348" cy="196" r="9" fill="#11532f"/>
+        <path d="M120 196l10-8v16zM200 196l10-8v16zM280 196l10-8v16z" fill="#e9fff3" opacity="0.8"/>
+        <!-- machine with green lamp -->
+        <rect x="150" y="84" width="122" height="96" rx="26" fill="url(#v7c-a-body)" filter="url(#v7c-a-soft)"/>
+        <rect x="162" y="96" width="98" height="18" rx="9" fill="#ffffff" opacity="0.18"/>
+        <circle cx="211" cy="66" r="15" fill="url(#v7c-a-lamp)" filter="url(#v7c-a-soft)"/>
+        <ellipse cx="205" cy="60" rx="5" ry="3" fill="#fff" opacity="0.8"/>
+        <!-- new bearing (clay donut) -->
+        <circle cx="94" cy="128" r="26" fill="url(#v7c-a-bearing)" filter="url(#v7c-a-soft)"/>
+        <circle cx="94" cy="128" r="10" fill="#0b1a10"/>
+        <circle cx="94" cy="128" r="16" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3"/>
+        <!-- phone with digital request card -->
+        <rect x="40" y="46" width="52" height="84" rx="14" fill="#3ddc84" filter="url(#v7c-a-soft)"/>
+        <rect x="48" y="58" width="36" height="52" rx="6" fill="#0d2416"/>
+        <rect x="53" y="66" width="26" height="6" rx="3" fill="#3ddc84"/>
+        <rect x="53" y="78" width="26" height="6" rx="3" fill="#2a6e48"/>
+        <circle cx="66" cy="98" r="8" fill="#3ddc84"/>
+        <path d="M62 98l3 3 5-6" fill="none" stroke="#052a14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- delivery van -->
+        <g filter="url(#v7c-a-soft)">
+          <rect x="284" y="112" width="84" height="46" rx="12" fill="url(#v7c-a-van)"/>
+          <path d="M368 124h14q8 0 10 8v18h-24z" fill="#dff5e8"/>
+          <rect x="374" y="128" width="12" height="10" rx="3" fill="#2b7a4f"/>
+          <rect x="292" y="122" width="48" height="14" rx="6" fill="#3ddc84"/>
+          <circle cx="302" cy="162" r="10" fill="#0d2416"/>
+          <circle cx="362" cy="162" r="10" fill="#0d2416"/>
+          <circle cx="302" cy="162" r="4" fill="#9fb8a8"/>
+          <circle cx="362" cy="162" r="4" fill="#9fb8a8"/>
+        </g>
+        <!-- 40 min badge -->
+        <g transform="translate(286 44)">
+          <rect width="86" height="40" rx="20" fill="#ffb020" filter="url(#v7c-a-soft)"/>
+          <text x="43" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#2a1d00">40 min</text>
+        </g>
+      </svg>
+      <ul class="v7c-facts">
+        <li><span class="v7c-dot v7c-dot-good" aria-hidden="true"></span>Matched in 40 minutes (40 मिनट में मिला)</li>
+        <li><span class="v7c-dot v7c-dot-good" aria-hidden="true"></span>Digital request in one tap (एक टैप में डिजिटल अनुरोध)</li>
+        <li><span class="v7c-dot v7c-dot-good" aria-hidden="true"></span>Delivered same day (उसी दिन डिलीवरी)</li>
+      </ul>
+    </div>
+
+    <!-- Divider: role slider, pointer and keyboard -->
+    <div class="v7c-divider" data-v7c-divider role="slider" tabindex="0"
+         aria-label="Compare before and after (पहले और बाद की तुलना करें)"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+         aria-valuetext="50% after shown">
+      <span class="v7c-knob" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" focusable="false">
+          <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <p class="v7c-hint">Drag, tap, or focus the handle and use the arrow keys, Home and End. (खींचें, टैप करें, या हैंडल पर फ़ोकस करके ← → दबाएँ।)</p>
+</section>
+  <!-- v8-factory3d -->
+  <!-- Pinned factory section. The stage mounts on entry and disposes on exit.
+       Captions appear at data-at 0.2 (the line), 0.5 (the stock) and 0.8 (the delivery). -->
+  <section class="v8-factory3d" data-pin-story data-pin-steps="3"
+           data-label="Clay-style 3D factory: a conveyor line, stacked stock crates and a delivery bay"
+           aria-labelledby="v8-factory3d-title">
+    <header class="v8-factory3d__head" data-reveal="up">
+      <p class="v8-factory3d__eyebrow">From the floor to the field</p>
+      <h2 class="v8-factory3d__title" id="v8-factory3d-title">Follow one spare from the line to your machine</h2>
+      <p class="v8-factory3d__lede">Scroll to walk the factory: the line makes the part, the stock holds it, and the delivery gets it to the plant that needs it.</p>
+    </header>
+
+    <div class="pin-stage">
+      <div class="v8-factory3d__stage" aria-label="Clay-style 3D factory scene"></div>
+
+      <ol class="v8-factory3d__captions" aria-label="Story steps">
+        <li class="v8-factory3d__caption" data-at="0.2">
+          <span class="v8-factory3d__caption-step">01 / 03</span>
+          <span class="v8-factory3d__caption-title">The line</span>
+          <span class="v8-factory3d__caption-body">Bearings, belts, sensors and seals come off the line as the conveyor runs.</span>
+        </li>
+        <li class="v8-factory3d__caption" data-at="0.5">
+          <span class="v8-factory3d__caption-step">02 / 03</span>
+          <span class="v8-factory3d__caption-title">The stock</span>
+          <span class="v8-factory3d__caption-body">Every part is counted and stacked against its machine before it moves.</span>
+        </li>
+        <li class="v8-factory3d__caption" data-at="0.8">
+          <span class="v8-factory3d__caption-step">03 / 03</span>
+          <span class="v8-factory3d__caption-title">The delivery</span>
+          <span class="v8-factory3d__caption-body">Crates leave the bay with the spare already matched to the plant waiting for it.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  
+  <!-- v9-parts3d -->
+<!-- v9-parts3d: pinned, scroll-scrubbed 360-degree clay model of one spare part at a time.
+     Markup only. The host page loads the stylesheet and the module:
+       
+       
+     (paths are relative to web/, where the pages live). Data is synthetic demo data. -->
+<section class="v9-parts3d" id="v9-parts3d" aria-labelledby="v9-parts3d-title">
+  <header class="v9-parts3d__head">
+    <p class="v9-parts3d__eyebrow">Spare parts, shown physically</p>
+    <h2 class="v9-parts3d__title" id="v9-parts3d-title">Turn each part in your hand</h2>
+    <p class="v9-parts3d__lede">Scroll to turn one part through a full 360&deg;. Pick a part from the list to jump to it. Each card lists its bore, width and typical use.</p>
+  </header>
+
+  <div class="v9-parts3d__track" data-role="track">
+    <div class="v9-parts3d__sticky">
+      <nav class="v9-parts3d__list" data-role="list" aria-label="Spare parts">
+        <ul data-role="items"></ul>
+      </nav>
+
+      <div class="v9-parts3d__stage">
+        <div class="v9-parts3d__canvas" data-role="canvas"></div>
+        <div class="v9-parts3d__hud" data-role="turn-wrap">
+          <label class="v9-parts3d__hint" for="v9-parts3d-turn">Turn</label>
+          <input class="v9-parts3d__turn" id="v9-parts3d-turn" data-role="turn" type="range" min="0" max="360" step="1" value="0" aria-label="Part rotation in degrees">
+          <output class="v9-parts3d__angle" data-role="angle" for="v9-parts3d-turn">0&deg;</output>
+        </div>
+      </div>
+
+      <aside class="v9-parts3d__card" data-role="card" aria-live="polite"></aside>
+    </div>
+  </div>
+
+  <div class="v9-parts3d__select-wrap" data-role="select-wrap" hidden>
+    <label class="v9-parts3d__select-label" for="v9-parts3d-select">Choose a part</label>
+    <select class="v9-parts3d__select" id="v9-parts3d-select" data-role="select"></select>
+  </div>
+</section>
+  <!-- cluster map (web/js/map.js) -->
+  <section id="map-root" class="map-root" aria-labelledby="map-title">
+    <header class="map-head">
+      <p class="eyebrow">Cluster map</p>
+      <h2 id="map-title">Where the parts are, and where they are needed</h2>
+      <p class="map-intro">Three synthetic industrial clusters, drawn from the factory and supplier coordinates. Each panel is scaled to its own cluster, so compare distances within a panel. Select a dot to see its details. Dashed lines are active requests moving from a supplier to a factory. Use Tab to reach each dot, Enter to select it, and arrow keys to move between dots.</p>
+    </header>
+
+    <div class="map-layout">
+      <div class="map-stage">
+        <div class="map-grid" data-cluster-grid></div>
+
+        <ul class="map-legend" aria-label="Map legend">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="5" class="lg-factory"/></svg>
+            Factory (buyer)
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><polygon points="10,3 17,10 10,17 3,10" class="lg-verified"/></svg>
+            Verified supplier
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><polygon points="10,3 17,10 10,17 3,10" class="lg-unverified"/></svg>
+            Supplier, not verified
+          </li>
+          <li>
+            <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true" focusable="false"><line x1="1" y1="8" x2="25" y2="8" class="lg-flow"/></svg>
+            Active request, supplier to factory
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3" class="lg-hub"/></svg>
+            Cluster centre
+          </li>
+        </ul>
+
+        <p class="map-status" data-map-status role="status">Loading map data&hellip;</p>
+      </div>
+
+      <aside class="map-card" data-map-card aria-live="polite" aria-label="Selected point details">
+        <p class="muted">Select a dot to see its details.</p>
+      </aside>
+    </div>
+  </section>
+  </main>
+
+  <!-- SpareSetu site footer (v10). Fragment: inject inside <body> or a container. Owner: visual agent v10.
+     Styles: web/sections/v10-footer.css. Behaviour: web/sections/v10-footer.js (ES module). -->
+<footer class="sv10-footer" id="sv10-footer" lang="en" aria-labelledby="sv10-title" data-lang="en">
+  <div class="sv10-gears" aria-hidden="true">
+    <svg class="sv10-gears-svg" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        <radialGradient id="sv10-clay" cx="32%" cy="26%" r="78%">
+          <stop offset="0%" stop-color="#6fb88c"/>
+          <stop offset="38%" stop-color="#2f5a42"/>
+          <stop offset="100%" stop-color="#0b1a12"/>
+        </radialGradient>
+        <radialGradient id="sv10-clay-face" cx="35%" cy="28%" r="70%">
+          <stop offset="0%" stop-color="#3f7255" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#0d1f16" stop-opacity="0.2"/>
+        </radialGradient>
+        <radialGradient id="sv10-clay-hub" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#b7f5d2"/>
+          <stop offset="45%" stop-color="#3ddc84"/>
+          <stop offset="100%" stop-color="#14583a"/>
+        </radialGradient>
+        <radialGradient id="sv10-clay-brg" cx="35%" cy="28%" r="80%">
+          <stop offset="0%" stop-color="#8fd6ad"/>
+          <stop offset="55%" stop-color="#2a5140"/>
+          <stop offset="100%" stop-color="#08140e"/>
+        </radialGradient>
+        <radialGradient id="sv10-clay-ball" cx="34%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#e9fff3"/>
+          <stop offset="40%" stop-color="#7ef0b0"/>
+          <stop offset="100%" stop-color="#17603d"/>
+        </radialGradient>
+        <filter id="sv10-clay-drop" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000000" flood-opacity="0.75"/>
+        </filter>
+      </defs>
+      <g class="sv10-gear g1" data-dir="1" data-speed="1" transform="translate(110 112)">
+        <g class="sv10-rot">
+          <path class="sv10-gear-body" d="M64.0 0.0L77.5 8.7L76.0 17.4L60.4 21.1L57.7 27.8L66.0 41.5L61.0 48.6L45.3 45.3L39.9 50.0L41.5 66.0L33.8 70.3L21.1 60.4L14.2 62.4L8.7 77.5L0.0 78.0L-7.2 63.6L-14.2 62.4L-25.8 73.6L-33.8 70.3L-34.1 54.2L-39.9 50.0L-55.2 55.2L-61.0 48.6L-54.2 34.1L-57.7 27.8L-73.6 25.8L-76.0 17.4L-63.6 7.2L-64.0 0.0L-77.5 -8.7L-76.0 -17.4L-60.4 -21.1L-57.7 -27.8L-66.0 -41.5L-61.0 -48.6L-45.3 -45.3L-39.9 -50.0L-41.5 -66.0L-33.8 -70.3L-21.1 -60.4L-14.2 -62.4L-8.7 -77.5L-0.0 -78.0L7.2 -63.6L14.2 -62.4L25.8 -73.6L33.8 -70.3L34.1 -54.2L39.9 -50.0L55.2 -55.2L61.0 -48.6L54.2 -34.1L57.7 -27.8L73.6 -25.8L76.0 -17.4L63.6 -7.2Z"/>
+          <circle class="sv10-gear-face" r="56.2"/>
+          <rect x="-7.0" y="-48.4" width="14.0" height="48.4" rx="7.0" transform="rotate(0)" class="sv10-spoke"/>
+          <rect x="-7.0" y="-48.4" width="14.0" height="48.4" rx="7.0" transform="rotate(60)" class="sv10-spoke"/>
+          <rect x="-7.0" y="-48.4" width="14.0" height="48.4" rx="7.0" transform="rotate(120)" class="sv10-spoke"/>
+          <rect x="-7.0" y="-48.4" width="14.0" height="48.4" rx="7.0" transform="rotate(180)" class="sv10-spoke"/>
+          <rect x="-7.0" y="-48.4" width="14.0" height="48.4" rx="7.0" transform="rotate(240)" class="sv10-spoke"/>
+          <rect x="-7.0" y="-48.4" width="14.0" height="48.4" rx="7.0" transform="rotate(300)" class="sv10-spoke"/>
+          <circle class="sv10-hub" r="22"/>
+          <circle class="sv10-hub-hi" r="10" cy="-5.5"/>
+        </g>
+      </g>
+      <g class="sv10-gear sv10-bearing" data-dir="-1" data-speed="1.2" transform="translate(212 126)">
+        <g class="sv10-rot">
+          <circle class="sv10-brg-outer" r="40"/>
+          <circle class="sv10-brg-track" r="34.4"/>
+          <circle class="sv10-ball" cx="31.0" cy="0.0" r="5.6"/>
+          <circle class="sv10-ball" cx="21.9" cy="21.9" r="5.6"/>
+          <circle class="sv10-ball" cx="0.0" cy="31.0" r="5.6"/>
+          <circle class="sv10-ball" cx="-21.9" cy="21.9" r="5.6"/>
+          <circle class="sv10-ball" cx="-31.0" cy="0.0" r="5.6"/>
+          <circle class="sv10-ball" cx="-21.9" cy="-21.9" r="5.6"/>
+          <circle class="sv10-ball" cx="-0.0" cy="-31.0" r="5.6"/>
+          <circle class="sv10-ball" cx="21.9" cy="-21.9" r="5.6"/>
+          <circle class="sv10-brg-inner" r="22.0"/>
+          <circle class="sv10-brg-bore" r="12.1"/>
+        </g>
+      </g>
+      <g class="sv10-gear g2" data-dir="-1" data-speed="1.4" transform="translate(292 128)">
+        <g class="sv10-rot">
+          <path class="sv10-gear-body" d="M44.0 0.0L53.3 8.4L51.4 16.7L39.2 20.0L35.6 25.9L38.2 38.2L31.7 43.7L20.0 39.2L13.6 41.8L8.4 53.3L0.0 54.0L-6.9 43.5L-13.6 41.8L-24.5 48.1L-31.7 43.7L-31.1 31.1L-35.6 25.9L-48.1 24.5L-51.4 16.7L-43.5 6.9L-44.0 0.0L-53.3 -8.4L-51.4 -16.7L-39.2 -20.0L-35.6 -25.9L-38.2 -38.2L-31.7 -43.7L-20.0 -39.2L-13.6 -41.8L-8.4 -53.3L-0.0 -54.0L6.9 -43.5L13.6 -41.8L24.5 -48.1L31.7 -43.7L31.1 -31.1L35.6 -25.9L48.1 -24.5L51.4 -16.7L43.5 -6.9Z"/>
+          <circle class="sv10-gear-face" r="38.9"/>
+          <rect x="-4.9" y="-33.5" width="9.7" height="33.5" rx="4.9" transform="rotate(0)" class="sv10-spoke"/>
+          <rect x="-4.9" y="-33.5" width="9.7" height="33.5" rx="4.9" transform="rotate(60)" class="sv10-spoke"/>
+          <rect x="-4.9" y="-33.5" width="9.7" height="33.5" rx="4.9" transform="rotate(120)" class="sv10-spoke"/>
+          <rect x="-4.9" y="-33.5" width="9.7" height="33.5" rx="4.9" transform="rotate(180)" class="sv10-spoke"/>
+          <rect x="-4.9" y="-33.5" width="9.7" height="33.5" rx="4.9" transform="rotate(240)" class="sv10-spoke"/>
+          <rect x="-4.9" y="-33.5" width="9.7" height="33.5" rx="4.9" transform="rotate(300)" class="sv10-spoke"/>
+          <circle class="sv10-hub" r="15"/>
+          <circle class="sv10-hub-hi" r="7" cy="-3.8"/>
+        </g>
+      </g>
+      <g class="sv10-gear sv10-bearing" data-dir="1" data-speed="1.6" transform="translate(372 104)">
+        <g class="sv10-rot">
+          <circle class="sv10-brg-outer" r="28"/>
+          <circle class="sv10-brg-track" r="24.1"/>
+          <circle class="sv10-ball" cx="21.7" cy="0.0" r="3.9"/>
+          <circle class="sv10-ball" cx="15.3" cy="15.3" r="3.9"/>
+          <circle class="sv10-ball" cx="0.0" cy="21.7" r="3.9"/>
+          <circle class="sv10-ball" cx="-15.3" cy="15.3" r="3.9"/>
+          <circle class="sv10-ball" cx="-21.7" cy="0.0" r="3.9"/>
+          <circle class="sv10-ball" cx="-15.3" cy="-15.3" r="3.9"/>
+          <circle class="sv10-ball" cx="-0.0" cy="-21.7" r="3.9"/>
+          <circle class="sv10-ball" cx="15.3" cy="-15.3" r="3.9"/>
+          <circle class="sv10-brg-inner" r="15.4"/>
+          <circle class="sv10-brg-bore" r="8.5"/>
+        </g>
+      </g>
+      <g class="sv10-gear g3" data-dir="1" data-speed="0.6" transform="translate(520 100)">
+        <g class="sv10-rot">
+          <path class="sv10-gear-body" d="M78.0 0.0L91.6 8.0L90.6 16.0L75.3 20.2L73.3 26.7L83.4 38.9L79.7 46.0L63.9 44.7L59.8 50.1L65.1 65.1L59.1 70.5L44.7 63.9L39.0 67.5L38.9 83.4L31.5 86.5L20.2 75.3L13.5 76.8L8.0 91.6L0.0 92.0L-6.8 77.7L-13.5 76.8L-23.8 88.9L-31.5 86.5L-33.0 70.7L-39.0 67.5L-52.8 75.4L-59.1 70.5L-55.2 55.2L-59.8 50.1L-75.4 52.8L-79.7 46.0L-70.7 33.0L-73.3 26.7L-88.9 23.8L-90.6 16.0L-77.7 6.8L-78.0 0.0L-91.6 -8.0L-90.6 -16.0L-75.3 -20.2L-73.3 -26.7L-83.4 -38.9L-79.7 -46.0L-63.9 -44.7L-59.8 -50.1L-65.1 -65.1L-59.1 -70.5L-44.7 -63.9L-39.0 -67.5L-38.9 -83.4L-31.5 -86.5L-20.2 -75.3L-13.5 -76.8L-8.0 -91.6L-0.0 -92.0L6.8 -77.7L13.5 -76.8L23.8 -88.9L31.5 -86.5L33.0 -70.7L39.0 -67.5L52.8 -75.4L59.1 -70.5L55.2 -55.2L59.8 -50.1L75.4 -52.8L79.7 -46.0L70.7 -33.0L73.3 -26.7L88.9 -23.8L90.6 -16.0L77.7 -6.8Z"/>
+          <circle class="sv10-gear-face" r="66.2"/>
+          <rect x="-8.3" y="-57.0" width="16.6" height="57.0" rx="8.3" transform="rotate(0)" class="sv10-spoke"/>
+          <rect x="-8.3" y="-57.0" width="16.6" height="57.0" rx="8.3" transform="rotate(60)" class="sv10-spoke"/>
+          <rect x="-8.3" y="-57.0" width="16.6" height="57.0" rx="8.3" transform="rotate(120)" class="sv10-spoke"/>
+          <rect x="-8.3" y="-57.0" width="16.6" height="57.0" rx="8.3" transform="rotate(180)" class="sv10-spoke"/>
+          <rect x="-8.3" y="-57.0" width="16.6" height="57.0" rx="8.3" transform="rotate(240)" class="sv10-spoke"/>
+          <rect x="-8.3" y="-57.0" width="16.6" height="57.0" rx="8.3" transform="rotate(300)" class="sv10-spoke"/>
+          <circle class="sv10-hub" r="26"/>
+          <circle class="sv10-hub-hi" r="12" cy="-6.5"/>
+        </g>
+      </g>
+      <g class="sv10-gear sv10-bearing" data-dir="-1" data-speed="0.9" transform="translate(652 126)">
+        <g class="sv10-rot">
+          <circle class="sv10-brg-outer" r="46"/>
+          <circle class="sv10-brg-track" r="39.6"/>
+          <circle class="sv10-ball" cx="35.6" cy="0.0" r="6.4"/>
+          <circle class="sv10-ball" cx="25.2" cy="25.2" r="6.4"/>
+          <circle class="sv10-ball" cx="0.0" cy="35.6" r="6.4"/>
+          <circle class="sv10-ball" cx="-25.2" cy="25.2" r="6.4"/>
+          <circle class="sv10-ball" cx="-35.6" cy="0.0" r="6.4"/>
+          <circle class="sv10-ball" cx="-25.2" cy="-25.2" r="6.4"/>
+          <circle class="sv10-ball" cx="-0.0" cy="-35.6" r="6.4"/>
+          <circle class="sv10-ball" cx="25.2" cy="-25.2" r="6.4"/>
+          <circle class="sv10-brg-inner" r="25.3"/>
+          <circle class="sv10-brg-bore" r="13.9"/>
+        </g>
+      </g>
+      <g class="sv10-gear g4" data-dir="1" data-speed="1.1" transform="translate(764 112)">
+        <g class="sv10-rot">
+          <path class="sv10-gear-body" d="M50.0 0.0L59.5 7.8L58.0 15.5L46.2 19.1L43.3 25.0L47.6 36.5L42.4 42.4L30.4 39.7L25.0 43.3L23.0 55.4L15.5 58.0L6.5 49.6L0.0 50.0L-7.8 59.5L-15.5 58.0L-19.1 46.2L-25.0 43.3L-36.5 47.6L-42.4 42.4L-39.7 30.4L-43.3 25.0L-55.4 23.0L-58.0 15.5L-49.6 6.5L-50.0 0.0L-59.5 -7.8L-58.0 -15.5L-46.2 -19.1L-43.3 -25.0L-47.6 -36.5L-42.4 -42.4L-30.4 -39.7L-25.0 -43.3L-23.0 -55.4L-15.5 -58.0L-6.5 -49.6L-0.0 -50.0L7.8 -59.5L15.5 -58.0L19.1 -46.2L25.0 -43.3L36.5 -47.6L42.4 -42.4L39.7 -30.4L43.3 -25.0L55.4 -23.0L58.0 -15.5L49.6 -6.5Z"/>
+          <circle class="sv10-gear-face" r="43.2"/>
+          <rect x="-5.4" y="-37.2" width="10.8" height="37.2" rx="5.4" transform="rotate(0)" class="sv10-spoke"/>
+          <rect x="-5.4" y="-37.2" width="10.8" height="37.2" rx="5.4" transform="rotate(60)" class="sv10-spoke"/>
+          <rect x="-5.4" y="-37.2" width="10.8" height="37.2" rx="5.4" transform="rotate(120)" class="sv10-spoke"/>
+          <rect x="-5.4" y="-37.2" width="10.8" height="37.2" rx="5.4" transform="rotate(180)" class="sv10-spoke"/>
+          <rect x="-5.4" y="-37.2" width="10.8" height="37.2" rx="5.4" transform="rotate(240)" class="sv10-spoke"/>
+          <rect x="-5.4" y="-37.2" width="10.8" height="37.2" rx="5.4" transform="rotate(300)" class="sv10-spoke"/>
+          <circle class="sv10-hub" r="17"/>
+          <circle class="sv10-hub-hi" r="8" cy="-4.3"/>
+        </g>
+      </g>
+      <g class="sv10-gear g5" data-dir="-1" data-speed="1.8" transform="translate(856 134)">
+        <g class="sv10-rot">
+          <path class="sv10-gear-body" d="M31.0 0.0L39.4 6.9L37.6 13.7L26.8 15.5L23.7 19.9L25.7 30.6L20.0 34.6L10.6 29.1L5.4 30.5L0.0 40.0L-6.9 39.4L-10.6 29.1L-15.5 26.8L-25.7 30.6L-30.6 25.7L-26.8 15.5L-29.1 10.6L-39.4 6.9L-40.0 0.0L-30.5 -5.4L-29.1 -10.6L-34.6 -20.0L-30.6 -25.7L-19.9 -23.7L-15.5 -26.8L-13.7 -37.6L-6.9 -39.4L-0.0 -31.0L5.4 -30.5L13.7 -37.6L20.0 -34.6L19.9 -23.7L23.7 -19.9L34.6 -20.0L37.6 -13.7L30.5 -5.4Z"/>
+          <circle class="sv10-gear-face" r="28.8"/>
+          <rect x="-3.6" y="-24.8" width="7.2" height="24.8" rx="3.6" transform="rotate(0)" class="sv10-spoke"/>
+          <rect x="-3.6" y="-24.8" width="7.2" height="24.8" rx="3.6" transform="rotate(60)" class="sv10-spoke"/>
+          <rect x="-3.6" y="-24.8" width="7.2" height="24.8" rx="3.6" transform="rotate(120)" class="sv10-spoke"/>
+          <rect x="-3.6" y="-24.8" width="7.2" height="24.8" rx="3.6" transform="rotate(180)" class="sv10-spoke"/>
+          <rect x="-3.6" y="-24.8" width="7.2" height="24.8" rx="3.6" transform="rotate(240)" class="sv10-spoke"/>
+          <rect x="-3.6" y="-24.8" width="7.2" height="24.8" rx="3.6" transform="rotate(300)" class="sv10-spoke"/>
+          <circle class="sv10-hub" r="11"/>
+          <circle class="sv10-hub-hi" r="5" cy="-2.8"/>
+        </g>
+      </g>
+      <g class="sv10-gear sv10-bearing" data-dir="1" data-speed="1.4" transform="translate(944 108)">
+        <g class="sv10-rot">
+          <circle class="sv10-brg-outer" r="34"/>
+          <circle class="sv10-brg-track" r="29.2"/>
+          <circle class="sv10-ball" cx="26.4" cy="0.0" r="4.8"/>
+          <circle class="sv10-ball" cx="18.6" cy="18.6" r="4.8"/>
+          <circle class="sv10-ball" cx="0.0" cy="26.4" r="4.8"/>
+          <circle class="sv10-ball" cx="-18.6" cy="18.6" r="4.8"/>
+          <circle class="sv10-ball" cx="-26.4" cy="0.0" r="4.8"/>
+          <circle class="sv10-ball" cx="-18.6" cy="-18.6" r="4.8"/>
+          <circle class="sv10-ball" cx="-0.0" cy="-26.4" r="4.8"/>
+          <circle class="sv10-ball" cx="18.6" cy="-18.6" r="4.8"/>
+          <circle class="sv10-brg-inner" r="18.7"/>
+          <circle class="sv10-brg-bore" r="10.3"/>
+        </g>
+      </g>
+      <g class="sv10-gear g6" data-dir="1" data-speed="0.7" transform="translate(1062 98)">
+        <g class="sv10-rot">
+          <path class="sv10-gear-body" d="M70.0 0.0L83.6 8.2L82.4 16.4L67.0 20.3L64.7 26.8L74.1 39.6L69.8 46.7L54.1 44.4L49.5 49.5L53.3 64.9L46.7 69.8L33.0 61.7L26.8 64.7L24.4 80.4L16.4 82.4L6.9 69.7L0.0 70.0L-8.2 83.6L-16.4 82.4L-20.3 67.0L-26.8 64.7L-39.6 74.1L-46.7 69.8L-44.4 54.1L-49.5 49.5L-64.9 53.3L-69.8 46.7L-61.7 33.0L-64.7 26.8L-80.4 24.4L-82.4 16.4L-69.7 6.9L-70.0 0.0L-83.6 -8.2L-82.4 -16.4L-67.0 -20.3L-64.7 -26.8L-74.1 -39.6L-69.8 -46.7L-54.1 -44.4L-49.5 -49.5L-53.3 -64.9L-46.7 -69.8L-33.0 -61.7L-26.8 -64.7L-24.4 -80.4L-16.4 -82.4L-6.9 -69.7L-0.0 -70.0L8.2 -83.6L16.4 -82.4L20.3 -67.0L26.8 -64.7L39.6 -74.1L46.7 -69.8L44.4 -54.1L49.5 -49.5L64.9 -53.3L69.8 -46.7L61.7 -33.0L64.7 -26.8L80.4 -24.4L82.4 -16.4L69.7 -6.9Z"/>
+          <circle class="sv10-gear-face" r="60.5"/>
+          <rect x="-7.6" y="-52.1" width="15.1" height="52.1" rx="7.6" transform="rotate(0)" class="sv10-spoke"/>
+          <rect x="-7.6" y="-52.1" width="15.1" height="52.1" rx="7.6" transform="rotate(60)" class="sv10-spoke"/>
+          <rect x="-7.6" y="-52.1" width="15.1" height="52.1" rx="7.6" transform="rotate(120)" class="sv10-spoke"/>
+          <rect x="-7.6" y="-52.1" width="15.1" height="52.1" rx="7.6" transform="rotate(180)" class="sv10-spoke"/>
+          <rect x="-7.6" y="-52.1" width="15.1" height="52.1" rx="7.6" transform="rotate(240)" class="sv10-spoke"/>
+          <rect x="-7.6" y="-52.1" width="15.1" height="52.1" rx="7.6" transform="rotate(300)" class="sv10-spoke"/>
+          <circle class="sv10-hub" r="24"/>
+          <circle class="sv10-hub-hi" r="11" cy="-6.0"/>
+        </g>
+      </g>
+      <g class="sv10-gear sv10-bearing" data-dir="-1" data-speed="2" transform="translate(1162 132)">
+        <g class="sv10-rot">
+          <circle class="sv10-brg-outer" r="22"/>
+          <circle class="sv10-brg-track" r="18.9"/>
+          <circle class="sv10-ball" cx="17.1" cy="0.0" r="3.1"/>
+          <circle class="sv10-ball" cx="12.1" cy="12.1" r="3.1"/>
+          <circle class="sv10-ball" cx="0.0" cy="17.1" r="3.1"/>
+          <circle class="sv10-ball" cx="-12.1" cy="12.1" r="3.1"/>
+          <circle class="sv10-ball" cx="-17.1" cy="0.0" r="3.1"/>
+          <circle class="sv10-ball" cx="-12.1" cy="-12.1" r="3.1"/>
+          <circle class="sv10-ball" cx="-0.0" cy="-17.1" r="3.1"/>
+          <circle class="sv10-ball" cx="12.1" cy="-12.1" r="3.1"/>
+          <circle class="sv10-brg-inner" r="12.1"/>
+          <circle class="sv10-brg-bore" r="6.7"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="sv10-inner">
+    <section class="sv10-brand" aria-label="SpareSetu">
+      <h2 class="sv10-title" id="sv10-title">SpareSetu</h2>
+      <p class="sv10-tagline" data-i18n="tagline">Find the spare part nearby. Cut downtime.</p>
+    </section>
+
+    <nav class="sv10-nav" aria-label="Footer">
+      <h3 class="sv10-heading" data-i18n="linksHeading">Explore</h3>
+      <ul class="sv10-links">
+        <li><a href="factory.html" data-i18n="factory">Factory</a></li>
+        <li><a href="supplier.html" data-i18n="supplier">Supplier</a></li>
+        <li><a href="ops.html" data-i18n="ops">Ops</a></li>
+        <li><a href="#map-root" data-i18n="map">Map</a></li>
+      </ul>
+    </nav>
+
+    <section class="sv10-contact" aria-labelledby="sv10-contact-h">
+      <h3 class="sv10-heading" id="sv10-contact-h" data-i18n="contactHeading">Contact</h3>
+      <p class="sv10-placeholder" data-i18n="contactPending">Contact details will be added here.</p>
+      <p class="sv10-placeholder"><span data-i18n="phoneLabel">Phone</span>: <span class="sv10-mask" data-i18n="notSet">not set</span></p>
+      <p class="sv10-placeholder"><span data-i18n="emailLabel">Email</span>: <span class="sv10-mask" data-i18n="notSet">not set</span></p>
+    </section>
+
+    <div class="sv10-controls">
+      <div class="sv10-lang" role="group" aria-labelledby="sv10-lang-h">
+        <span class="sv10-heading sv10-heading-inline" id="sv10-lang-h" data-i18n="langHeading">Language</span>
+        <button type="button" class="sv10-lang-btn" data-lang-option="en" aria-pressed="true" lang="en">English</button>
+        <button type="button" class="sv10-lang-btn" data-lang-option="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+      </div>
+      <button type="button" class="sv10-totop" data-action="top">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5l-7 7h4v7h6v-7h4z" fill="currentColor"/></svg>
+        <span data-i18n="toTop">Back to top</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="sv10-copy">
+    <span>&copy; SpareSetu</span>
+    <span class="sv10-copy-note" data-i18n="copyNote">Built for factory uptime.</span>
+  </p>
+</footer>
+</body>
+</html>

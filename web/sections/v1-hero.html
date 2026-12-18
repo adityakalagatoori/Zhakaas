@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu: v1 hero section</title>
+</head>
+<body>
+<main>
+<!-- SpareSetu v1 hero section. Fragment only: no <html>/<head>. Styles: v1-hero.css. Behaviour: v1-hero.js. -->
+<section class="v1-hero" id="v1-hero" data-v1-hero aria-labelledby="v1-hero-title">
+  <div class="v1-hero__bg" aria-hidden="true">
+    <div class="v1-hero__glow v1-hero__glow--a"></div>
+    <div class="v1-hero__glow v1-hero__glow--b"></div>
+    <div class="v1-hero__grid"></div>
+  </div>
+
+  <div class="v1-hero__inner">
+    <div class="v1-hero__copy">
+      <p class="v1-hero__eyebrow" data-reveal="up">
+        <span class="v1-hero__pulse" aria-hidden="true"></span>
+        Spare parts, live across the district
+      </p>
+
+      <h1 id="v1-hero-title" class="v1-hero__title" data-reveal="up" data-delay="80">
+        Spare parts reach a stopped factory line in <span class="v1-hero__accent">minutes</span>, not days.
+      </h1>
+
+      <p class="v1-hero__lede" data-reveal="up" data-delay="160">
+        SpareSetu matches a breakdown to the nearest supplier with the part in stock,
+        so the line restarts before the shift ends.
+      </p>
+
+      <div class="v1-hero__ctas" data-reveal="up" data-delay="240">
+        <a class="v1-hero__btn v1-hero__btn--primary" href="#/ops" data-route="ops">
+          Raise a request
+        </a>
+        <a class="v1-hero__btn v1-hero__btn--ghost" href="#/supplier" data-route="supplier">
+          List your stock
+        </a>
+      </div>
+
+      <ul class="v1-hero__stats" data-reveal="up" data-delay="320" aria-label="Key figures">
+        <li><strong>minutes</strong><span>to find a matching part</span></li>
+        <li><strong>1 tap</strong><span>to raise a request</span></li>
+        <li><strong>0</strong><span>paper forms needed</span></li>
+      </ul>
+    </div>
+
+    <div class="v1-hero__visual" data-reveal="scale" data-delay="120">
+      <div class="v1-hero__stage" data-v1-stage>
+        <div class="v1-hero__ring" aria-hidden="true"></div>
+        <div class="v1-hero__bearing" data-v1-bearing role="img" aria-label="Clay-style 3D bearing that rotates as you scroll">
+          <div class="v1-hero__bearing-outer"></div>
+          <div class="v1-hero__bearing-race"></div>
+          <div class="v1-hero__bearing-ball b1"></div>
+          <div class="v1-hero__bearing-ball b2"></div>
+          <div class="v1-hero__bearing-ball b3"></div>
+          <div class="v1-hero__bearing-ball b4"></div>
+          <div class="v1-hero__bearing-ball b5"></div>
+          <div class="v1-hero__bearing-ball b6"></div>
+          <div class="v1-hero__bearing-ball b7"></div>
+          <div class="v1-hero__bearing-ball b8"></div>
+          <div class="v1-hero__bearing-hub"></div>
+        </div>
+        <div class="v1-hero__tag v1-hero__tag--a">Bearing 6205 · In stock 14</div>
+        <div class="v1-hero__tag v1-hero__tag--b">Nearest supplier · 4.2 km</div>
+      </div>
+    </div>
+  </div>
+
+  <a class="v1-hero__scroll" href="#v1-hero-next" aria-label="Scroll to next section">
+    <span></span>
+  </a>
+</section>
+</main>
+</body>
+</html>

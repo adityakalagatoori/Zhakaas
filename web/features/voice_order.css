@@ -1,0 +1,248 @@
+/* Voice order composer. All selectors are scoped to .vo-root. */
+
+.vo-root {
+  --vo-ink: #1d2433;
+  --vo-muted: #5d6676;
+  --vo-line: #d9dee8;
+  --vo-surface: #ffffff;
+  --vo-accent: #1f6feb;
+  --vo-critical: #c62828;
+  --vo-high: #b26a00;
+  --vo-normal: #2e7d32;
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+  color: var(--vo-ink);
+}
+
+.vo-root .vo-card {
+  background: var(--vo-surface);
+  border: 1px solid var(--vo-line);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 6px 18px rgba(20, 30, 50, 0.06);
+  display: grid;
+  gap: 0.75rem;
+  max-width: 640px;
+}
+
+.vo-root .vo-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.vo-root .vo-hint,
+.vo-root .vo-draft-note,
+.vo-root .vo-counter,
+.vo-root .vo-meter-label {
+  margin: 0;
+  color: var(--vo-muted);
+  font-size: 0.85rem;
+}
+
+.vo-root .vo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.vo-root .vo-row--end {
+  justify-content: space-between;
+}
+
+.vo-root .vo-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 4.5rem;
+  resize: vertical;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--vo-line);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  background: #fbfcfe;
+}
+
+.vo-root .vo-input:focus {
+  outline: 2px solid var(--vo-accent);
+  outline-offset: 1px;
+}
+
+.vo-root .vo-btn {
+  appearance: none;
+  border: 1px solid var(--vo-line);
+  background: #f4f6fa;
+  color: var(--vo-ink);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vo-root .vo-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #eaf0fb;
+}
+
+.vo-root .vo-btn:focus-visible {
+  outline: 2px solid var(--vo-accent);
+  outline-offset: 2px;
+}
+
+.vo-root .vo-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vo-root .vo-btn--primary {
+  background: var(--vo-accent);
+  border-color: var(--vo-accent);
+  color: #fff;
+}
+
+.vo-root .vo-btn--primary:hover:not(:disabled) {
+  background: #1859c4;
+  box-shadow: 0 4px 10px rgba(31, 111, 235, 0.25);
+}
+
+.vo-root .vo-btn--mic[aria-pressed="true"] {
+  background: var(--vo-critical);
+  border-color: var(--vo-critical);
+  color: #fff;
+  animation: vo-pulse 1.2s ease-in-out infinite;
+}
+
+.vo-root .vo-lang-select {
+  border: 1px solid var(--vo-line);
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.vo-root .vo-status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  color: var(--vo-muted);
+}
+
+.vo-root .vo-status[data-kind="error"] {
+  color: var(--vo-critical);
+}
+
+.vo-root .vo-status[data-kind="ok"] {
+  color: var(--vo-normal);
+}
+
+.vo-root .vo-result {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.vo-root .vo-result:empty {
+  display: none;
+}
+
+.vo-root .vo-result-head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.vo-root .vo-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: #fff;
+  background: var(--vo-normal);
+}
+
+.vo-root .vo-badge--critical {
+  background: var(--vo-critical);
+  animation: vo-pulse 1.6s ease-in-out infinite;
+}
+
+.vo-root .vo-badge--high {
+  background: var(--vo-high);
+}
+
+.vo-root .vo-lang {
+  font-size: 0.85rem;
+  color: var(--vo-muted);
+}
+
+.vo-root .vo-fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.vo-root .vo-fields dt {
+  color: var(--vo-muted);
+  font-size: 0.88rem;
+}
+
+.vo-root .vo-fields dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.vo-root .vo-meter {
+  display: inline-block;
+  width: 9rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #e6ebf3;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.vo-root .vo-meter-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7fb3ff, var(--vo-accent));
+  transition: width 0.6s ease;
+}
+
+.vo-root .vo-warnings {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--vo-high);
+  font-size: 0.9rem;
+}
+
+.vo-root .vo-ok {
+  margin: 0;
+  color: var(--vo-normal);
+  font-size: 0.9rem;
+}
+
+.vo-root .vo-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@keyframes vo-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(198, 40, 40, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vo-root *,
+  .vo-root *::before,
+  .vo-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

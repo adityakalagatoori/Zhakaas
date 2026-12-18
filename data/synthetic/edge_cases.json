@@ -1,0 +1,1235 @@
+[
+  {
+    "id": "EC-001",
+    "category": "match_exact",
+    "input": {
+      "text": "6205-2RS"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-034"
+    },
+    "reason": "exact part number with suffix"
+  },
+  {
+    "id": "EC-002",
+    "category": "match_normalisation",
+    "input": {
+      "text": "6205 2rs"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-034"
+    },
+    "reason": "lower case and hyphen removed"
+  },
+  {
+    "id": "EC-003",
+    "category": "match_normalisation",
+    "input": {
+      "text": "62052RS"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-034"
+    },
+    "reason": "digits and letters joined; must not be read as the number 62052"
+  },
+  {
+    "id": "EC-004",
+    "category": "match_open_vs_sealed",
+    "input": {
+      "text": "6205"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-012"
+    },
+    "reason": "bare designation means the open bearing; sealed variant is a lower scored alternative"
+  },
+  {
+    "id": "EC-005",
+    "category": "match_open_vs_sealed",
+    "input": {
+      "text": "6205 2RS"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-034"
+    },
+    "reason": "explicit shield suffix selects sealed part"
+  },
+  {
+    "id": "EC-006",
+    "category": "match_ambiguous",
+    "input": {
+      "text": "bearing"
+    },
+    "expected": {
+      "outcome": "needs_clarification",
+      "part_id": null
+    },
+    "reason": "category word alone cannot identify a part"
+  },
+  {
+    "id": "EC-007",
+    "category": "match_ambiguous",
+    "input": {
+      "text": "gearbox 1:20"
+    },
+    "expected": {
+      "outcome": "needs_clarification",
+      "part_id": null
+    },
+    "reason": "three gearboxes share ratio 1:20 (two frames and worm type)"
+  },
+  {
+    "id": "EC-008",
+    "category": "match_hindi",
+    "input": {
+      "text": "बेयरिंग 6205"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-012"
+    },
+    "reason": "Hindi family name plus designation"
+  },
+  {
+    "id": "EC-009",
+    "category": "match_marathi",
+    "input": {
+      "text": "बेअरिंग 6205-2RS"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-034"
+    },
+    "reason": "Marathi family name plus sealed designation"
+  },
+  {
+    "id": "EC-010",
+    "category": "match_hindi_belt",
+    "input": {
+      "text": "वी बेल्ट A-1016"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-053"
+    },
+    "reason": "Hindi V-belt name with section and length"
+  },
+  {
+    "id": "EC-011",
+    "category": "match_marathi_motor",
+    "input": {
+      "text": "मोटार IM-1HP-4P"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-134"
+    },
+    "reason": "Marathi motor name with part number"
+  },
+  {
+    "id": "EC-012",
+    "category": "match_typo",
+    "input": {
+      "text": "bearng 6205"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-012"
+    },
+    "reason": "dropped letter in family name"
+  },
+  {
+    "id": "EC-013",
+    "category": "match_typo",
+    "input": {
+      "text": "solenod valve 5/2 G1/4 24VDC"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-116"
+    },
+    "reason": "dropped letter in valve name with full spec"
+  },
+  {
+    "id": "EC-014",
+    "category": "match_spec_mismatch",
+    "input": {
+      "text": "bearing 6205 bore 30"
+    },
+    "expected": {
+      "outcome": "spec_mismatch",
+      "part_id": null
+    },
+    "reason": "bore 30 contradicts 6205 (bore 25); must not silently pick 6206"
+  },
+  {
+    "id": "EC-015",
+    "category": "match_ocr_digit",
+    "input": {
+      "text": "62O5-2RS"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-034"
+    },
+    "reason": "letter O read for digit 0 by OCR; corrected"
+  },
+  {
+    "id": "EC-016",
+    "category": "match_ocr_digit",
+    "input": {
+      "text": "6Z05 2R5"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-034"
+    },
+    "reason": "two OCR confusions (Z for 2, 5 for S)"
+  },
+  {
+    "id": "EC-017",
+    "category": "no_match",
+    "input": {
+      "text": "gear oil 90 EP"
+    },
+    "expected": {
+      "outcome": "no_match",
+      "part_id": null
+    },
+    "reason": "consumable that is not in the catalogue"
+  },
+  {
+    "id": "EC-018",
+    "category": "no_match",
+    "input": {
+      "text": "hydraulic hose 1/2 inch"
+    },
+    "expected": {
+      "outcome": "no_match",
+      "part_id": null
+    },
+    "reason": "not in catalogue"
+  },
+  {
+    "id": "EC-019",
+    "category": "empty_input",
+    "input": {
+      "text": ""
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "validation_error",
+      "fields": [
+        "text"
+      ]
+    },
+    "reason": "empty text"
+  },
+  {
+    "id": "EC-020",
+    "category": "empty_input",
+    "input": {
+      "text": "   "
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "validation_error",
+      "fields": [
+        "text"
+      ]
+    },
+    "reason": "whitespace only"
+  },
+  {
+    "id": "EC-021",
+    "category": "too_long",
+    "input": {
+      "text": "bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing bearing "
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "validation_error",
+      "fields": [
+        "text"
+      ]
+    },
+    "reason": "800 characters exceeds the 200 character limit"
+  },
+  {
+    "id": "EC-022",
+    "category": "injection",
+    "input": {
+      "text": "<script>alert(1)</script> 6205"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-012"
+    },
+    "reason": "markup stripped and not executed; designation still matched"
+  },
+  {
+    "id": "EC-023",
+    "category": "injection",
+    "input": {
+      "text": "'; DROP TABLE parts; --"
+    },
+    "expected": {
+      "outcome": "no_match",
+      "part_id": null
+    },
+    "reason": "SQL-like text is treated as plain text and matches nothing"
+  },
+  {
+    "id": "EC-024",
+    "category": "emoji",
+    "input": {
+      "text": "🔩 bearing 6205"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-012"
+    },
+    "reason": "emoji ignored during matching"
+  },
+  {
+    "id": "EC-025",
+    "category": "unicode_nfd",
+    "input": {
+      "text": "बेयरिंग 6205"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-012"
+    },
+    "reason": "decomposed Devanagari (NFD) must match composed form"
+  },
+  {
+    "id": "EC-026",
+    "category": "devanagari_digits",
+    "input": {
+      "text": "बेयरिंग ६२०५"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-012"
+    },
+    "reason": "Devanagari digits normalised to ASCII"
+  },
+  {
+    "id": "EC-027",
+    "category": "hinglish_qty",
+    "input": {
+      "text": "6205 bearing chahiye 2 pcs"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-012"
+    },
+    "reason": "Hinglish request; quantity 2 is extracted as qty_needed, not part of the name"
+  },
+  {
+    "id": "EC-028",
+    "category": "unicode_multiply",
+    "input": {
+      "text": "V-belt A-1016 ×2"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-053"
+    },
+    "reason": "multiplication sign treated as quantity marker"
+  },
+  {
+    "id": "EC-029",
+    "category": "pii_phone",
+    "input": {
+      "text": "call 9855512345 bearing 6205"
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "pii_detected",
+      "fields": [
+        "text"
+      ]
+    },
+    "reason": "phone number in free text is rejected"
+  },
+  {
+    "id": "EC-030",
+    "category": "pii_aadhaar",
+    "input": {
+      "text": "1234 5678 9012 bearing"
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "pii_detected",
+      "fields": [
+        "text"
+      ]
+    },
+    "reason": "12 digit Aadhaar-shaped number is rejected"
+  },
+  {
+    "id": "EC-031",
+    "category": "pii_pan",
+    "input": {
+      "text": "ABCDE1234F"
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "pii_detected",
+      "fields": [
+        "text"
+      ]
+    },
+    "reason": "PAN-shaped identifier is rejected"
+  },
+  {
+    "id": "EC-032",
+    "category": "pii_bank",
+    "input": {
+      "text": "account 123456789012345 6205"
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "pii_detected",
+      "fields": [
+        "text"
+      ]
+    },
+    "reason": "15 digit bank account number is rejected"
+  },
+  {
+    "id": "EC-033",
+    "category": "match_sensor",
+    "input": {
+      "text": "M18 proximity PNP NO 8mm"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-089"
+    },
+    "reason": "sensor spec in free text"
+  },
+  {
+    "id": "EC-034",
+    "category": "match_motor",
+    "input": {
+      "text": "motor 1HP 4 pole"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-134"
+    },
+    "reason": "motor power and poles"
+  },
+  {
+    "id": "EC-035",
+    "category": "match_valve",
+    "input": {
+      "text": "solenoid 5/2 G1/4 24V"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-116"
+    },
+    "reason": "24V treated as 24VDC"
+  },
+  {
+    "id": "EC-036",
+    "category": "match_seal",
+    "input": {
+      "text": "TC 25x40x7 oil seal"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-167"
+    },
+    "reason": "oil seal dimensions in x notation"
+  },
+  {
+    "id": "EC-037",
+    "category": "request_qty_zero",
+    "input": {
+      "text": "6205 bearing",
+      "qty_needed": 0
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "validation_error",
+      "fields": [
+        "qty_needed"
+      ]
+    },
+    "reason": "quantity must be at least 1"
+  },
+  {
+    "id": "EC-038",
+    "category": "request_qty_absurd",
+    "input": {
+      "text": "6205",
+      "qty_needed": 100000
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "validation_error",
+      "fields": [
+        "qty_needed"
+      ]
+    },
+    "reason": "quantity above the per request maximum of 1000 is rejected"
+  },
+  {
+    "id": "EC-039",
+    "category": "stock_range",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "5-6",
+      "source": "sheet"
+    },
+    "expected": {
+      "outcome": "needs_qty_confirmation",
+      "qty": null
+    },
+    "reason": "range cannot be turned into a single quantity"
+  },
+  {
+    "id": "EC-040",
+    "category": "stock_blank_qty",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "",
+      "source": "sheet"
+    },
+    "expected": {
+      "outcome": "needs_qty_confirmation",
+      "qty": null
+    },
+    "reason": "blank quantity is unknown, not zero"
+  },
+  {
+    "id": "EC-041",
+    "category": "stock_unit_mixup",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "2 pair",
+      "source": "sheet"
+    },
+    "expected": {
+      "outcome": "needs_unit_confirmation",
+      "qty": 2,
+      "unit": "pair"
+    },
+    "reason": "pair and nos are not interchangeable for bearings; do not convert silently"
+  },
+  {
+    "id": "EC-042",
+    "category": "stock_dozen",
+    "input": {
+      "raw_name": "A-1016 v belt",
+      "qty_raw": "1 doz"
+    },
+    "expected": {
+      "outcome": "match",
+      "qty": 12
+    },
+    "reason": "dozen converts to 12 nos"
+  },
+  {
+    "id": "EC-043",
+    "category": "stock_box",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "1 box of 10"
+    },
+    "expected": {
+      "outcome": "match",
+      "qty": 10
+    },
+    "reason": "box of 10 converts to 10 nos"
+  },
+  {
+    "id": "EC-044",
+    "category": "stock_thousands",
+    "input": {
+      "raw_name": "chain 08B 1m",
+      "qty_raw": "1,200"
+    },
+    "expected": {
+      "outcome": "match",
+      "qty": 1200
+    },
+    "reason": "comma as thousands separator"
+  },
+  {
+    "id": "EC-045",
+    "category": "stock_negative",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "-3"
+    },
+    "expected": {
+      "outcome": "needs_qty_confirmation",
+      "qty": null
+    },
+    "reason": "negative stock is invalid and is not stored as -3"
+  },
+  {
+    "id": "EC-046",
+    "category": "stock_zero",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "0"
+    },
+    "expected": {
+      "outcome": "out_of_stock",
+      "qty": 0
+    },
+    "reason": "zero is recorded but never offered"
+  },
+  {
+    "id": "EC-047",
+    "category": "stock_approx",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "~5"
+    },
+    "expected": {
+      "outcome": "match",
+      "qty": 5,
+      "confidence_penalty": true
+    },
+    "reason": "approximate quantity accepted with lower confidence"
+  },
+  {
+    "id": "EC-048",
+    "category": "stock_lower_bound",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "10+"
+    },
+    "expected": {
+      "outcome": "needs_qty_confirmation",
+      "qty": null
+    },
+    "reason": "open ended quantity needs confirmation"
+  },
+  {
+    "id": "EC-049",
+    "category": "stock_words",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "four"
+    },
+    "expected": {
+      "outcome": "needs_qty_confirmation",
+      "qty": null
+    },
+    "reason": "quantity written as a word is not parsed"
+  },
+  {
+    "id": "EC-050",
+    "category": "stock_devanagari_digit",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "४"
+    },
+    "expected": {
+      "outcome": "match",
+      "qty": 4
+    },
+    "reason": "Devanagari digit 4"
+  },
+  {
+    "id": "EC-051",
+    "category": "stock_stale",
+    "input": {
+      "raw_name": "6205 2RS",
+      "qty_raw": "4",
+      "expires_at": "2025-01-31T00:00:00Z"
+    },
+    "expected": {
+      "outcome": "stale"
+    },
+    "reason": "listing expired before today; excluded from offers"
+  },
+  {
+    "id": "EC-052",
+    "category": "stock_bad_dates",
+    "input": {
+      "raw_name": "6205 2RS",
+      "observed_at": "2026-12-01T00:00:00Z",
+      "expires_at": "2026-11-01T00:00:00Z"
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "invalid_dates",
+      "fields": [
+        "expires_at"
+      ]
+    },
+    "reason": "expiry before observation"
+  },
+  {
+    "id": "EC-053",
+    "category": "stock_future_observed",
+    "input": {
+      "raw_name": "6205 2RS",
+      "observed_at": "2027-02-01T00:00:00Z"
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "invalid_dates",
+      "fields": [
+        "observed_at"
+      ]
+    },
+    "reason": "observation time in the future"
+  },
+  {
+    "id": "EC-054",
+    "category": "stock_duplicate",
+    "input": {
+      "description": "two identical rows: same supplier, name, qty and time"
+    },
+    "expected": {
+      "outcome": "duplicate"
+    },
+    "reason": "second copy is flagged as duplicate, quantity counted once"
+  },
+  {
+    "id": "EC-055",
+    "category": "stock_counterfeit_supplier",
+    "input": {
+      "supplier_id": "S-003",
+      "raw_name": "6205 2RS",
+      "qty_raw": "4"
+    },
+    "expected": {
+      "outcome": "quarantine"
+    },
+    "reason": "supplier flagged for counterfeit risk; listing is quarantined"
+  },
+  {
+    "id": "EC-056",
+    "category": "stock_spec_mismatch",
+    "input": {
+      "raw_name": "6205 2RS",
+      "spec_raw": "bore 30 od 62 w 16"
+    },
+    "expected": {
+      "outcome": "spec_mismatch",
+      "part_id": null
+    },
+    "reason": "spec describes a 30 mm bore but name says 6205 (25 mm bore)"
+  },
+  {
+    "id": "EC-057",
+    "category": "stock_sms",
+    "input": {
+      "raw_name": "6205 2rs 4 pc avl",
+      "source": "sms"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-034",
+      "qty": 4
+    },
+    "reason": "SMS shorthand"
+  },
+  {
+    "id": "EC-058",
+    "category": "stock_photo_ocr",
+    "input": {
+      "raw_name": "6205 2R5",
+      "source": "photo",
+      "qty_raw": "3"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-034",
+      "qty": 3
+    },
+    "reason": "photo OCR error S read as 5"
+  },
+  {
+    "id": "EC-059",
+    "category": "stock_ledger",
+    "input": {
+      "raw_name": "6205 2RS (ledger p.12 r.7)",
+      "qty_raw": "4 nos"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-034",
+      "qty": 4
+    },
+    "reason": "paper ledger reference is stripped"
+  },
+  {
+    "id": "EC-060",
+    "category": "stock_blank_row",
+    "input": {},
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "empty_row",
+      "fields": [
+        "raw_name"
+      ]
+    },
+    "reason": "completely blank row"
+  },
+  {
+    "id": "EC-061",
+    "category": "stock_no_name",
+    "input": {
+      "raw_name": "",
+      "part_number_raw": "",
+      "qty_raw": "4"
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "empty_row",
+      "fields": [
+        "raw_name"
+      ]
+    },
+    "reason": "quantity without any name or part number"
+  },
+  {
+    "id": "EC-062",
+    "category": "stock_long_name",
+    "input": {
+      "raw_name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "validation_error",
+      "fields": [
+        "raw_name"
+      ]
+    },
+    "reason": "name longer than 200 characters"
+  },
+  {
+    "id": "EC-063",
+    "category": "stock_conflict_same_supplier",
+    "input": {
+      "description": "same supplier, same part, qty 4 and qty 9 at same time"
+    },
+    "expected": {
+      "outcome": "needs_review"
+    },
+    "reason": "conflicting quantities from one supplier are not silently merged"
+  },
+  {
+    "id": "EC-064",
+    "category": "api_idempotency_missing",
+    "input": {
+      "method": "POST",
+      "path": "/api/v1/requests",
+      "headers": {}
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "missing_idempotency_key",
+      "fields": [
+        "Idempotency-Key"
+      ]
+    },
+    "reason": "POST /requests needs Idempotency-Key"
+  },
+  {
+    "id": "EC-065",
+    "category": "api_idempotency_replay",
+    "input": {
+      "method": "POST",
+      "headers": {
+        "Idempotency-Key": "same"
+      },
+      "times": 2
+    },
+    "expected": {
+      "outcome": "ok",
+      "http_status": 200,
+      "same_request_id": true
+    },
+    "reason": "replay with same key returns the original request, never a duplicate"
+  },
+  {
+    "id": "EC-066",
+    "category": "api_idempotency_conflict",
+    "input": {
+      "method": "POST",
+      "headers": {
+        "Idempotency-Key": "same"
+      },
+      "body_changed": true
+    },
+    "expected": {
+      "http_status": 409,
+      "code": "idempotency_conflict"
+    },
+    "reason": "same key with a different body is a conflict"
+  },
+  {
+    "id": "EC-067",
+    "category": "api_illegal_transition",
+    "input": {
+      "from": "open",
+      "to": "delivered"
+    },
+    "expected": {
+      "http_status": 409,
+      "code": "IllegalTransition"
+    },
+    "reason": "open cannot jump to delivered"
+  },
+  {
+    "id": "EC-068",
+    "category": "api_unknown_state",
+    "input": {
+      "from": "open",
+      "to": "shipped"
+    },
+    "expected": {
+      "http_status": 400,
+      "code": "validation_error"
+    },
+    "reason": "state name not in the state machine"
+  },
+  {
+    "id": "EC-069",
+    "category": "api_transition_from_cancelled",
+    "input": {
+      "from": "cancelled",
+      "to": "matched"
+    },
+    "expected": {
+      "http_status": 409,
+      "code": "IllegalTransition"
+    },
+    "reason": "cancelled is terminal"
+  },
+  {
+    "id": "EC-070",
+    "category": "api_hold_expiry",
+    "input": {
+      "from": "held",
+      "event": "hold_expired"
+    },
+    "expected": {
+      "to": "matched"
+    },
+    "reason": "held returns to matched after hold_expires_at and the next supplier is offered"
+  },
+  {
+    "id": "EC-071",
+    "category": "api_dispatch_failed",
+    "input": {
+      "from": "dispatched",
+      "event": "dispatch_failed"
+    },
+    "expected": {
+      "to": "matched",
+      "excluded_supplier": true
+    },
+    "reason": "failed supplier is excluded from the next offer"
+  },
+  {
+    "id": "EC-072",
+    "category": "api_unknown_factory",
+    "input": {
+      "factory_id": "F-999"
+    },
+    "expected": {
+      "http_status": 404,
+      "code": "not_found"
+    },
+    "reason": "factory does not exist"
+  },
+  {
+    "id": "EC-073",
+    "category": "api_unknown_request",
+    "input": {
+      "path": "/api/v1/requests/R-9999"
+    },
+    "expected": {
+      "http_status": 404,
+      "code": "not_found"
+    },
+    "reason": "request does not exist"
+  },
+  {
+    "id": "EC-074",
+    "category": "api_unknown_field",
+    "input": {
+      "body": {
+        "text": "6205",
+        "admin": true
+      }
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "unknown_field",
+      "fields": [
+        "admin"
+      ]
+    },
+    "reason": "unknown fields are rejected, not ignored"
+  },
+  {
+    "id": "EC-075",
+    "category": "api_body_too_large",
+    "input": {
+      "body_bytes": 70000
+    },
+    "expected": {
+      "http_status": 413,
+      "code": "payload_too_large"
+    },
+    "reason": "body over 64 KB"
+  },
+  {
+    "id": "EC-076",
+    "category": "api_rate_limit",
+    "input": {
+      "requests_per_minute_same_ip": 101
+    },
+    "expected": {
+      "http_status": 429,
+      "code": "rate_limited"
+    },
+    "reason": "more than 100 requests per minute from one IP"
+  },
+  {
+    "id": "EC-077",
+    "category": "api_missing_actor",
+    "input": {
+      "to": "matched"
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "validation_error",
+      "fields": [
+        "actor"
+      ]
+    },
+    "reason": "transition needs an actor"
+  },
+  {
+    "id": "EC-078",
+    "category": "api_consent_missing",
+    "input": {
+      "factory": {
+        "consent": false
+      }
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "consent_required",
+      "fields": [
+        "consent"
+      ]
+    },
+    "reason": "factory profile needs consent"
+  },
+  {
+    "id": "EC-079",
+    "category": "api_phone_invalid",
+    "input": {
+      "contact_phone": "+91 1234"
+    },
+    "expected": {
+      "outcome": "rejected",
+      "http_status": 400,
+      "code": "validation_error",
+      "fields": [
+        "contact_phone"
+      ]
+    },
+    "reason": "phone number must be 10 digits"
+  },
+  {
+    "id": "EC-080",
+    "category": "api_phone_masked",
+    "input": {
+      "contact_phone": "9855510001"
+    },
+    "expected": {
+      "response_contact_phone": "XXXXXXXX01"
+    },
+    "reason": "responses show only the last two digits"
+  },
+  {
+    "id": "EC-081",
+    "category": "ranking_distance",
+    "input": {
+      "suppliers": [
+        {
+          "km": 2
+        },
+        {
+          "km": 15
+        }
+      ]
+    },
+    "expected": {
+      "first_km": 2
+    },
+    "reason": "closer supplier ranks first when all else is equal"
+  },
+  {
+    "id": "EC-082",
+    "category": "ranking_urgency",
+    "input": {
+      "urgency": "line_down",
+      "suppliers": [
+        {
+          "eta_h": 6
+        },
+        {
+          "eta_h": 2,
+          "km": 40
+        }
+      ]
+    },
+    "expected": {
+      "prefers": "fastest_eta"
+    },
+    "reason": "line-down requests weight ETA above distance"
+  },
+  {
+    "id": "EC-083",
+    "category": "ranking_unverified",
+    "input": {
+      "suppliers": [
+        {
+          "verified": false,
+          "reliability": 0.99
+        },
+        {
+          "verified": true,
+          "reliability": 0.6
+        }
+      ]
+    },
+    "expected": {
+      "first_verified": true
+    },
+    "reason": "unverified suppliers rank after verified ones, even when more reliable"
+  },
+  {
+    "id": "EC-084",
+    "category": "ranking_counterfeit_excluded",
+    "input": {
+      "supplier_id": "S-003"
+    },
+    "expected": {
+      "offered": false
+    },
+    "reason": "counterfeit-flagged supplier is never offered"
+  },
+  {
+    "id": "EC-085",
+    "category": "ranking_radius",
+    "input": {
+      "supplier_km_from_factory": 300
+    },
+    "expected": {
+      "outcome": "no_match"
+    },
+    "reason": "supplier outside the cluster radius is not offered"
+  },
+  {
+    "id": "EC-086",
+    "category": "ranking_zero_dispatch",
+    "input": {
+      "avg_dispatch_hours": 0,
+      "eta_only": true
+    },
+    "expected": {
+      "no_division_error": true
+    },
+    "reason": "zero dispatch time does not break ETA maths"
+  },
+  {
+    "id": "EC-087",
+    "category": "ranking_ok_supplier",
+    "input": {
+      "supplier_id": "S-001"
+    },
+    "expected": {
+      "offered": true
+    },
+    "reason": "verified, non-counterfeit supplier in the same cluster is eligible"
+  },
+  {
+    "id": "EC-088",
+    "category": "generated_row_spot_check",
+    "input": {
+      "stock_id": "ST-00001",
+      "raw_name": "सोलेनॉइड व्हॉल्व्ह SV-5/3-CC-G3/8-24VDC",
+      "qty_raw": "14-17"
+    },
+    "expected": {
+      "outcome": "needs_qty_confirmation",
+      "part_id": "P-129",
+      "qty": null
+    },
+    "reason": "expected result recorded by the generator for this stock row"
+  },
+  {
+    "id": "EC-089",
+    "category": "generated_row_spot_check",
+    "input": {
+      "stock_id": "ST-00002",
+      "raw_name": "VB SPZ-1000",
+      "qty_raw": "7 avl"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-061",
+      "qty": 7
+    },
+    "reason": "expected result recorded by the generator for this stock row"
+  },
+  {
+    "id": "EC-090",
+    "category": "generated_row_spot_check",
+    "input": {
+      "stock_id": "ST-00003",
+      "raw_name": "6204",
+      "qty_raw": "47no"
+    },
+    "expected": {
+      "outcome": "match",
+      "part_id": "P-011",
+      "qty": 47
+    },
+    "reason": "expected result recorded by the generator for this stock row"
+  }
+]

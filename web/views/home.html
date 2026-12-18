@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpareSetu · Home</title>
+</head>
+<body>
+<!-- View fragment for #/home, taken from web/landing.html. Styles from index.html shell (theme.css) are already loaded. -->
+<style>
+    /* Fallback tokens so this page reads correctly even before theme.css loads. */
+    :root {
+      --color-bg: #000000; --color-surface: #0c110c; --color-text: #f1f5f1;
+      --color-muted: #a9b8a9; --color-line: #24352a; --color-accent: #3ddc84;
+      --color-link: #7ef0b0; --color-warm: #ffb020; --ink-700: #d5e0d5;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0; background: var(--color-bg); color: var(--color-text);
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+      line-height: 1.5; font-size: 16px; overflow-x: hidden;
+    }
+    a { color: var(--color-link); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+    .site-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--color-line); flex-wrap: wrap; }
+    .brand { font-weight: 800; letter-spacing: .02em; color: var(--color-accent); text-decoration: none; font-size: 18px; }
+    .site-top nav ul { list-style: none; display: flex; gap: 14px; margin: 0; padding: 0; flex-wrap: wrap; }
+    .site-top nav a { color: var(--color-muted); text-decoration: none; padding: 6px 2px; }
+    .site-top nav a:hover, .site-top nav a[aria-current="page"] { color: var(--color-accent); border-bottom: 2px solid var(--color-accent); }
+
+    .hero { padding: 56px 16px 40px; text-align: left; }
+    .hero .wrap { max-width: 860px; }
+    .eyebrow { margin: 0; color: var(--color-accent); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+    h1 { margin: 10px 0 14px; font-size: clamp(30px, 6vw, 52px); line-height: 1.1; letter-spacing: -.01em; }
+    .problem { margin: 0; font-size: clamp(17px, 2.4vw, 20px); color: var(--ink-700); max-width: 62ch; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn { display: inline-block; padding: 12px 18px; border-radius: 10px; border: 1px solid var(--color-line); color: var(--color-text); text-decoration: none; font-weight: 600; background: transparent; }
+    .btn.primary { background: var(--color-accent); color: #000; border-color: var(--color-accent); }
+    .btn:hover { border-color: var(--color-accent); }
+
+    .steps { padding: 8px 16px 40px; }
+    .steps h2 { font-size: 20px; margin: 0 0 16px; }
+    .steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: step; }
+    .steps li { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 14px; padding: 20px; position: relative; }
+    .step-no { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-accent); color: #000; font-weight: 800; margin-bottom: 12px; }
+    .steps h3 { margin: 0 0 6px; font-size: 18px; }
+    .steps p { margin: 0; color: var(--color-muted); font-size: 15px; }
+    .steps .arrow { display: none; }
+
+    .counter { padding: 8px 16px 44px; }
+    .counter-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .counter-head h2 { font-size: 20px; margin: 0; }
+    .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--color-accent); text-transform: uppercase; letter-spacing: .06em; }
+    .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(61,220,132,.6); } 70% { box-shadow: 0 0 0 9px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+    @media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }
+    .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .tile { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 14px; padding: 18px; }
+    .num { display: block; font-size: clamp(28px, 5vw, 40px); font-weight: 800; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+    .label { display: block; color: var(--color-muted); font-size: 14px; margin-top: 4px; }
+    .fine { margin: 12px 0 0; color: var(--color-muted); font-size: 13px; }
+
+    footer { padding: 24px 16px 40px; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: 13px; }
+
+    @media (max-width: 480px) {
+      .hero { padding-top: 36px; }
+      .site-top nav ul { gap: 10px; }
+    }
+  </style>
+<main id="map-root" class="map-root" aria-labelledby="map-title">
+    <header class="map-head">
+      <p class="eyebrow">Cluster map</p>
+      <h2 id="map-title">Where the parts are, and where they are needed</h2>
+      <p class="map-intro">Three synthetic industrial clusters, drawn from the factory and supplier coordinates. Each panel is scaled to its own cluster, so compare distances within a panel. Select a dot to see its details. Dashed lines are active requests moving from a supplier to a factory. Use Tab to reach each dot, Enter to select it, and arrow keys to move between dots.</p>
+    </header>
+
+    <div class="map-layout">
+      <div class="map-stage">
+        <div class="map-grid" data-cluster-grid></div>
+
+        <ul class="map-legend" aria-label="Map legend">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="5" class="lg-factory"/></svg>
+            Factory (buyer)
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><polygon points="10,3 17,10 10,17 3,10" class="lg-verified"/></svg>
+            Verified supplier
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><polygon points="10,3 17,10 10,17 3,10" class="lg-unverified"/></svg>
+            Supplier, not verified
+          </li>
+          <li>
+            <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true" focusable="false"><line x1="1" y1="8" x2="25" y2="8" class="lg-flow"/></svg>
+            Active request, supplier to factory
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3" class="lg-hub"/></svg>
+            Cluster centre
+          </li>
+        </ul>
+
+        <p class="map-status" data-map-status role="status">Loading map data&hellip;</p>
+      </div>
+
+      <aside class="map-card" data-map-card aria-live="polite" aria-label="Selected point details">
+        <p class="muted">Select a dot to see its details.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

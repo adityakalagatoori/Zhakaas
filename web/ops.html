@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpareSetu · Ops console</title>
+<meta name="description" content="SpareSetu operations console: request funnel, downtime avoided, match rate and data quality.">
+<link rel="icon" href="data:,">
+<style>
+  /* Tokens copied from the contract (theme.css, D1). */
+  :root {
+    --bg: #000000;
+    --surface: #0c110c;
+    --panel: #0f150f;
+    --panel-2: #142014;
+    --line: #24352a;
+    --ink: #f1f5f1;
+    --ink-2: #d5e0d5;
+    --muted: #a9b8a9;
+    --green: #3ddc84;
+    --green-2: #7ef0b0;
+    --green-dim: #1fa860;
+    --amber: #ffb020;
+    --red: #ff7a7a;
+    --radius: 12px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", Roboto, sans-serif;
+    font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(60% 40% at 85% 0%, rgba(61, 220, 132, 0.10), transparent 70%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  a { color: var(--green-2); }
+  a:hover { color: var(--green); }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--green); color: #000; padding: 8px 12px; z-index: 100; }
+  .skip:focus { left: 8px; top: 8px; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Top bar */
+  .ops-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 12px 20px; border-bottom: 1px solid var(--line); background: rgba(5, 8, 5, 0.92);
+    position: sticky; top: 0; z-index: 20; backdrop-filter: blur(6px);
+  }
+  .brand { font-weight: 700; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .brand-mark { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, var(--green), var(--green-dim)); display: inline-grid; place-items: center; color: #000; font-weight: 800; font-size: 14px; }
+  .brand small { color: var(--muted); font-weight: 500; margin-left: 4px; }
+  .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav a { color: var(--muted); text-decoration: none; padding: 7px 12px; border-radius: 8px; font-size: 14px; border: 1px solid transparent; }
+  .nav a:hover { color: var(--ink); border-color: var(--line); }
+  .nav a[aria-current="page"] { color: #000; background: var(--green); font-weight: 600; }
+
+  /* Main */
+  main#ops-root { padding: 20px; max-width: 1400px; margin: 0 auto; }
+  .ops-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
+  .ops-head h1 { margin: 0 0 4px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.01em; }
+  .ops-head p { margin: 0; color: var(--muted); max-width: 70ch; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--green); border-radius: 999px; overflow: hidden; }
+  .seg button {
+    background: transparent; color: var(--green); border: 0; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--green); color: #000; font-weight: 700; }
+  .seg button:hover:not([aria-pressed="true"]) { background: #0f2a1a; }
+  .btn {
+    background: transparent; color: var(--green); border: 1px solid var(--green); border-radius: 999px;
+    padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; font-weight: 600;
+  }
+  .btn:hover { background: #0f2a1a; }
+  .btn-solid { background: var(--green); color: #000; }
+  .btn-solid:hover { background: #5ef0a0; color: #000; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+
+  .pill {
+    display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line);
+    color: var(--ink-2); background: var(--panel-2); white-space: nowrap; font-weight: 600;
+  }
+  .pill.tone-ok, .tone-ok.pill { color: var(--green); border-color: rgba(61, 220, 132, 0.4); background: #0d2416; }
+  .pill.tone-warn, .tone-warn.pill { color: var(--amber); border-color: rgba(255, 176, 32, 0.45); background: #2a1d00; }
+  .pill.tone-bad, .tone-bad.pill { color: var(--red); border-color: rgba(255, 122, 122, 0.45); background: #2a0d0d; }
+  .pill.tone-na, .tone-na.pill { color: var(--muted); }
+  .pill.tone-muted, .tone-muted.pill { color: var(--ink-2); }
+
+  /* KPI row */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .kpi {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 14px 10px; min-width: 0; position: relative; overflow: hidden;
+  }
+  .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--muted); }
+  .kpi.tone-green::before { background: var(--green); }
+  .kpi.tone-amber::before { background: var(--amber); }
+  .kpi.tone-red::before { background: var(--red); }
+  .kpi-label { margin: 0 0 6px; color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi-value { margin: 0; font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-sub { margin: 4px 0 6px; color: var(--muted); font-size: 12.5px; }
+  .kpi-spark { height: 34px; }
+  .kpi-spark .sc-wrap { height: 34px; }
+  .kpi-spark svg { height: 34px; }
+  .scope { color: var(--muted); font-size: 12.5px; margin: 0 0 16px; }
+
+  /* Panels grid */
+  .ops-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0;
+    box-shadow: 0 1px 2px rgba(0,0,0,.5), 0 12px 32px rgba(0,0,0,.45);
+  }
+  .panel.span-2 { grid-column: span 2; }
+  .panel h2 { margin: 0 0 2px; font-size: 16px; }
+  .panel .hint { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  .panel .foot { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; }
+
+  /* Data quality */
+  .dq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .dq-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+  .dq-name { margin: 0; font-weight: 600; }
+  .dq-note { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+  .dq-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: 0 0 auto; }
+  .dq-count { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--ink-2); }
+
+  /* Table */
+  .table-panel { padding: 0; }
+  .table-panel .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); }
+  .table-panel .bar h2 { margin: 0; font-size: 16px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .field {
+    background: #050805; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 14px; min-width: 0;
+  }
+  .field:focus { border-color: var(--green); outline: 2px solid var(--green); outline-offset: 1px; }
+  .field[type="search"] { width: min(260px, 100%); }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; background: #0a0f0a; position: sticky; top: 0; }
+  td.num { font-variant-numeric: tabular-nums; }
+  tbody tr:hover td { background: #0f2a1a; }
+  .th-btn { background: none; border: 0; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; padding: 0; }
+  .th-btn:hover { color: var(--green-2); }
+  .empty-cell { text-align: center; color: var(--muted); padding: 28px; }
+  #table-count { color: var(--muted); font-size: 13px; margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); }
+
+  .assume { border: 1px dashed var(--line); border-radius: var(--radius); padding: 14px 16px; color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .assume strong { color: var(--ink-2); }
+  #ops-notice {
+    border: 1px solid rgba(255, 122, 122, 0.5); background: #2a0d0d; color: #ffd4d4; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px;
+  }
+  #ops-notice[hidden] { display: none; }
+  [aria-busy="true"] .kpi, [aria-busy="true"] .panel { opacity: 0.6; transition: opacity .2s; }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .ops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel.span-2 { grid-column: span 2; }
+  }
+  @media (max-width: 680px) {
+    main#ops-root { padding: 14px 12px 40px; }
+    .ops-grid { grid-template-columns: minmax(0, 1fr); }
+    .panel.span-2 { grid-column: span 1; }
+    .meta { align-items: flex-start; }
+    .ops-top { padding: 10px 12px; }
+    .nav a { padding: 6px 9px; font-size: 13px; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .field[type="search"] { width: 100%; }
+  }
+  @media (max-width: 380px) {
+    .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#ops-root">Skip to dashboard</a>
+
+<header class="ops-top">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span>SpareSetu <small>Ops</small></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="factory.html">Factory</a>
+    <a href="supplier.html">Supplier</a>
+    <a href="ops.html" aria-current="page">Ops</a>
+    <a href="landing.html#map">Map</a>
+  </nav>
+</header>
+
+<main id="ops-root" tabindex="-1">
+  <div class="ops-head">
+    <div>
+      <h1>Operations console</h1>
+      <p>Is the line moving? Requests raised, held, delivered, and where the process stalls. Figures update from the live API, or from the offline snapshot when the API is down.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Time range">
+          <button type="button" data-range="7" aria-pressed="false">7 days</button>
+          <button type="button" data-range="30" aria-pressed="true">30 days</button>
+          <button type="button" data-range="90" aria-pressed="false">90 days</button>
+        </div>
+        <button type="button" class="btn" id="refresh-btn">Refresh</button>
+      </div>
+      <div class="meta">
+        <span id="source-pill" class="pill tone-na" role="status">Loading…</span>
+        <span id="scope-note"></span>
+        <span id="last-updated"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="ops-notice" role="alert" hidden></div>
+
+  <section aria-labelledby="kpi-h">
+    <h2 id="kpi-h" class="visually-hidden">Key indicators</h2>
+    <div id="kpi-grid" class="kpi-grid" aria-live="polite">
+      <!-- filled by ops.js -->
+    </div>
+    <p class="scope" id="kpi-scope"></p>
+  </section>
+
+  <div class="ops-grid">
+    <section class="panel span-2" aria-labelledby="h-trend">
+      <h2 id="h-trend">Request flow</h2>
+      <p class="hint">Requests raised and delivered per day in the selected window.</p>
+      <div id="chart-trend"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-funnel">
+      <h2 id="h-funnel">Request funnel</h2>
+      <p class="hint">How far requests get, by stage.</p>
+      <div id="chart-funnel"></div>
+      <p class="foot" id="funnel-note"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-stage">
+      <h2 id="h-stage">Time per stage</h2>
+      <p class="hint">Median hours requests sit in each stage. Long bars show where the line waits.</p>
+      <div id="chart-stage"></div>
+    </section>
+
+    <section class="panel span-2" aria-labelledby="h-heat">
+      <h2 id="h-heat">Cluster heatmap by day</h2>
+      <p class="hint">Requests raised per cluster per day. Arrow keys move between cells.</p>
+      <div id="chart-heat"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-donut">
+      <h2 id="h-donut">Part categories</h2>
+      <p class="hint">Share of requests by part category.</p>
+      <div id="chart-donut"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-unmatched">
+      <h2 id="h-unmatched">Unmatched search terms</h2>
+      <p class="hint">What factories asked for that the catalogue could not match. Each one is a catalogue or alias gap.</p>
+      <div id="chart-unmatched"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-dq">
+      <h2 id="h-dq">Data quality</h2>
+      <p class="hint">Records that need cleaning before they can be trusted.</p>
+      <ul class="dq-list" id="dq-list" aria-label="Data quality checks"></ul>
+      <p class="foot" id="dq-source"></p>
+    </section>
+  </div>
+
+  <section class="panel table-panel" aria-labelledby="h-table">
+    <div class="bar">
+      <h2 id="h-table">Requests</h2>
+      <div class="filters">
+        <label class="visually-hidden" for="f-search">Search requests</label>
+        <input class="field" id="f-search" type="search" placeholder="Search id, factory, part…" autocomplete="off">
+        <label class="visually-hidden" for="f-status">Filter by status</label>
+        <select class="field" id="f-status"><option value="all">All statuses</option></select>
+        <button type="button" class="btn btn-solid" id="csv-btn">Export CSV</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table aria-describedby="table-count">
+        <thead id="req-thead"></thead>
+        <tbody id="req-tbody"></tbody>
+      </table>
+    </div>
+    <p id="table-count"></p>
+  </section>
+
+  <aside class="assume" aria-label="Assumptions">
+    <p><strong>How figures are computed.</strong> Downtime avoided assumes a 72-hour manual sourcing baseline per delivered request, valued at the factory's downtime cost per hour (₹50,000/hour where the factory profile does not give one). Both are assumptions to replace with measured values. Dates are UTC. The window ends on the latest activity in the data.</p>
+  </aside>
+</main>
+
+<script src="js/charts.js"></script>
+<script type="module" src="js/ops.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* scene3d.css: containers for the Three.js scenes. Colours follow web/theme.css. */
+
+.scene3d {
+  position: relative;
+  width: 100%;
+  height: min(70vh, 560px);
+  min-height: 260px;
+  background: #000000;
+  border: 1px solid #24352a;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.scene3d__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
+
+/* Tall, scroll-pinned variant: the sticky stage keeps the scene on screen while the copy scrolls. */
+.scene3d--pinned {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 320px;
+  border: 0;
+  border-radius: 0;
+}
+
+.scene3d--hero {
+  height: min(86vh, 760px);
+}
+
+/* Fallback poster: shown when WebGL is unavailable or the context is lost. */
+.scene-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(61, 220, 132, 0.18), transparent 60%),
+    linear-gradient(160deg, #0f150f 0%, #000000 100%);
+  color: #a9b8a9;
+  font: 600 15px/1.4 system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+  text-align: center;
+}
+
+.scene-fallback__label {
+  max-width: 34ch;
+  border: 1px dashed #3ddc84;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #f1f5f1;
+}
+
+.scene3d--fallback .scene3d__canvas {
+  display: none;
+}
+
+/* Static mode for reduced motion keeps the poster visible under the still frame. */
+@media (prefers-reduced-motion: reduce) {
+  .scene3d {
+    transition: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .scene3d {
+    height: 52vh;
+    min-height: 240px;
+    border-radius: 10px;
+  }
+  .scene3d--pinned {
+    height: 80vh;
+  }
+}

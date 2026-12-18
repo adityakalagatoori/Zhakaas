@@ -1,0 +1,144 @@
+/* SpareSetu: Consolidated Pickup Planner. All rules are scoped to .pickup-route. */
+
+.pickup-route {
+  --pr-ink: #1d2433;
+  --pr-muted: #5b6475;
+  --pr-line: #2f6fdb;
+  --pr-stop: #ffffff;
+  --pr-stop-ring: #2f6fdb;
+  --pr-factory: #f5a524;
+  --pr-card: #ffffff;
+  --pr-border: #d9dee8;
+  --pr-canvas: #f4f7fb;
+  color: var(--pr-ink);
+  font-family: inherit;
+  display: grid;
+  gap: 16px;
+  max-width: 980px;
+}
+
+.pickup-route .pr-head h2 { margin: 0 0 4px; font-size: 1.4rem; }
+.pickup-route .pr-head p { margin: 0; color: var(--pr-muted); }
+
+.pickup-route .pr-form {
+  display: grid;
+  gap: 12px;
+  background: var(--pr-card);
+  border: 1px solid var(--pr-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.pickup-route fieldset { border: 1px solid var(--pr-border); border-radius: 10px; padding: 10px 12px; }
+.pickup-route legend { padding: 0 6px; color: var(--pr-muted); font-size: 0.85rem; }
+.pickup-route .pr-factory-fields { display: flex; gap: 12px; flex-wrap: wrap; }
+.pickup-route .pr-factory-fields label { display: flex; gap: 6px; align-items: center; }
+
+.pickup-route .pr-list { display: grid; gap: 8px; }
+.pickup-route .pr-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr 0.8fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.pickup-route input,
+.pickup-route select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--pr-border);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+.pickup-route input:focus-visible,
+.pickup-route select:focus-visible,
+.pickup-route button:focus-visible {
+  outline: 3px solid rgba(47, 111, 219, 0.35);
+  outline-offset: 2px;
+}
+
+.pickup-route button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--pr-border);
+  background: #fff;
+  padding: 7px 12px;
+}
+.pickup-route .pr-add { justify-self: start; }
+.pickup-route .pr-remove { color: #a4262c; }
+.pickup-route .pr-plan {
+  justify-self: start;
+  background: var(--pr-line);
+  border-color: var(--pr-line);
+  color: #fff;
+  font-weight: 600;
+  padding: 9px 18px;
+}
+.pickup-route .pr-plan:disabled { opacity: 0.6; cursor: progress; }
+
+.pickup-route .pr-status { margin: 0; min-height: 1.2em; color: var(--pr-muted); }
+
+.pickup-route .pr-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.pickup-route .pr-tile {
+  background: var(--pr-card);
+  border: 1px solid var(--pr-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+}
+.pickup-route .pr-tile-label { color: var(--pr-muted); font-size: 0.8rem; }
+.pickup-route .pr-tile-value { font-size: 1.15rem; }
+
+.pickup-route .pr-canvas-wrap:empty { display: none; }
+.pickup-route .pr-svg {
+  width: 100%;
+  height: auto;
+  background: var(--pr-canvas);
+  border-radius: 12px;
+  border: 1px solid var(--pr-border);
+}
+.pickup-route .pr-canvas { fill: var(--pr-canvas); }
+.pickup-route .pr-line {
+  fill: none;
+  stroke: var(--pr-line);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 4000;
+  stroke-dashoffset: 4000;
+  animation: pr-draw 1.2s ease-out forwards;
+}
+.pickup-route .pr-stop { fill: var(--pr-stop); stroke: var(--pr-stop-ring); stroke-width: 3; }
+.pickup-route .pr-factory { fill: var(--pr-factory); stroke: #8a5a00; stroke-width: 1.5; }
+.pickup-route .pr-label { font-size: 12px; fill: var(--pr-ink); }
+
+@keyframes pr-draw { to { stroke-dashoffset: 0; } }
+
+.pickup-route .pr-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--pr-card);
+  border: 1px solid var(--pr-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.pickup-route .pr-table th,
+.pickup-route .pr-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--pr-border); }
+.pickup-route .pr-table th { color: var(--pr-muted); font-weight: 600; font-size: 0.85rem; }
+.pickup-route .pr-table td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+.pickup-route .pr-table .pr-return td { font-weight: 600; }
+.pickup-route .pr-empty { color: var(--pr-muted); }
+
+@media (max-width: 640px) {
+  .pickup-route .pr-row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pickup-route .pr-line { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+}

@@ -1,0 +1,329 @@
+/* ==========================================================================
+   SpareSetu v10 footer: clay gears band + link columns.
+   Owner: visual agent v10. Tokens fall back to theme.css values when loaded.
+   Mobile first, 360px, 16px gutters, no horizontal scroll.
+   ========================================================================== */
+
+.sv10-footer {
+  --sv10-bg: var(--bg-elev, #050805);
+  --sv10-surface: var(--surface-2, #0f150f);
+  --sv10-line: var(--line, #24352a);
+  --sv10-text: var(--text, #f1f5f1);
+  --sv10-muted: var(--muted, #a9b8a9);
+  --sv10-accent: var(--accent, #3ddc84);
+  --sv10-accent-hover: var(--accent-hover, #5ef0a0);
+  --sv10-focus: var(--focus, #3ddc84);
+  --sv10-radius: var(--radius, 12px);
+
+  position: relative;
+  overflow: hidden;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #000 0%, var(--sv10-bg) 40%, #030603 100%);
+  border-top: 1px solid var(--sv10-line);
+  color: var(--sv10-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  padding: 0 0 20px;
+  isolation: isolate;
+}
+
+/* ---------- Gear band ---------- */
+.sv10-gears {
+  position: relative;
+  height: 118px;
+  margin: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sv10-gears::after {
+  /* soft fade so gears melt into the content below */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, var(--sv10-bg));
+}
+.sv10-gears-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Static clay shading. Gradients are defined in the markup (#sv10-clay*). */
+.sv10-gear-body {
+  fill: url(#sv10-clay);
+  stroke: #5ea882;
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+  filter: url(#sv10-clay-drop);
+}
+.sv10-gear-face {
+  fill: url(#sv10-clay-face);
+  stroke: #000;
+  stroke-opacity: 0.4;
+  stroke-width: 2;
+}
+.sv10-spoke {
+  fill: #1c3a2a;
+  stroke: #6fb88c;
+  stroke-opacity: 0.25;
+  stroke-width: 1;
+}
+.sv10-hub {
+  fill: url(#sv10-clay-hub);
+  stroke: #03130b;
+  stroke-width: 2;
+}
+.sv10-hub-hi {
+  fill: #ffffff;
+  fill-opacity: 0.35;
+}
+
+.sv10-brg-outer {
+  fill: url(#sv10-clay-brg);
+  stroke: #000;
+  stroke-opacity: 0.5;
+  stroke-width: 2;
+  filter: url(#sv10-clay-drop);
+}
+.sv10-brg-track {
+  fill: none;
+  stroke: #0a1a12;
+  stroke-width: 3;
+  stroke-opacity: 0.7;
+}
+.sv10-ball {
+  fill: url(#sv10-clay-ball);
+  stroke: #03130b;
+  stroke-width: 0.8;
+}
+.sv10-brg-inner {
+  fill: url(#sv10-clay-brg);
+  stroke: #000;
+  stroke-opacity: 0.6;
+  stroke-width: 2;
+}
+.sv10-brg-bore {
+  fill: #000;
+  fill-opacity: 0.85;
+}
+
+/* Rotation is set from JS using scroll offset (style transform on .sv10-rot). */
+.sv10-rot {
+  will-change: transform;
+}
+
+/* ---------- Content ---------- */
+.sv10-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 16px 0;
+}
+
+.sv10-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--sv10-accent);
+}
+.sv10-tagline {
+  margin: 6px 0 0;
+  color: var(--sv10-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 34ch;
+}
+
+.sv10-heading {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--sv10-muted);
+}
+.sv10-heading-inline {
+  margin: 0 8px 0 0;
+}
+
+.sv10-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+}
+.sv10-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--sv10-text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.sv10-links a::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sv10-accent);
+  box-shadow: 0 0 8px rgba(61, 220, 132, 0.6);
+  transform: scale(0.6);
+  transition: transform 0.2s ease;
+}
+.sv10-links a:hover,
+.sv10-links a:focus-visible {
+  color: var(--sv10-accent-hover);
+  border-bottom-color: var(--sv10-accent);
+  transform: translateX(2px);
+}
+.sv10-links a:hover::before,
+.sv10-links a:focus-visible::before {
+  transform: scale(1);
+}
+
+.sv10-contact {
+  padding: 14px;
+  background: var(--sv10-surface);
+  border: 1px solid var(--sv10-line);
+  border-radius: var(--sv10-radius);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.sv10-placeholder {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--sv10-muted);
+  line-height: 1.5;
+}
+.sv10-mask {
+  color: var(--sv10-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: rgba(61, 220, 132, 0.08);
+  border: 1px dashed var(--sv10-line);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.sv10-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sv10-lang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sv10-lang-btn,
+.sv10-totop {
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--sv10-text);
+  background: var(--sv10-surface);
+  border: 1px solid var(--sv10-line);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.sv10-lang-btn[aria-pressed="true"] {
+  background: var(--sv10-accent);
+  color: #000;
+  border-color: var(--sv10-accent);
+}
+.sv10-lang-btn:hover,
+.sv10-totop:hover {
+  border-color: var(--sv10-accent);
+  transform: translateY(-1px);
+}
+.sv10-totop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sv10-totop svg {
+  color: var(--sv10-accent);
+}
+
+.sv10-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  max-width: 1120px;
+  margin: 24px auto 0;
+  padding: 14px 16px 0;
+  border-top: 1px solid var(--sv10-line);
+  color: var(--sv10-muted);
+  font-size: 13px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sv10-focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 640px) {
+  .sv10-gears { height: 150px; }
+  .sv10-inner {
+    grid-template-columns: 1.2fr 1fr 1.2fr;
+    align-items: start;
+    padding: 12px 24px 0;
+  }
+  .sv10-controls {
+    grid-column: 1 / -1;
+  }
+  .sv10-links {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 900px) {
+  .sv10-inner {
+    grid-template-columns: 1fr 0.9fr 1.2fr;
+  }
+  .sv10-links {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sv10-controls {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Reduced motion: no rotation, no hover movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sv10-rot {
+    transform: none !important;
+  }
+  .sv10-links a,
+  .sv10-lang-btn,
+  .sv10-totop,
+  .sv10-links a::before {
+    transition: none;
+  }
+  .sv10-links a:hover,
+  .sv10-links a:focus-visible,
+  .sv10-lang-btn:hover,
+  .sv10-totop:hover {
+    transform: none;
+  }
+}
