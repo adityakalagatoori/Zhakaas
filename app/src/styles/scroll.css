@@ -1,0 +1,93 @@
+/* Shared scroll-story layout for the landing sections (ported from web/css/scroll.css).
+   Reveals and counters are driven by GSAP in lib/scroll.js, so there is no hidden
+   pre-state in CSS: content is visible unless the hook has set it to animate. */
+
+.pin-story {
+  position: relative;
+}
+
+.pin-story .pin-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.pin-story .pin-step {
+  position: relative;
+  max-width: 100%;
+  margin-block: var(--space-5);
+}
+
+/* Pinned layout: applied only when motion is allowed (hook sets data-pin-ready). */
+.pin-story[data-pin-ready] {
+  height: calc(var(--pin-steps, 3) * 100vh);
+  height: calc(var(--pin-steps, 3) * 100dvh);
+}
+
+.pin-story[data-pin-ready] .pin-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--gutter);
+  overflow: visible;
+}
+
+.pin-story[data-pin-ready] .pin-step {
+  grid-area: 1 / 1;
+  width: 100%;
+  margin-block: 0;
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    translate var(--dur-slow) var(--ease);
+  pointer-events: none;
+}
+
+.pin-story[data-pin-ready] .pin-step.is-active {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.pin-story[data-pin-ready] .pin-step.is-past {
+  translate: 0 -24px;
+}
+
+[data-count-to] {
+  font-variant-numeric: tabular-nums;
+}
+
+.parallax {
+  will-change: transform;
+}
+
+@media (min-width: 720px) {
+  .pin-story .pin-step {
+    max-width: 720px;
+  }
+  .pin-story[data-pin-ready] .pin-stage {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-story[data-pin-ready] {
+    height: auto;
+  }
+  .pin-story[data-pin-ready] .pin-stage {
+    position: static;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .pin-story[data-pin-ready] .pin-step {
+    grid-area: auto;
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+}

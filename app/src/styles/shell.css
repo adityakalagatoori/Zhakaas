@@ -1,0 +1,33 @@
+/* App shell: header, footer, page frame. Uses only theme tokens from theme.css. */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.app-main { flex: 1 0 auto; width: 100%; max-width: var(--content-max); margin: 0 auto; padding: var(--space-5) var(--gutter); }
+
+.site-header {
+  position: sticky; top: 0; z-index: var(--z-sticky);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--gutter);
+  background: rgba(250, 248, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .brand { font-weight: var(--fw-bold); font-size: var(--fs-md); color: var(--accent); text-decoration: none; }
+.site-header nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.site-header nav a {
+  display: inline-block; min-height: var(--touch-min); line-height: var(--touch-min);
+  color: var(--text-2); text-decoration: none; font-weight: var(--fw-medium);
+}
+.site-header nav a:hover, .site-header nav a.active { color: var(--accent); }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  padding: var(--space-5) var(--gutter);
+}
+.site-footer__inner { max-width: var(--content-max); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+
+.placeholder { padding: var(--space-7) 0; text-align: center; }
+.placeholder h1 { font-size: var(--fs-xl); color: var(--text); margin: 0 0 var(--space-2); }
+.placeholder p { color: var(--muted); margin: 0; }

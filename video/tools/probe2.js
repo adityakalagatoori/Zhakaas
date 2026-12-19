@@ -1,0 +1,27 @@
+const puppeteer = require('puppeteer-core');
+const BASE = 'https://sparesetu-ashen.vercel.app';
+(async () => {
+  const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', defaultViewport: { width: 1280, height: 720 }, args: ['--no-sandbox'] });
+  const page = await browser.newPage();
+  page.on('console', m => { if (m.type() === 'error' || m.type()==='warning') console.log('CONSOLE', m.type(), m.text()); });
+  page.on('pageerror', e => console.log('PAGE ERR', e.message));
+  page.on('response', r => { if (r.url().includes('/api/')) console.log('API', r.status(), r.request().method(), r.url()); });
+  await page.goto(BASE + '/factory', { waitUntil: 'networkidle2' });
+  const opts = await page.$$eval('#factory-select option', o => o.map(x => x.value + ':' + x.textContent));
+  console.log('FACTORY OPTIONS', opts.slice(0, 10));
+  await page.select('#factory-select', 'F-001');
+  await page.type('#part-search', 'bearing 6205 2RS');
+  await new Promise(r => setTimeout(r, 1500));
+  const sugg = await page.evaluate(() => document.body.innerText.slice(0, 1200));
+  console.log('AFTER TYPE\n', sugg);
+  await page.$eval('#qty', e => { e.value = ''; }); await page.type('#qty', '2');
+  const btns = await page.$$eval('button', b => b.map(x => x.textContent.trim()).filter(Boolean));
+  console.log('BUTTONS', btns);
+  await page.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.includes('Line down')).click());
+  const cb = await page.$('#consent-box'); await cb.click();
+  console.log('DISABLED submit?', await page.$eval('#submit-btn', b => b.disabled));
+  await page.click('#submit-btn');
+  await new Promise(r => setTimeout(r, 6000));
+  console.log('AFTER SUBMIT\n', (await page.evaluate(() => document.body.innerText)).slice(0, 2500));
+  await browser.close();
+})();

@@ -13,6 +13,7 @@ Implementations:
     JsonStore      one JSON file per document: <root>/<collection>/<id>.json (local default)
     InMemoryStore  dict-backed, for tests
     DynamoStore    AWS single table, see dynamo_store.py
+    RedisStore     whole state as one JSON document in Redis, optimistic WATCH/MULTI/EXEC
 
 Documents are plain dicts. Every read returns a fresh copy, so callers cannot mutate
 stored state by accident.
@@ -49,6 +50,13 @@ _Entry = tuple[str, str, Optional[dict]]  # (collection, id, previous document o
 
 class StoreError(RuntimeError):
     """Storage-level failure (corrupt file, backend error)."""
+
+
+class WatchError(Exception):
+    """An optimistic-lock conflict: the watched key changed before EXEC. RedisStore retries it.
+
+    redis_store.py maps redis.exceptions.WatchError to this class.
+    """
 
 
 class DuplicateError(ValueError):
@@ -331,6 +339,127 @@ def _replace_with_retry(src: str, dst: Path, attempts: int = 5) -> None:
             if attempt == attempts - 1:
                 raise
             time.sleep(0.05 * (attempt + 1))
+
+
+# ----- Redis -----
+STATE_KEY = "sparesetu:state"
+
+
+def _empty_state() -> dict[str, dict[str, dict]]:
+    return {c: {} for c in COLLECTIONS}
+
+
+class RedisStore(InMemoryStore):
+    """The whole store as one JSON document under the key STATE_KEY.
+
+    Every public call runs one optimistic cycle against the client:
+      reads:  GET the document, answer from the in-memory copy.
+      writes: WATCH the key, GET it, apply the change to the in-memory copy (InMemoryStore
+              logic, including transact() journal and rollback), then MULTI / SET / EXEC.
+              A WatchError (another writer committed first) restarts the cycle from a fresh
+              read, up to max_attempts times, then StoreError is raised.
+    If the body of a transact() raises, nothing is sent: the working copy is discarded.
+
+    Because transact() bodies can run more than once after a conflict, they must not have
+    side effects outside the store.
+
+    `client` implements: watch(key), get(key), multi(), set(key, value), exec(), reset().
+    redis_store.py provides it over redis-py; tests use an in-process fake.
+    """
+
+    def __init__(self, client: Any, key: str = STATE_KEY, max_attempts: int = 5) -> None:
+        super().__init__()
+        if max_attempts < 1:
+            raise ValueError("max_attempts must be at least 1")
+        self._client = client
+        self._key = key
+        self._max_attempts = max_attempts
+        self._active = False  # True while an operation's working copy is loaded
+
+    # ----- state document -----
+    def _load(self) -> dict[str, dict[str, dict]]:
+        raw = self._client.get(self._key)
+        if raw is None:
+            return _empty_state()
+        if isinstance(raw, bytes):
+            try:
+                raw = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                raise StoreError("corrupt state in redis: not valid UTF-8") from None
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            raise StoreError("corrupt state in redis: not valid JSON") from None  # do not echo the payload
+        if not isinstance(data, dict):
+            raise StoreError("corrupt state in redis: top level is not an object")
+        state = _empty_state()
+        for collection, docs in data.items():
+            if collection not in COLLECTIONS or not isinstance(docs, dict):
+                raise StoreError("corrupt state in redis: unexpected collection")
+            state[collection] = docs
+        return state
+
+    def _dump(self) -> str:
+        populated = {c: docs for c, docs in self._data.items() if docs}
+        return json.dumps(populated, ensure_ascii=False, sort_keys=True, allow_nan=False)
+
+    def _reset_client(self) -> None:
+        try:
+            self._client.reset()
+        except Exception:  # the connection is being abandoned; keep the original error
+            pass
+
+    # ----- one optimistic cycle -----
+    def _run(self, op: Callable[[], T], *, write: bool) -> T:
+        with self._lock:
+            if self._active:  # nested call from inside transact(): work on the current copy
+                return op()
+            for _attempt in range(self._max_attempts):
+                if write:
+                    self._client.watch(self._key)
+                try:
+                    self._data = self._load()
+                    self._active = True
+                    result = op()
+                    if write:
+                        self._client.multi()
+                        self._client.set(self._key, self._dump())
+                        self._client.exec()
+                    return result
+                except WatchError:
+                    self._reset_client()
+                    continue
+                except BaseException:
+                    self._reset_client()
+                    raise
+                finally:
+                    self._active = False
+                    self._data = _empty_state()
+            raise StoreError(
+                f"redis state changed under {self._max_attempts} concurrent writes; giving up"
+            )
+
+    # ----- public API: same signatures and validation as Store -----
+    def get(self, collection: str, id_: str) -> Optional[dict]:
+        return self._run(lambda: Store.get(self, collection, id_), write=False)
+
+    def list(self, collection: str, **filters: Any) -> list[dict]:
+        return self._run(lambda: Store.list(self, collection, **filters), write=False)
+
+    def query(self, collection: str, /, **filters: Any) -> list[dict]:
+        return self._run(lambda: Store.query(self, collection, **filters), write=False)
+
+    def put(self, collection: str, *args: Any) -> dict:
+        return self._run(lambda: Store.put(self, collection, *args), write=True)
+
+    def create(self, collection: str, doc: dict) -> dict:
+        return self._run(lambda: Store.create(self, collection, doc), write=True)
+
+    def delete(self, collection: str, id_: str) -> bool:
+        return self._run(lambda: Store.delete(self, collection, id_), write=True)
+
+    def transact(self, fn: Callable[["Store"], T]) -> T:
+        return self._run(lambda: Store.transact(self, fn), write=True)
 
 
 # ----- singleton -----

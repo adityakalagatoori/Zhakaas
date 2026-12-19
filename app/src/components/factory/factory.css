@@ -1,0 +1,36 @@
+/* Factory portal layout. Tokens only, so the white and violet theme applies everywhere. */
+.factory-page { display: grid; gap: var(--space-5); }
+.factory-page .card { display: grid; gap: var(--space-4); }
+.factory-page .card > h2 { margin: 0; }
+.factory-page .card > p { margin: 0; }
+
+.factory-page .tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.factory-page .tabs .tab { border-bottom: 0; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 8px var(--space-4); }
+.factory-page .tabs .tab.is-active { background: var(--accent); color: var(--text-on-accent); border-color: var(--accent); }
+
+.combobox { position: relative; display: grid; gap: var(--space-1); }
+.suggestions {
+  list-style: none; margin: 0; padding: 0;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface); box-shadow: var(--shadow-2);
+  max-height: 280px; overflow-y: auto;
+}
+.suggestion { padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; }
+.suggestion:hover, .suggestion[aria-selected="true"] { background: var(--surface-3); }
+.suggestion-note { padding: 10px 12px; color: var(--warn-text); }
+.selected-part { margin: 0; }
+
+.urgency-field { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--space-2); }
+.urgency-field legend { padding: 0; }
+.urgency-group { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.urgency-group .btn[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); }
+
+.lookup-form { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: flex-end; }
+.lookup-form .field { flex: 1 1 200px; margin-bottom: 0; }
+
+.tracker-body { display: grid; gap: var(--space-3); }
+.tracker-body .stepper { margin: var(--space-3) 0; }
+.history-controls { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; }
+.history-controls .field { min-width: 160px; margin-bottom: 0; }

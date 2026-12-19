@@ -1,0 +1,21 @@
+const puppeteer = require('puppeteer-core');
+const BASE = 'https://sparesetu-ashen.vercel.app';
+(async () => {
+  const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', defaultViewport: { width: 1280, height: 720 }, args: ['--no-sandbox'] });
+  const page = await browser.newPage();
+  await page.goto(BASE + '/factory', { waitUntil: 'networkidle2' });
+  await page.select('#factory-select', 'F-001');
+  await page.type('#part-search', 'bearing 6205 2RS');
+  await new Promise(r => setTimeout(r, 1500));
+  await page.$eval('#qty', e => { e.value = ''; }); await page.type('#qty', '2');
+  await page.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.includes('Line down')).click());
+  await (await page.$('#consent-box')).click();
+  await page.click('#submit-btn');
+  await new Promise(r => setTimeout(r, 8000));
+  const t = await page.evaluate(() => document.body.innerText);
+  const i = t.indexOf('Downtime cost');
+  console.log(t.slice(i, i + 3000));
+  console.log('---- SCROLL H', await page.evaluate(() => document.body.scrollHeight));
+  await page.screenshot({ path: 'C:/Users/adity/AppData/Local/Temp/claude/s/254318865491/scratchpad/factory_after.png' });
+  await browser.close();
+})();

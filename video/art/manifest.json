@@ -1,0 +1,72 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "scenes": [
+    {
+      "scene_id": "scene_1",
+      "section": "01 THE LINE STOPS",
+      "png": "scene_1_cold_open.png",
+      "html": "src/scene_1_cold_open.html"
+    },
+    {
+      "scene_id": "scene_2",
+      "section": "02 MEET THE GANG",
+      "png": "scene_2_characters.png",
+      "html": "src/scene_2_characters.html"
+    },
+    {
+      "scene_id": "scene_3",
+      "section": "03 THE LOSSES",
+      "png": "scene_3_losses.png",
+      "html": "src/scene_3_losses.html"
+    },
+    {
+      "scene_id": "scene_4",
+      "section": "04 THE HUNT",
+      "png": "scene_4_hunt.png",
+      "html": "src/scene_4_hunt.html"
+    },
+    {
+      "scene_id": "scene_5",
+      "section": "05 THE IDEA",
+      "png": "scene_5_idea.png",
+      "html": "src/scene_5_idea.html"
+    },
+    {
+      "scene_id": "scene_6",
+      "section": "06 LIVE TOUR",
+      "png": "scene_6_tour_frame.png",
+      "html": "src/scene_6_tour_frame.html"
+    },
+    {
+      "scene_id": "scene_10",
+      "section": "10 LIVE DEMO",
+      "png": "scene_10_demo_frame.png",
+      "html": "src/scene_10_demo_frame.html"
+    },
+    {
+      "scene_id": "scene_11",
+      "section": "11 THE CLOSE",
+      "png": "scene_11_close.png",
+      "html": "src/scene_11_close.html"
+    },
+    {
+      "scene_id": "under_the_hood",
+      "section": "07 UNDER THE HOOD",
+      "png": "scene_7_under_the_hood.png",
+      "html": "src/scene_7_under_the_hood.html"
+    },
+    {
+      "scene_id": "tech",
+      "section": "08 TECH THAT MATTERS",
+      "png": "scene_8_tech.png",
+      "html": "src/scene_8_tech.html"
+    },
+    {
+      "scene_id": "numbers",
+      "section": "09 DASHBOARDS AND NUMBERS",
+      "png": "scene_9_numbers.png",
+      "html": "src/scene_9_numbers.html"
+    }
+  ]
+}

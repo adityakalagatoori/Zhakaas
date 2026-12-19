@@ -1,0 +1,161 @@
+/* v9-parts3d.css: scoped to .v9-parts3d. Tokens follow theme.css (black, green accent, dark surfaces). */
+
+.v9-parts3d {
+  --v9-bg: var(--bg, #faf8ff);
+  --v9-surface: var(--surface-2, #f5f2ff);
+  --v9-surface-up: #f1ecff;
+  --v9-line: var(--line, #ddd3f5);
+  --v9-text: var(--text, #1e1433);
+  --v9-muted: var(--muted, #5b4e7a);
+  --v9-accent: var(--accent, #6d28d9);
+  --v9-amber: var(--amber, #b45309);
+  background: var(--v9-bg);
+  color: var(--v9-text);
+  font: 16px/1.5 system-ui, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+  padding: 0 16px;
+  max-width: 100%;
+}
+.v9-parts3d *,
+.v9-parts3d *::before,
+.v9-parts3d *::after { box-sizing: border-box; }
+.v9-parts3d [hidden] { display: none !important; }
+
+/* ---- header ---- */
+.v9-parts3d__head { max-width: 1120px; margin: 0 auto; padding: 56px 0 24px; }
+.v9-parts3d__eyebrow {
+  margin: 0 0 8px; color: var(--v9-accent); font-size: 12px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+}
+.v9-parts3d__title { margin: 0 0 10px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
+.v9-parts3d__lede { margin: 0; max-width: 62ch; color: var(--v9-muted); }
+
+/* ---- pinned track: its height sets how much scroll turns the part ---- */
+.v9-parts3d__track { position: relative; height: 320vh; max-width: 1120px; margin: 0 auto; }
+.v9-parts3d__sticky {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: grid; grid-template-columns: 250px minmax(0, 1fr) 300px; gap: 16px;
+  padding: 16px 0; align-items: stretch;
+}
+
+/* ---- side list (clay buttons) ---- */
+.v9-parts3d__list {
+  min-height: 0; overflow: auto; padding: 10px; border-radius: 24px;
+  background: var(--v9-surface); border: 1px solid var(--v9-line);
+  box-shadow: 0 14px 30px rgba(46, 16, 101, .45), inset 0 1px 0 rgba(58, 49, 73, .04);
+}
+.v9-parts3d__list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.v9-parts3d__item {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+  font: inherit; color: var(--v9-text); cursor: pointer;
+  background: #f1ecff; border: 1px solid transparent; border-radius: 18px; padding: 10px 12px;
+  box-shadow: inset 0 -3px 0 rgba(46, 16, 101, .35), 0 4px 0 rgba(46, 16, 101, .25);
+  transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.v9-parts3d__item:hover { transform: translateY(-1px); background: var(--v9-surface-up); }
+.v9-parts3d__item[aria-current="true"] {
+  border-color: var(--v9-accent); background: #e4dcfb;
+  box-shadow: inset 0 -3px 0 rgba(46, 16, 101, .35), 0 0 0 3px rgba(124, 58, 237, .15);
+}
+.v9-parts3d__item:focus-visible { outline: 3px solid var(--v9-accent); outline-offset: 2px; }
+.v9-parts3d__num {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: #e4dcfb; color: var(--v9-accent); font-size: 13px; font-weight: 700;
+  box-shadow: inset 0 -2px 0 rgba(46, 16, 101, .3);
+}
+.v9-parts3d__item-text { display: flex; flex-direction: column; min-width: 0; }
+.v9-parts3d__item-name { font-size: 14px; font-weight: 650; line-height: 1.25; }
+.v9-parts3d__item-code { color: var(--v9-muted); font: 12px ui-monospace, Consolas, monospace; }
+
+/* ---- stage (the 3D view and turn control) ---- */
+.v9-parts3d__stage {
+  position: relative; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 32px; border: 1px solid var(--v9-line);
+  background: radial-gradient(120% 90% at 50% 20%, #e4dcfb 0%, #f3efff 60%, #f3efff 100%);
+  box-shadow: 0 24px 60px rgba(46, 16, 101, .55), inset 0 2px 0 rgba(58, 49, 73, .05);
+}
+/* view: the area above the turn control. The three.js mount fills it; the poster covers it when WebGL is missing. */
+.v9-parts3d__view { position: relative; flex: 1 1 auto; min-height: 0; }
+.v9-parts3d__canvas { position: absolute; inset: 0; }
+.v9-parts3d__canvas .scene3d__canvas { display: block; width: 100%; height: 100%; }
+.v9-parts3d .scene-fallback {
+  position: absolute; inset: 0; display: grid; place-items: center; color: var(--v9-muted);
+}
+.v9-parts3d__hud {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  border-top: 1px solid var(--v9-line); background: rgba(250, 248, 255, .7);
+}
+.v9-parts3d__hint { font-size: 13px; color: var(--v9-muted); white-space: nowrap; }
+.v9-parts3d__turn { flex: 1; min-width: 0; accent-color: var(--v9-accent); }
+.v9-parts3d__angle {
+  min-width: 56px; text-align: right; font-variant-numeric: tabular-nums;
+  color: var(--v9-accent); font-weight: 700;
+}
+
+/* ---- spec card ---- */
+.v9-parts3d__card {
+  min-height: 0; overflow: auto; padding: 20px; border-radius: 24px;
+  background: var(--v9-surface); border: 1px solid var(--v9-line);
+  box-shadow: 0 14px 30px rgba(46, 16, 101, .45), inset 0 1px 0 rgba(58, 49, 73, .04);
+}
+.v9-parts3d__kicker { margin: 0 0 6px; color: var(--v9-accent); font: 12px ui-monospace, Consolas, monospace; }
+.v9-parts3d__card-title { margin: 0 0 14px; font-size: 20px; line-height: 1.2; }
+.v9-parts3d__spec { margin: 0; display: grid; gap: 10px; }
+.v9-parts3d__spec div {
+  padding: 10px 12px; border-radius: 16px; background: var(--v9-surface-up);
+  box-shadow: inset 0 -2px 0 rgba(46, 16, 101, .3);
+}
+.v9-parts3d__spec dt { color: var(--v9-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.v9-parts3d__spec dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
+.v9-parts3d__note { margin: 14px 0 0; color: var(--v9-muted); font-size: 12px; }
+.v9-parts3d__note strong { color: var(--v9-amber); font-weight: 600; }
+
+/* ---- reduced-motion select (also used as keyboard menu) ---- */
+.v9-parts3d__select-wrap {
+  max-width: 1120px; margin: 0 auto; padding: 16px 0 0;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.v9-parts3d__select-label { color: var(--v9-muted); }
+.v9-parts3d__select {
+  font: inherit; color: var(--v9-text); background: var(--v9-surface);
+  border: 1px solid var(--v9-line); border-radius: 14px; padding: 10px 14px; min-width: 260px;
+}
+.v9-parts3d__select:focus-visible { outline: 3px solid var(--v9-accent); outline-offset: 2px; }
+
+/* ---- static mode: reduced motion. No pin, no scroll turn, select menu shown. ---- */
+.v9-parts3d--static .v9-parts3d__track { height: auto; max-width: 1120px; }
+.v9-parts3d--static .v9-parts3d__sticky {
+  position: static; height: auto; grid-template-columns: minmax(0, 1fr) 300px; padding: 0;
+}
+.v9-parts3d--static .v9-parts3d__stage { min-height: 460px; }
+.v9-parts3d--static .v9-parts3d__list { display: none; }
+.v9-parts3d--static .v9-parts3d__hud { display: none; }
+
+/* ---- narrow screens: list becomes a chip row, card sits under the stage ---- */
+@media (max-width: 820px) {
+  .v9-parts3d { padding: 0 12px; }
+  .v9-parts3d__head { padding-top: 40px; }
+  .v9-parts3d__track { height: 260vh; }
+  .v9-parts3d__sticky {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 10px; padding: 10px 0;
+  }
+  .v9-parts3d__list { padding: 6px; border-radius: 18px; overflow-x: auto; overflow-y: hidden; }
+  .v9-parts3d__list ul { display: flex; gap: 8px; width: max-content; }
+  .v9-parts3d__item { width: auto; flex: none; padding: 8px 10px; border-radius: 14px; }
+  .v9-parts3d__item-code { display: none; }
+  .v9-parts3d__stage { border-radius: 24px; min-height: 220px; }
+  .v9-parts3d__card { max-height: 34svh; padding: 14px; border-radius: 20px; }
+  .v9-parts3d__spec { grid-template-columns: 1fr 1fr; }
+  .v9-parts3d__spec div:last-child { grid-column: 1 / -1; }
+  .v9-parts3d--static .v9-parts3d__sticky { grid-template-columns: minmax(0, 1fr); }
+  .v9-parts3d--static .v9-parts3d__stage { min-height: 360px; }
+  .v9-parts3d__select { min-width: 0; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v9-parts3d *,
+  .v9-parts3d *::before,
+  .v9-parts3d *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .v9-parts3d__item:hover { transform: none; }
+}

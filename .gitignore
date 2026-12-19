@@ -21,3 +21,18 @@ token.json
 .coverage
 htmlcov/
 *.egg-info/
+
+.vercel
+
+# React app (Vite)
+app/node_modules/
+app/dist/
+
+.env*
+
+# video build artifacts (large, regenerable)
+video/tools/node_modules/
+video/frames/
+video/final/
+video/audio/
+video/clips/

@@ -1,0 +1,489 @@
+/* ==========================================================================
+   v2 pinned story: "Why a stopped line hurts". Owner: visual agent (v2-story).
+   Clay-style illustrations built only from CSS shapes (no images, no CDN).
+   Scoped to .v2-story so it does not collide with scroll.css (.pin-story).
+
+   Layout modes:
+     pinned   .v2-story[data-pin-ready]  scroll.js pins the stage; chapters crossfade
+     static   everything else            (reduced motion, slow network, no JS) all chapters stacked
+   ========================================================================== */
+
+.v2-story {
+  --v2s-green: #6d28d9;
+  --v2s-amber: #b45309;
+  --v2s-red: #b91c1c;
+  --v2s-surface: #f5f2ff;
+  --v2s-surface-2: #e7e0f4;
+  --v2s-border: #ddd3f5;
+  --v2s-text: #1e1433;
+  --v2s-muted: #5b4e7a;
+  --v2s-belt: #e3daf3;
+  position: relative;
+  color: var(--v2s-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  /* clip, not hidden: overflow:hidden would make this a scroll box and break the sticky stage. */
+  overflow-x: clip;
+}
+
+/* ---------- Stage and chapters ---------- */
+.v2-story .v2s-stage {
+  position: relative;
+  display: grid;
+  gap: 48px;
+  padding: 48px 16px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.v2-story .v2s-chap {
+  position: relative;
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  grid-template-columns: 1fr;
+  padding: 8px 0;
+  will-change: opacity, transform;
+}
+
+.v2-story .v2s-copy { max-width: 520px; }
+.v2-story .v2s-kicker {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v2s-green);
+  font-weight: 700;
+}
+.v2-story .v2s-title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.v2-story .v2s-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--v2s-muted);
+}
+
+.v2-story .v2s-art {
+  position: relative;
+  height: 300px;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+
+/* ---------- Clay base: soft inner light, inner shade, drop shadow ---------- */
+.v2-story .clay {
+  --c: #6d28d9;
+  position: absolute;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(58, 49, 73, 0.42), rgba(58, 49, 73, 0) 42%),
+    var(--c);
+  border-radius: 32px;
+  box-shadow:
+    inset -14px -18px 26px rgba(46, 16, 101, 0.32),
+    inset 12px 14px 22px rgba(58, 49, 73, 0.16),
+    0 30px 44px -20px rgba(46, 16, 101, 0.75);
+}
+
+/* ---------- Chapter 1: stopped belt ---------- */
+.v2-story .v2s-belt {
+  left: 4%;
+  right: 4%;
+  top: 92px;
+  height: 118px;
+  --c: #e1d7f2;
+  border-radius: 60px;
+  overflow: hidden;
+}
+.v2-story .v2s-part {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  top: 28px;
+}
+.v2-story .v2s-part-a { --c: #b45309; left: 14%; }
+.v2-story .v2s-part-b { --c: #b91c1c; left: 30%; top: 26px; }
+.v2-story .v2s-part-c { --c: #6d28d9; left: 46%; top: 30px; }
+.v2-story .v2s-stopbar {
+  --c: #b91c1c;
+  right: 3%;
+  top: 14px;
+  width: 92px;
+  height: 90px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+}
+.v2-story .v2s-stopbar b {
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: #2a0c0c;
+  font-weight: 900;
+  text-shadow: 0 1px 0 rgba(58, 49, 73, 0.35);
+}
+.v2-story .v2s-pedestal {
+  --c: #dcd1f0;
+  left: 36%;
+  right: 36%;
+  bottom: 0;
+  height: 70px;
+  border-radius: 24px 24px 12px 12px;
+}
+
+/* ---------- Chapter 2: clock, coins, live counter ---------- */
+.v2-story .v2s-clock {
+  --c: #b45309;
+  left: 6%;
+  top: 14px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+}
+.v2-story .v2s-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  background: #3a2a06;
+  border-radius: 6px;
+  transform-origin: 50% 100%;
+}
+.v2-story .v2s-hand-h { width: 8px; height: 48px; margin-left: -4px; transform: rotate(60deg); }
+.v2-story .v2s-hand-m { width: 6px; height: 66px; margin-left: -3px; transform: rotate(-30deg); }
+.v2-story .v2s-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #3a2a06;
+}
+.v2-story .v2s-coins {
+  position: absolute;
+  left: 4%;
+  bottom: 14px;
+  width: 170px;
+  height: 90px;
+}
+.v2-story .v2s-coin {
+  --c: #ffc94d;
+  position: absolute;
+  left: 0;
+  width: 120px;
+  height: 30px;
+  border-radius: 50%;
+}
+.v2-story .v2s-coin:nth-child(1) { bottom: 0; left: 0; }
+.v2-story .v2s-coin:nth-child(2) { bottom: 14px; left: 8px; }
+.v2-story .v2s-coin:nth-child(3) { bottom: 28px; left: 16px; }
+.v2-story .v2s-coin:nth-child(4) { bottom: 42px; left: 24px; }
+.v2-story .v2s-counter {
+  --c: #e7e0f4;
+  right: 0;
+  top: 24px;
+  width: 260px;
+  padding: 22px 22px 20px;
+  border-radius: 28px;
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--v2s-border);
+}
+.v2-story .v2s-counter-label {
+  font-size: 12px;
+  color: var(--v2s-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.v2-story .v2s-counter-value {
+  font-size: 40px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--v2s-amber);
+  line-height: 1.1;
+}
+.v2-story .v2s-counter-note {
+  font-size: 12px;
+  color: var(--v2s-muted);
+}
+
+/* ---------- Chapter 3: factory, road, depot ---------- */
+.v2-story .v2s-factory {
+  --c: #d9cdee;
+  left: 0;
+  bottom: 40px;
+  width: 170px;
+  height: 160px;
+  border-radius: 24px;
+}
+.v2-story .v2s-chimney {
+  position: absolute;
+  bottom: 100%;
+  width: 26px;
+  height: 56px;
+  background: #492a7f;
+  border-radius: 14px 14px 6px 6px;
+  box-shadow: inset -5px -6px 10px rgba(46, 16, 101, 0.3);
+}
+.v2-story .v2s-chimney-a { left: 28px; }
+.v2-story .v2s-chimney-b { left: 84px; height: 74px; }
+.v2-story .v2s-windows {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 40px;
+  height: 46px;
+  background: repeating-linear-gradient(90deg, #b45309 0 22px, transparent 22px 36px);
+  border-radius: 10px;
+  opacity: 0.85;
+}
+.v2-story .v2s-road {
+  position: absolute;
+  left: 180px;
+  right: 130px;
+  bottom: 100px;
+  height: 4px;
+  background: transparent;
+}
+.v2-story .v2s-road-dash {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, #6d28d9 0 12px, transparent 12px 22px);
+  opacity: 0.6;
+}
+.v2-story .v2s-truck {
+  --c: #b45309;
+  left: 42%;
+  top: -40px;
+  width: 92px;
+  height: 52px;
+  border-radius: 18px;
+}
+.v2-story .v2s-wheel {
+  position: absolute;
+  bottom: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #241a04;
+  box-shadow: inset -3px -3px 6px rgba(58, 49, 73, 0.12);
+}
+.v2-story .v2s-wheel-a { left: 14px; }
+.v2-story .v2s-wheel-b { right: 14px; }
+.v2-story .v2s-km {
+  position: absolute;
+  left: 50%;
+  top: -86px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--v2s-surface-2);
+  border: 1px solid var(--v2s-border);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--v2s-green);
+  white-space: nowrap;
+}
+.v2-story .v2s-depot {
+  --c: #b91c1c;
+  right: 0;
+  bottom: 40px;
+  width: 120px;
+  height: 120px;
+  border-radius: 28px;
+}
+.v2-story .v2s-crate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 14px;
+  background: #b45309;
+  box-shadow: inset -6px -8px 12px rgba(46, 16, 101, 0.3), inset 4px 4px 8px rgba(58, 49, 73, 0.25);
+}
+
+/* ---------- Chapter 4: restart belt and switch ---------- */
+.v2-story .v2s-belt-run {
+  --c: #e1d7f2;
+  left: 2%;
+  right: 2%;
+  top: 60px;
+  height: 118px;
+}
+.v2-story .v2s-stripes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(90deg, rgba(58, 49, 73, 0.07) 0 26px, transparent 26px 52px);
+  background-size: 52px 100%;
+  background-position: 0 0;
+}
+.v2-story .v2s-part-run {
+  top: 28px;
+  width: 58px;
+  height: 58px;
+}
+.v2-story .v2s-run-1 { --c: #6d28d9; left: 8%; }
+.v2-story .v2s-run-2 { --c: #b45309; left: 38%; }
+.v2-story .v2s-run-3 { --c: #b91c1c; left: 68%; }
+.v2-story .v2s-switch {
+  --c: #dcd1f0;
+  left: 50%;
+  bottom: 24px;
+  width: 140px;
+  height: 66px;
+  margin-left: -70px;
+  border-radius: 40px;
+}
+.v2-story .v2s-knob {
+  --c: #6d28d9;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+}
+.v2-story .v2s-live {
+  position: absolute;
+  left: 50%;
+  bottom: 110px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--v2s-green);
+  background: var(--v2s-surface-2);
+  border: 1px solid var(--v2s-border);
+  white-space: nowrap;
+}
+.v2-story .v2s-live i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--v2s-green);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2);
+}
+
+/* ---------- Progress dots (pinned only) ---------- */
+.v2-story .v2s-dots { display: none; }
+
+/* ---------- Pinned layout (scroll.js sets data-pin-ready when motion is allowed) ---------- */
+.v2-story[data-pin-ready] {
+  height: calc(var(--pin-steps, 4) * 100vh);
+  height: calc(var(--pin-steps, 4) * 100dvh);
+}
+.v2-story[data-pin-ready] .v2s-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: block;
+  padding: 0 16px;
+  overflow: hidden;
+  max-width: none;
+}
+.v2-story[data-pin-ready] .v2s-chap {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 1120px;
+  height: fit-content;
+  padding: 0 16px;
+  opacity: 0;
+  visibility: hidden;
+  grid-template-columns: 1fr;
+  align-content: center;
+  pointer-events: none;
+}
+.v2-story[data-pin-ready] .v2s-chap > * { min-width: 0; }
+.v2-story[data-pin-ready] .v2s-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.v2-story[data-pin-ready] .v2s-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--v2s-border);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.v2-story[data-step="0"] .v2s-dot:nth-child(1),
+.v2-story[data-step="1"] .v2s-dot:nth-child(2),
+.v2-story[data-step="2"] .v2s-dot:nth-child(3),
+.v2-story[data-step="3"] .v2s-dot:nth-child(4) {
+  background: var(--v2s-green);
+  transform: scale(1.35);
+}
+
+/* ---------- Desktop: copy and art side by side ---------- */
+@media (min-width: 880px) {
+  .v2-story .v2s-chap { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .v2-story[data-pin-ready] .v2s-chap { padding: 0 72px; }
+  .v2-story[data-pin-ready] .v2s-art { justify-self: end; }
+}
+
+/* ---------- Motion: gentle idle loops only when motion is allowed ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .v2-story[data-pin-ready] .v2s-chap[data-chap="3"] .v2s-stripes,
+  .v2-story .v2s-belt-run .v2s-stripes { animation: v2s-belt 1.2s linear infinite; }
+  .v2-story .v2s-belt-run .v2s-run-1,
+  .v2-story .v2s-belt-run .v2s-run-2,
+  .v2-story .v2s-belt-run .v2s-run-3 { animation: v2s-bob 2.6s ease-in-out infinite; }
+  .v2-story .v2s-belt-run .v2s-run-2 { animation-delay: -0.9s; }
+  .v2-story .v2s-belt-run .v2s-run-3 { animation-delay: -1.7s; }
+  .v2-story .v2s-live i { animation: v2s-pulse 1.6s ease-out infinite; }
+  .v2-story .v2s-wheel { animation: v2s-spin 0.9s linear infinite; }
+  .v2-story .v2s-road-dash { animation: v2s-road 0.8s linear infinite; }
+}
+
+@keyframes v2s-belt { to { background-position: 52px 0; } }
+@keyframes v2s-bob { 50% { transform: translateY(-6px); } }
+@keyframes v2s-pulse { 0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.5); } 100% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); } }
+@keyframes v2s-spin { to { transform: rotate(360deg); } }
+@keyframes v2s-road { to { transform: translateX(22px); } }
+
+/* ---------- Narrow screens (360px): no horizontal scroll ---------- */
+@media (max-width: 480px) {
+  .v2-story .v2s-stage { padding: 32px 16px; }
+  .v2-story .v2s-art { height: 280px; }
+  .v2-story .v2s-counter { width: 220px; }
+  .v2-story .v2s-counter-value { font-size: 32px; }
+  .v2-story .v2s-road { left: 150px; right: 110px; }
+  .v2-story .v2s-depot { width: 96px; height: 96px; }
+  .v2-story .v2s-belt, .v2-story .v2s-belt-run { left: 0; right: 0; }
+}
+
+/* ---------- Reduced motion or no pinning: static stacked chapters, all visible ---------- */
+.v2-story:not([data-pin-ready]) .v2s-chap {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-story *,
+  .v2-story *::before,
+  .v2-story *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

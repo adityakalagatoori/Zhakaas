@@ -6,6 +6,7 @@
       "data/synthetic/offers.json",
       "data/synthetic/requests.json",
       "data/synthetic/stock.json",
+      "data/synthetic/stock_matches.json",
       "data/synthetic/stock_truth.json",
       "data/synthetic/telemetry.json",
       "data/synthetic/world.json"

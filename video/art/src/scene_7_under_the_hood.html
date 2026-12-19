@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SpareSetu - 07 UNDER THE HOOD</title>
+<style>html,body{margin:0;padding:0;background:#ffffff;width:1920px;height:1080px;overflow:hidden}svg{display:block}text{font-family:Arial,Helvetica,sans-serif}</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ede9fe"/></radialGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#c4b5fd" opacity="0.55"/></pattern>
+<marker id="ah" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L14,7 L0,14 z" fill="#1d1433"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#dots)"/>
+<rect x="60" y="46" width="580" height="80" rx="40" fill="#7c3aed" stroke="#1d1433" stroke-width="6"/><text x="350.0" y="102" font-size="46" font-weight="900" fill="#ffffff" text-anchor="middle">07 UNDER THE HOOD</text>
+<text x="960" y="190" font-size="60" font-weight="900" fill="#4c1d95" text-anchor="middle">One request, four hops</text>
+<circle cx="330" cy="262" r="30" fill="#c4b5fd" stroke="#1d1433" stroke-width="5"/><circle cx="320" cy="256" r="4" fill="#1d1433"/><circle cx="340" cy="256" r="4" fill="#1d1433"/><path d="M318 272 Q330 282 342 272" fill="none" stroke="#1d1433" stroke-width="4" stroke-linecap="round"/><rect x="298" y="226" width="64" height="12" rx="6" fill="#7c3aed" stroke="#1d1433" stroke-width="3"/>
+<rect x="160" y="300" width="340" height="200" rx="20" fill="#ede9fe" stroke="#1d1433" stroke-width="6"/>
+<text x="330" y="356" font-size="28" font-weight="900" fill="#4c1d95" text-anchor="middle">Factory or Supplier</text>
+<text x="330" y="404" font-size="22" font-weight="700" fill="#1d1433" text-anchor="middle">browser on phone or laptop</text>
+<rect x="580" y="300" width="340" height="200" rx="20" fill="#ede9fe" stroke="#1d1433" stroke-width="6"/>
+<text x="750" y="356" font-size="28" font-weight="900" fill="#4c1d95" text-anchor="middle">Vercel CDN</text>
+<text x="750" y="404" font-size="22" font-weight="700" fill="#1d1433" text-anchor="middle">serves the React app</text>
+<text x="750" y="440" font-size="22" font-weight="700" fill="#1d1433" text-anchor="middle">static files, fast</text>
+<rect x="1000" y="300" width="340" height="200" rx="20" fill="#ede9fe" stroke="#1d1433" stroke-width="6"/>
+<text x="1170" y="356" font-size="28" font-weight="900" fill="#4c1d95" text-anchor="middle">/api/* FastAPI</text>
+<text x="1170" y="404" font-size="22" font-weight="700" fill="#1d1433" text-anchor="middle">Python serverless function</text>
+<rect x="1420" y="300" width="340" height="200" rx="20" fill="#ede9fe" stroke="#1d1433" stroke-width="6"/>
+<text x="1590" y="356" font-size="28" font-weight="900" fill="#4c1d95" text-anchor="middle">JSON store</text>
+<text x="1590" y="404" font-size="22" font-weight="700" fill="#1d1433" text-anchor="middle">/tmp on Vercel</text>
+<text x="1590" y="440" font-size="22" font-weight="700" fill="#1d1433" text-anchor="middle">local JSON on dev</text>
+<line x1="505" y1="400" x2="575" y2="400" stroke="#1d1433" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="925" y1="400" x2="995" y2="400" stroke="#1d1433" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="1345" y1="400" x2="1415" y2="400" stroke="#1d1433" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="1420" y="530" width="340" height="70" rx="20" fill="#ffffff" stroke="#7c3aed" stroke-width="6" stroke-dasharray="14 10"/>
+<text x="1590" y="574" font-size="26" font-weight="900" fill="#4c1d95" text-anchor="middle">DynamoDB option</text>
+<line x1="1590" y1="500" x2="1590" y2="528" stroke="#1d1433" stroke-width="6" stroke-linecap="round" stroke-dasharray="16 12" marker-end="url(#ah)"/>
+<line x1="1170" y1="500" x2="1170" y2="648" stroke="#1d1433" stroke-width="6" stroke-linecap="round" stroke-dasharray="16 12" marker-end="url(#ah)"/>
+<text x="1200" y="580" font-size="22" font-weight="700" fill="#7c3aed" text-anchor="start">deploy path</text>
+<rect x="160" y="650" width="1600" height="290" rx="24" fill="#ffffff" stroke="#7c3aed" stroke-width="6" stroke-dasharray="18 10"/>
+<text x="190" y="706" font-size="30" font-weight="900" fill="#4c1d95" text-anchor="start">Ready to deploy: SAM template for API Gateway, Lambda, SQS and Step Functions</text>
+<rect x="190" y="750" width="260" height="90" rx="16" fill="#ede9fe" stroke="#1d1433" stroke-width="5"/>
+<text x="320.0" y="806" font-size="26" font-weight="900" fill="#4c1d95" text-anchor="middle">API Gateway</text>
+<rect x="490" y="750" width="260" height="90" rx="16" fill="#ede9fe" stroke="#1d1433" stroke-width="5"/>
+<text x="620.0" y="806" font-size="26" font-weight="900" fill="#4c1d95" text-anchor="middle">Lambda</text>
+<rect x="790" y="750" width="260" height="90" rx="16" fill="#ede9fe" stroke="#1d1433" stroke-width="5"/>
+<text x="920.0" y="806" font-size="26" font-weight="900" fill="#4c1d95" text-anchor="middle">SQS</text>
+<rect x="1090" y="750" width="260" height="90" rx="16" fill="#ede9fe" stroke="#1d1433" stroke-width="5"/>
+<text x="1220.0" y="806" font-size="26" font-weight="900" fill="#4c1d95" text-anchor="middle">Step Functions</text>
+<rect x="1390" y="750" width="260" height="90" rx="16" fill="#ede9fe" stroke="#1d1433" stroke-width="5"/>
+<text x="1520.0" y="806" font-size="26" font-weight="900" fill="#4c1d95" text-anchor="middle">DynamoDB</text>
+<text x="960" y="898" font-size="28" font-weight="700" fill="#1d1433" text-anchor="middle">Same code runs on Vercel today and on AWS when we deploy</text>
+</svg></body></html>

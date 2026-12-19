@@ -1,0 +1,455 @@
+{
+    "title": "SpareSetu: Missing Part Ka Setu (3 min explainer)",
+    "voices": {
+        "narrator": "Microsoft Zira Desktop (rate 0)",
+        "note": "Men use David, women use Zira. Rates: Sharma ji +2, Bhide uncle -1, Bearing Bhai -3, Raju the belt +1, Lalaji +3, Ops Madam -2, narrator 0"
+    },
+    "scenes": [
+        {
+            "id": "1",
+            "label": "1 Cold open: The line stops",
+            "speaker_notes": "Narrator sets the scene calmly. Raju the belt dies dramatically. Sharma ji panics at full speed. The BP joke is the button.",
+            "visual_hint": "Dark factory floor at dawn. Conveyor belt frozen mid-motion, red LINE STOPPED lamp blinking. Sharma ji sweating with a clipboard. Close-up on Raju the belt. Title card: 1 Cold open: The line stops.",
+            "segments": [
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Chakan M I D C, subah nau baje. Ek line, ek bechara bearing."
+                },
+                {
+                    "speaker": "Raju the belt",
+                    "voice": "David",
+                    "rate": 6,
+                    "text": "Dhak. Dhak. Ruk gaya. Mera jeevan khatam!"
+                },
+                {
+                    "speaker": "Sharma ji",
+                    "voice": "David",
+                    "rate": 7,
+                    "text": "Arre bhai! Line band! Bearing kahan hai? Bhide! BHIDE!"
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Sharma ji ka B P lift ki tarah upar gaya."
+                }
+            ],
+            "duration_s": 13.241,
+            "narration": "Chakan M I D C, subah nau baje. Ek line, ek bechara bearing. Dhak. Dhak. Ruk gaya. Mera jeevan khatam! Arre bhai! Line band! Bearing kahan hai? Bhide! BHIDE! Sharma ji ka B P lift ki tarah upar gaya.",
+            "wav": "audio/scene_1.wav"
+        },
+        {
+            "id": "2",
+            "label": "2 Meet the characters",
+            "speaker_notes": "Six character cards pop up one by one as each character introduces themselves. One joke per intro.",
+            "visual_hint": "Grid of six cartoon portraits with name tags: Sharma ji, Bhide uncle, Bearing Bhai, Raju the belt, Lalaji, Ops Madam. Each card pops in as its character speaks. Title card: 2 Meet the characters.",
+            "segments": [
+                {
+                    "speaker": "Sharma ji",
+                    "voice": "David",
+                    "rate": 7,
+                    "text": "Main Sharma ji. Haath mein target, sar mein tension."
+                },
+                {
+                    "speaker": "Bhide uncle",
+                    "voice": "David",
+                    "rate": 4,
+                    "text": "Bhide uncle. Jugaad king. Bas taar aur tape chahiye."
+                },
+                {
+                    "speaker": "Bearing Bhai",
+                    "voice": "David",
+                    "rate": 2,
+                    "text": "Bearing Bhai. Bandage mein. Sab bolte hain, do din aur."
+                },
+                {
+                    "speaker": "Lalaji",
+                    "voice": "David",
+                    "rate": 8,
+                    "text": "Haan ji, abhi dekhta hoon!"
+                },
+                {
+                    "speaker": "Ops Madam",
+                    "voice": "Zira",
+                    "rate": 3,
+                    "text": "Ops Madam. Dashboard pe sab dikhta hai."
+                }
+            ],
+            "duration_s": 16.408,
+            "narration": "Main Sharma ji. Haath mein target, sar mein tension. Bhide uncle. Jugaad king. Bas taar aur tape chahiye. Bearing Bhai. Bandage mein. Sab bolte hain, do din aur. Haan ji, abhi dekhta hoon! Ops Madam. Dashboard pe sab dikhta hai.",
+            "wav": "audio/scene_2.wav"
+        },
+        {
+            "id": "3",
+            "label": "3 The problem and the losses",
+            "speaker_notes": "Stay tense here: this is the pain. The Rs 2.2 lakh figure is labelled illustrative and comes from the demo dataset for one factory.",
+            "visual_hint": "Split screen: running line versus stopped line. A rupee counter ticks up with the caption: Illustrative, about Rs 2.2 lakh per stopped hour, one factory, demo dataset. Overlay text: Every stopped hour costs money and jobs. Title card: 3 The problem and the losses.",
+            "segments": [
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Problem simple hai, lekin dard bahut hai."
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Ek spare part nahi mila, poori line ruk jaati hai."
+                },
+                {
+                    "speaker": "Sharma ji",
+                    "voice": "David",
+                    "rate": 7,
+                    "text": "Har ruki hui ghanta, paisa paani ban ke beh jaata hai."
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Demo dataset ki ek factory, ek ghanta, lagbhag do lakh twenty hazaar. Illustrative."
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Yeh industry ka sach hai, bhai."
+                }
+            ],
+            "duration_s": 14.426,
+            "narration": "Problem simple hai, lekin dard bahut hai. Ek spare part nahi mila, poori line ruk jaati hai. Har ruki hui ghanta, paisa paani ban ke beh jaata hai. Demo dataset ki ek factory, ek ghanta, lagbhag do lakh twenty hazaar. Illustrative. Yeh industry ka sach hai, bhai.",
+            "wav": "audio/scene_3.wav"
+        },
+        {
+            "id": "4",
+            "label": "4 The jugaad hunt",
+            "speaker_notes": "Montage of phone calls and paper registers. Lalaji's haan ji loop is the running gag. Raju and Bearing Bhai get short panicked interruptions.",
+            "visual_hint": "Montage: phone handsets ringing, a paper register page with pencil scribbles, WhatsApp bubbles reading Abhi dekhta hoon, a clock ticking. Raju and Bearing Bhai cut in with close-ups. Title card: 4 The jugaad hunt.",
+            "segments": [
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Jugaad hunt shuru. Calls, registers, WhatsApp."
+                },
+                {
+                    "speaker": "Sharma ji",
+                    "voice": "David",
+                    "rate": 7,
+                    "text": "Bearing six two zero five hai kya? Kal toh line band hai!"
+                },
+                {
+                    "speaker": "Lalaji",
+                    "voice": "David",
+                    "rate": 8,
+                    "text": "Haan ji, register mein dekhta hoon. Dekhta hoon."
+                },
+                {
+                    "speaker": "Bhide uncle",
+                    "voice": "David",
+                    "rate": 4,
+                    "text": "Pencil se likha hai. Pencil ka bharosa kaun kare?"
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Das call. Answer: abhi dekhta hoon."
+                }
+            ],
+            "duration_s": 14.294,
+            "narration": "Jugaad hunt shuru. Calls, registers, WhatsApp. Bearing six two zero five hai kya? Kal toh line band hai! Haan ji, register mein dekhta hoon. Dekhta hoon. Pencil se likha hai. Pencil ka bharosa kaun kare? Das call. Answer: abhi dekhta hoon.",
+            "wav": "audio/scene_4.wav"
+        },
+        {
+            "id": "5",
+            "label": "5 SpareSetu: the bridge",
+            "speaker_notes": "Introduce the product as a bridge between a factory emergency and a supplier's stock. Upbeat tone. Make clear it does not manufacture parts.",
+            "visual_hint": "Violet and white logo reveal: SpareSetu wordmark with a bridge graphic linking a factory icon to a supplier icon. Title card: 5 SpareSetu: the bridge.",
+            "segments": [
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Ab aata hai Spare Setu. Setu matlab bridge."
+                },
+                {
+                    "speaker": "Ops Madam",
+                    "voice": "Zira",
+                    "rate": 3,
+                    "text": "Factory request daalti hai, system verified suppliers ko match karta hai."
+                },
+                {
+                    "speaker": "Bhide uncle",
+                    "voice": "David",
+                    "rate": 4,
+                    "text": "Register ki jagah record. Lalaji ka haan ji ab real stock se."
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Spare Setu bearing nahi banata. Woh raasta banata hai."
+                }
+            ],
+            "duration_s": 13.958,
+            "narration": "Ab aata hai Spare Setu. Setu matlab bridge. Factory request daalti hai, system verified suppliers ko match karta hai. Register ki jagah record. Lalaji ka haan ji ab real stock se. Spare Setu bearing nahi banata. Woh raasta banata hai.",
+            "wav": "audio/scene_5.wav"
+        },
+        {
+            "id": "6",
+            "label": "6 Website tour",
+            "speaker_notes": "Screen-recording tour of every page in order: landing, factory, supplier, ops, map, features. Each character narrates the page they own.",
+            "visual_hint": "Screen recording in order: landing hero, factory request form, supplier stock page, ops dashboard, map with pins for Chakan, Bhosari and MIHAN Nagpur, features grid. Callout labels on each page. Title card: 6 Website tour.",
+            "segments": [
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Chalo tour lete hain. Landing page: fast match."
+                },
+                {
+                    "speaker": "Sharma ji",
+                    "voice": "David",
+                    "rate": 7,
+                    "text": "Factory page: part, quantity, urgency. Bas."
+                },
+                {
+                    "speaker": "Lalaji",
+                    "voice": "David",
+                    "rate": 8,
+                    "text": "Supplier page: stock update. Haan ji ki jagah asli number."
+                },
+                {
+                    "speaker": "Ops Madam",
+                    "voice": "Zira",
+                    "rate": 3,
+                    "text": "Ops dashboard: requests, matches, status, ek nazar mein."
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Map pe Chakan, Bhosari, MIHAN Nagpur. Audit trail bhi, sab ek jagah."
+                }
+            ],
+            "duration_s": 18.361,
+            "narration": "Chalo tour lete hain. Landing page: fast match. Factory page: part, quantity, urgency. Bas. Supplier page: stock update. Haan ji ki jagah asli number. Ops dashboard: requests, matches, status, ek nazar mein. Map pe Chakan, Bhosari, MIHAN Nagpur. Audit trail bhi, sab ek jagah.",
+            "wav": "audio/scene_6.wav"
+        },
+        {
+            "id": "7",
+            "label": "7 Under the hood",
+            "speaker_notes": "Architecture explainer. Browser or factory on the left, React web app on Vercel, Python FastAPI API as a serverless function, JSON store with a DynamoDB option, then the AWS SAM template for Lambda, API Gateway, SQS and Step Functions, marked ready to deploy.",
+            "visual_hint": "Animated architecture diagram, boxes drawn in order: Browser or factory, React web app on Vercel, FastAPI serverless API, JSON store with DynamoDB option, AWS SAM template row (Lambda, API Gateway, SQS, Step Functions) tagged Ready to deploy. Characters pop in beside their boxes. Title card: 7 Under the hood.",
+            "segments": [
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Ab andar ka engine dekho. Browser ya factory se request aati hai."
+                },
+                {
+                    "speaker": "Bhide uncle",
+                    "voice": "David",
+                    "rate": 4,
+                    "text": "React web app, Vercel pe chalti hai. Mast UI!"
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Python FastAPI API, serverless function ki tarah."
+                },
+                {
+                    "speaker": "Ops Madam",
+                    "voice": "Zira",
+                    "rate": 3,
+                    "text": "Data JSON store mein, DynamoDB option bhi ready."
+                },
+                {
+                    "speaker": "Sharma ji",
+                    "voice": "David",
+                    "rate": 7,
+                    "text": "AWS SAM template: Lambda, API Gateway, SQS, Step Functions. Ready to deploy!"
+                }
+            ],
+            "duration_s": 18.326,
+            "narration": "Ab andar ka engine dekho. Browser ya factory se request aati hai. React web app, Vercel pe chalti hai. Mast UI! Python FastAPI API, serverless function ki tarah. Data JSON store mein, DynamoDB option bhi ready. AWS SAM template: Lambda, API Gateway, SQS, Step Functions. Ready to deploy!",
+            "wav": "audio/scene_7.wav"
+        },
+        {
+            "id": "8",
+            "label": "8 Tech that matters",
+            "speaker_notes": "Four feature beats: matching with text normalisation and a 0.8 confidence threshold; ranking by distance, ETA and quantity; 10-status request state machine with holds and reassignment; consent gate on requests and stock imports, phone numbers masked on write; 10 feature modules.",
+            "visual_hint": "Four cards slide in: Matching (text normalisation, 0.8 threshold gauge), Ranking (distance, ETA, quantity bars), State machine (10 status nodes with hold and reassign loops), Consent and privacy (consent gate icon, masked phone number ******). Ends on a grid of 10 module tiles. Title card: 8 Tech that matters.",
+            "segments": [
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Matching mein text normalisation, aur 0.8 confidence threshold."
+                },
+                {
+                    "speaker": "Bearing Bhai",
+                    "voice": "David",
+                    "rate": 2,
+                    "text": "Distance, ETA aur quantity se ranking. Sabse sahi supplier pehle."
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Request ki 10-status state machine, holds aur reassignment ke saath."
+                },
+                {
+                    "speaker": "Ops Madam",
+                    "voice": "Zira",
+                    "rate": 3,
+                    "text": "Consent gate: request aur stock import, pehle permission."
+                },
+                {
+                    "speaker": "Raju the belt",
+                    "voice": "David",
+                    "rate": 6,
+                    "text": "Phone numbers write par mask ho jaate hain. Privacy pakki!"
+                }
+            ],
+            "duration_s": 18.643,
+            "narration": "Matching mein text normalisation, aur 0.8 confidence threshold. Distance, ETA aur quantity se ranking. Sabse sahi supplier pehle. Request ki 10-status state machine, holds aur reassignment ke saath. Consent gate: request aur stock import, pehle permission. Phone numbers write par mask ho jaate hain. Privacy pakki!",
+            "wav": "audio/scene_8.wav"
+        },
+        {
+            "id": "9",
+            "label": "9 Dashboards and numbers",
+            "speaker_notes": "Ops dashboard with KPI tiles, funnel and heatmap. Map of three clusters. Numbers: more than 1,600 backend and data tests passing; demo dataset with 3 clusters, 60 factories, 35 suppliers, 200 parts, 4,200 stock rows, 800 requests. The word synthetic appears once at most; use demo dataset.",
+            "visual_hint": "Ops dashboard: KPI tiles, funnel and heatmap animate in. Cut to map of three clusters with pins. Number cards count up: 1,600+ tests passing; 60 factories; 35 suppliers; 200 parts; 4,200 stock rows; 800 requests, each labelled demo dataset. Title card: 9 Dashboards and numbers.",
+            "segments": [
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Ops dashboard: KPI tiles, funnel, heatmap. Teen clusters ka map."
+                },
+                {
+                    "speaker": "Ops Madam",
+                    "voice": "Zira",
+                    "rate": 3,
+                    "text": "Hamare 1,600 se zyada tests passing hain."
+                },
+                {
+                    "speaker": "Sharma ji",
+                    "voice": "David",
+                    "rate": 7,
+                    "text": "Demo dataset: 60 factories, 35 suppliers, 200 parts, 4,200 stock rows, 800 requests. Wah!"
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Sab ek setu par."
+                }
+            ],
+            "duration_s": 15.527,
+            "narration": "Ops dashboard: KPI tiles, funnel, heatmap. Teen clusters ka map. Hamare 1,600 se zyada tests passing hain. Demo dataset: 60 factories, 35 suppliers, 200 parts, 4,200 stock rows, 800 requests. Wah! Sab ek setu par.",
+            "wav": "audio/scene_9.wav"
+        },
+        {
+            "id": "10",
+            "label": "10 Live demo, end to end",
+            "speaker_notes": "Narrated as the live demo runs: bearing 6205 request, two verified supplier matches, supplier confirmation, dispatch, dashboard turns green, line restarts. Keep the narration matched to the real screen actions in the recording.",
+            "visual_hint": "Live screen recording: request for bearing 6205, quantity 2, Chakan. Match list with two suppliers. Supplier confirms. Status moves to dispatched, dashboard turns green, machine line restarts with Raju moving again. Title card: 10 Live demo, end to end.",
+            "segments": [
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Live demo. Sharma ji ne bearing six two zero five ki request daali."
+                },
+                {
+                    "speaker": "Sharma ji",
+                    "voice": "David",
+                    "rate": 7,
+                    "text": "Urgent! Quantity do. Submit!"
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Do verified suppliers match hue."
+                },
+                {
+                    "speaker": "Lalaji",
+                    "voice": "David",
+                    "rate": 8,
+                    "text": "Haan ji! Mere paas hai! Abhi bhejta hoon!"
+                },
+                {
+                    "speaker": "Ops Madam",
+                    "voice": "Zira",
+                    "rate": 3,
+                    "text": "Match confirm. Status dispatched. Dashboard green."
+                },
+                {
+                    "speaker": "Raju the belt",
+                    "voice": "David",
+                    "rate": 6,
+                    "text": "Line chal padi! Dhak dhak, ek number!"
+                },
+                {
+                    "speaker": "Sharma ji",
+                    "voice": "David",
+                    "rate": 7,
+                    "text": "Mera B P ab normal. Ab chai!"
+                }
+            ],
+            "duration_s": 18.752,
+            "narration": "Live demo. Sharma ji ne bearing six two zero five ki request daali. Urgent! Quantity do. Submit! Do verified suppliers match hue. Haan ji! Mere paas hai! Abhi bhejta hoon! Match confirm. Status dispatched. Dashboard green. Line chal padi! Dhak dhak, ek number! Mera B P ab normal. Ab chai!",
+            "wav": "audio/scene_10.wav"
+        },
+        {
+            "id": "11",
+            "label": "11 Close and call to action",
+            "speaker_notes": "Wrap up with the characters, then the call to action. The live site link is a placeholder to fill in before publishing; no URL is invented here.",
+            "visual_hint": "Characters gathered on the factory floor with the line running. End card: SpareSetu logo, tagline Missing part ka sahi setu, call to action: post your next spare part request. Live site link placeholder. Title card: 11 Close and call to action.",
+            "segments": [
+                {
+                    "speaker": "Sharma ji",
+                    "voice": "David",
+                    "rate": 7,
+                    "text": "Arre bhai, ab tension nahi lene ka!"
+                },
+                {
+                    "speaker": "Bhide uncle",
+                    "voice": "David",
+                    "rate": 4,
+                    "text": "Jugaad achha hai, system zyada achha hai."
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Spare Setu. Missing part ka sahi setu. Apni request daalo."
+                },
+                {
+                    "speaker": "Raju the belt",
+                    "voice": "David",
+                    "rate": 6,
+                    "text": "Main belt hoon, dil nahi todta."
+                },
+                {
+                    "speaker": "Narrator",
+                    "voice": "Zira",
+                    "rate": 5,
+                    "text": "Bas ho gaya. Dhanyavaad."
+                }
+            ],
+            "duration_s": 11.956,
+            "narration": "Arre bhai, ab tension nahi lene ka! Jugaad achha hai, system zyada achha hai. Spare Setu. Missing part ka sahi setu. Apni request daalo. Main belt hoon, dil nahi todta. Bas ho gaya. Dhanyavaad.",
+            "wav": "audio/scene_11.wav"
+        }
+    ],
+    "total_duration_s": 173.892
+}
